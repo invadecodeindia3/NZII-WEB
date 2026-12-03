@@ -66,7 +66,8 @@ export const GalleryPage = () => {
         </nav>
 
         {GALLERY.map((g, gi) => {
-          const all = open[g.id] || g.items.length <= FIRST + 1;
+          const long = g.items.length > FIRST + 1;
+          const all = !long || open[g.id];
           const shown = all ? g.items : g.items.slice(0, FIRST);
           return (
           <section key={g.id} id={g.id} className="gal-event" style={{ '--gc': ['#2b9d8f', '#e76f51', '#a7c957', '#f28482'][gi % 4] }} aria-labelledby={`${g.id}-h`}>
@@ -93,9 +94,22 @@ export const GalleryPage = () => {
                 </li>
               ))}
             </ul>
-            {!all && (
-              <button type="button" className="gal-all" onClick={() => setOpen((o) => ({ ...o, [g.id]: true }))}>
-                Show all {g.items.length} photos <span aria-hidden="true">↓</span>
+            {long && (
+              <button
+                type="button"
+                className="gal-all"
+                aria-expanded={!!open[g.id]}
+                onClick={(e) => {
+                  const closing = !!open[g.id];
+                  setOpen((o) => ({ ...o, [g.id]: !closing }));
+                  // after folding a long event away, bring its heading back into view so the reader is not lost
+                  if (closing) {
+                    const sec = e.currentTarget.closest('section');
+                    requestAnimationFrame(() => { if (sec && sec.getBoundingClientRect().top < 0) goToAnchor(g.id, { block: 'start' }); });
+                  }
+                }}
+              >
+                {open[g.id] ? <>Show fewer photos <span aria-hidden="true">↑</span></> : <>Show all {g.items.length} photos <span aria-hidden="true">↓</span></>}
               </button>
             )}
           </section>
