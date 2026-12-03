@@ -10,14 +10,17 @@
      deadline: '2027-01-31'   its own last date (otherwise the round's `deadline` below applies);
                              it shows "Closing soon" in its last 14 days and "Closed" after it
      status: 'closed'         closes it now, whatever the date ('open' keeps it open)
-   The home page, the Open calls filters, each call page, the Collaborate page and the Home pop-up all follow. */
+   The home page, the Open calls filters, each call page, the Collaborate page and the Home pop-up all follow.
+
+   Replacing a PDF: give the new file a new name (e.g. add the date) and change its url here. Files under /assets/
+   are kept by browsers for a year, so a file replaced under the same name would keep showing the old copy. */
 window.NZII_OPEN_CALLS = {
   round: 'Round 2',
   deadline: null,        /* EOI deadline, e.g. '2027-01-31T23:59:00+05:30' */
   decision: null,        /* shortlisting, e.g. '2027-03-01' */
   eoi: null,             /* the online EOI form address, once NZII sends it */
   commonDoc: { url: '/assets/docs/open-calls/NZII_RFN_Round_2_Open_Calls.pdf', pages: 13, kb: 502 },
-  guidelinesDoc: { url: '/assets/docs/open-calls/NZII_RFN_General_Guidelines.pdf', pages: 3, kb: 101 },
+  guidelinesDoc: { url: '/assets/docs/open-calls/NZII_RFN_General_Guidelines_1Dec2026.pdf', pages: 3, kb: 101 },
   /* the same in every call document */
   collaboration: "The invited academic collaborator will work with the NZII team to jointly refine the research scope, methodology, objectives and deliverables. A researcher (a new hire or the collaborator's PhD student) will be identified to undertake the research, with the arrangements for recruitment, institutional affiliation, funding and engagement at IIT Delhi guided by the framework outlined in the NZII Research Frontiers Network – General Guidelines.",
   howToApply: "Interested academic collaborators and research groups are invited to submit an Expression of Interest (EOI) through the online application form available on the NZII website. Applicants are requested to refer to the NZII Research Frontiers Network – General Guidelines for eligibility criteria, application requirements and the selection process.",
