@@ -1,6 +1,8 @@
 // People, partners and open calls shown on the V4 'Who we are' and 'Collaborate with us' pages.
 // Source: NZII Version 2 prototype (nzii-version2.lovable.app). Update names, roles and links here only.
 
+import { SHARED_CALLS } from './sharedCalls';
+
 const gs = (user) => `https://scholar.google.com/citations?user=${user}&hl=en`;
 const li = (handle) => `https://www.linkedin.com/in/${handle}`;
 
@@ -127,15 +129,13 @@ export const HERO_PEOPLE = [
 // (opens in a new tab, as in the prototype). Its addresses: #all-calls, #call-<id>, #how-it-works, #faqs, #apply.
 export const OPEN_CALLS_SITE = '/open-calls/index.html';
 
-// Set `deadline` to 'YYYY-MM-DD' once confirmed; the status and countdown then update themselves.
+// The round and its calls come from the shared list in public/open-calls/calls.js (see ./sharedCalls.js):
+// add, change or remove a call there and this page, the Home pop-up, the search and the microsite all follow.
 export const OPEN_CALLS = {
-  round: 'Round 2',
-  deadline: null,
-  honorarium: null,
-  calls: [
-    { id: 'employment', no: 1, theme: 'Employment', title: 'Modelling employment shifts in India’s energy transition', stay: '3 to 6 months' },
-    { id: 'biodiversity', no: 2, theme: 'Biodiversity', title: 'Modelling multitaxa habitat suitability and optimising spatial buffers for long-term biodiversity persistence', stay: 'Up to 6 months' },
-    { id: 'capital', no: 3, theme: 'Capital mobilisation', title: 'Modelling capital mobilisation for India’s energy transition', stay: '3 to 6 months' },
-    { id: 'agent-based', no: 4, theme: 'Agent-based modelling', title: 'Agent-based modelling of India’s energy transition', stay: '3 to 6 months' },
-  ],
+  round: SHARED_CALLS.round,
+  deadline: SHARED_CALLS.deadline,
+  eoi: SHARED_CALLS.eoi,
+  calls: SHARED_CALLS.calls.map((c) => ({ id: c.id, no: c.no, theme: c.theme, title: c.title, lead: c.lead || 'To be assigned', stay: c.monthsLabel || '3 to 12 months', openTopic: !!c.openTopic, doc: c.doc })),
+  guidelinesDoc: SHARED_CALLS.guidelinesDoc,
+  commonDoc: SHARED_CALLS.commonDoc,
 };

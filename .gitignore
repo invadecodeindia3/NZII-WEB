@@ -43,3 +43,8 @@ bun.lock
 merge-tabs.cjs
 .vercel
 .env*
+
+# NZII source folders (client files kept locally; the site uses the processed copies in public/)
+/NZII PEN CALLS DOCUMENTS/
+/NZII WORKSHOP PHOTOS/
+/NZII LATEST PHOTOS/

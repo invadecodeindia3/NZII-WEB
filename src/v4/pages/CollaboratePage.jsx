@@ -1,6 +1,7 @@
 /**
- * V4 'Collaborate with us' — the open calls for collaboration, then an introduction to the collaborators.
- * Built from the NZII Version 2 prototype (NZII_People_Page.html). Calls and dates live in ../data/people.js.
+ * V4 'Collaborate with us' — the NZII Research Frontiers Network: who can apply, the calls, the collaborators.
+ * Built from the NZII Version 2 prototype (NZII_People_Page.html), with the wording of the Open Call General
+ * Guidelines (Nov 2026) and the structure of the team's reference version. Calls and dates live in ../data/people.js.
  */
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -19,6 +20,9 @@ const THEME_LOOK = {
   employment: { c: 'var(--coral)', icon: <><circle cx="9" cy="8" r="3.2" /><path d="M2.8 20c.4-3.6 2.9-5.6 6.2-5.6s5.8 2 6.2 5.6" /><circle cx="17.2" cy="9.2" r="2.4" /><path d="M17.4 14.2c2.2.3 3.6 1.9 3.9 4.3" /></> },
   biodiversity: { c: 'var(--lime)', icon: <><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z" /><path d="M5 19c3-4.5 6-7.5 10-10" /></> },
   capital: { c: 'var(--teal)', icon: <><path d="M3 20h18" /><path d="M6 20v-5M11 20v-9M16 20v-6" /><path d="M5 9l5-4 4 3 6-5" /><path d="M16.5 3H20v3.5" /></> },
+  equity: { c: 'var(--teal)', icon: <><path d="M12 4v16M6 20h12" /><path d="M4 8h16" /><path d="M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z" /></> },
+  'open-topic': { c: 'var(--navy)', icon: <><circle cx="12" cy="12" r="8.5" /><path d="M12 8v8M8 12h8" /></> },
+  open: { c: 'var(--navy)', icon: <><circle cx="12" cy="12" r="8.5" /><path d="M12 8v8M8 12h8" /></> },
   'agent-based': { c: 'var(--pink)', icon: <><circle cx="12" cy="5" r="2.3" /><circle cx="5" cy="18" r="2.3" /><circle cx="19" cy="18" r="2.3" /><circle cx="12" cy="13" r="1.7" /><path d="M12 7.3v4M10.6 14.1 6.5 16.5M13.4 14.1l4.1 2.4" /></> },
 };
 
@@ -70,6 +74,8 @@ export const CollaboratePage = () => {
   usePageTitle('Collaborate with us | Net Zero India Initiative');
   const { displayMode } = useGame();
   const status = roundStatus(OPEN_CALLS.deadline);
+  const nThemes = OPEN_CALLS.calls.filter((c) => !c.openTopic).length;
+  const hasOpen = nThemes < OPEN_CALLS.calls.length;
 
   useEffect(() => {
     if (cluster.current) drawCluster(cluster.current);
@@ -81,9 +87,10 @@ export const CollaboratePage = () => {
           <Highlights />
           <section className="oc-start" id="open-calls">
             <div className="oc-head">
-              <h1>IIT Delhi’s Open Calls for Collaboration under&nbsp;<abbr title="Research Frontier Networks">RFNs</abbr></h1>
+              <h1>NZII Research Frontiers&nbsp;Network</h1>
               <hr className="rule" />
-              <p className="lead">Through the open calls for collaboration, funded by Schmidt Sciences, the IIT Delhi NZII team aims to identify and address emergent capacity deficits across several thematic areas of the Net Zero India Initiative (NZII). In this round, we release four calls for collaboration along the following themes; each theme is described in detail in the corresponding links&nbsp;below.</p>
+              <p className="lead">The Net Zero India Initiative (NZII) Research Frontiers Network pairs academic collaborators with IIT Delhi faculty to co-develop open data, models and tools for India’s net-zero transition. It is one of the Research Frontier Networks (RFNs) supported by the Schmidt Sciences Climate&nbsp;Center.</p>
+              <p className="lead">Each invited academic collaborator is paired with a named faculty member at IIT Delhi. Together, they define the research scope, methodology and deliverables, and jointly guide a researcher funded by NZII. You can respond to one of the thematic calls or propose your own&nbsp;topic.</p>
               <div className="oc-by">
                 <span className="ww-chip"><img src="/assets/logos/spp-iit-delhi.png" alt="School of Public Policy, IIT Delhi" width="455" height="120" /></span>
                 <span className="ww-chip"><img src="/assets/logos/schmidt-sciences.svg" alt="Schmidt Sciences" width="160" height="50" /></span>
@@ -97,15 +104,16 @@ export const CollaboratePage = () => {
                   <b className="round">{OPEN_CALLS.round}</b>
                 </div>
                 <dl className="facts-mini">
-                  <div><dt>Deadline</dt><dd className={status.tbc ? 'tbc' : undefined}>{status.due}</dd></div>
-                  <div><dt>Honorarium</dt><dd className={OPEN_CALLS.honorarium ? undefined : 'tbc'}>{OPEN_CALLS.honorarium || 'To be confirmed'}</dd></div>
+                  <div className="fm-wide"><dt>Open themes</dt><dd>{nThemes} thematic {nThemes === 1 ? 'call' : 'calls'}{hasOpen ? ' and an open topic' : ''}</dd></div>
+                  <div><dt>Last date</dt><dd className={status.tbc ? 'tbc' : undefined}>{status.due}</dd></div>
+                  <div className="fm-wide"><dt>Who can apply</dt><dd>Faculty members or research scientists, at least five years after their PhD, individually or as a group.</dd></div>
                 </dl>
                 <a className="btn" href={OPEN_CALLS_SITE} target="_blank" rel="noopener">
-                  Explore Open Calls <span className="ar" aria-hidden="true">↗</span>
+                  Explore the network <span className="ar" aria-hidden="true">↗</span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
-                <a className="go" href={`${OPEN_CALLS_SITE}#how-it-works`} target="_blank" rel="noopener">
-                  How to apply <span className="ar" aria-hidden="true">→</span>
+                <a className="go" href={`${OPEN_CALLS_SITE}#guidelines`} target="_blank" rel="noopener">
+                  How to apply <span className="ar" aria-hidden="true">→</span><span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
               <CollabNetwork people={COLLABORATORS} />
@@ -113,14 +121,14 @@ export const CollaboratePage = () => {
 
             <ul className="tiles" id="theme-list">
               {OPEN_CALLS.calls.map((c) => (
-                <li key={c.id} className="tile" style={{ '--tc': (THEME_LOOK[c.id] || THEME_LOOK.capital).c }}>
+                <li key={c.id} className={`tile${c.openTopic ? ' tile-open' : ''}`} style={{ '--tc': (THEME_LOOK[c.id] || THEME_LOOK.capital).c }}>
                   <a href={`${OPEN_CALLS_SITE}#call-${c.id}`} target="_blank" rel="noopener">
                     <span className="tile-top">
                       <span className="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" {...stroke}>{(THEME_LOOK[c.id] || THEME_LOOK.capital).icon}</svg></span>
                       <span className="call-no">Call {c.no} · {c.theme}</span>
                     </span>
                     <b>{c.title}</b>
-                    <span className="tile-meta">Stay: {c.stay}</span>
+                    <span className="tile-meta">{c.openTopic ? 'Your own research question, on any subject that aligns with NZII’s objectives' : `NZII Academic Lead: ${c.lead}`}</span>
                     <span className="tile-go" aria-hidden="true">↗</span>
                   </a>
                 </li>
@@ -150,6 +158,18 @@ export const CollaboratePage = () => {
               </span>
               <Link className="btn line" to="/v4/who-we-are#partners-and-collaborators">Collaborators <span className="ar" aria-hidden="true">→</span></Link>
             </div>
+          </section>
+
+          <section className="oc-ask" aria-labelledby="h-ask">
+            <div>
+              <h2 id="h-ask">Still have a question?</h2>
+              <p className="lead">Write to Ashwini Mudgal at <a href="mailto:ashwinim.cstaff@iitd.ac.in">ashwinim.cstaff@iitd.ac.in</a>, or read the <a href={`${OPEN_CALLS_SITE}#faqs`} target="_blank" rel="noopener">FAQs<span className="sr-only"> (opens in a new tab)</span></a>.</p>
+            </div>
+            {OPEN_CALLS.eoi ? (
+              <a className="btn" href={OPEN_CALLS.eoi} target="_blank" rel="noopener">Submit Expression of Interest <span className="ar" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
+            ) : (
+              <a className="btn" href={`${OPEN_CALLS_SITE}#guidelines`} target="_blank" rel="noopener">How to submit an expression of interest <span className="ar" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
+            )}
           </section>
         </div>
     </main>

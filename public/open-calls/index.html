@@ -451,7 +451,7 @@ html[data-mode="eco"] .tline li.next .td::after{animation:none;opacity:0}
 .about-two{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .about-card{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px 32px;padding:clamp(22px,3vw,34px);align-content:start}
 .about-card + .about-card{border-top:1px solid var(--line)}
-.about-card .lg{grid-row:1 / span 6;align-self:start;display:flex;align-items:center;justify-content:center;height:76px;padding:10px 12px;border-radius:10px;background:#fffcf6;border:1px solid var(--line)}
+.about-card .lg{grid-row:1 / span 2;align-self:start;display:flex;align-items:center;justify-content:center;height:76px;padding:10px 12px;border-radius:10px;background:#fffcf6;border:1px solid var(--line)}
 .about-card .lg img{max-width:100%;max-height:100%;object-fit:contain}
 .about-card > *:not(.lg){grid-column:2}
 .about-card h2{font-size:clamp(1.3rem,2.2vw,1.6rem)}
@@ -617,6 +617,82 @@ div.card.static{cursor:default}
 div.card.static:hover{transform:none;box-shadow:none;border-color:var(--line)}
 div.card.static:hover::before{opacity:0}
 .pp-news li{display:grid;gap:4px}
+/* Home, shortened (3 Dec 2026): three facts at a glance, the guidelines summary and the downloads */
+.hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.doc-soon{font-size:.86rem;color:var(--ink-2)}
+.facts .doc-soon{display:block;margin-top:4px}
+.facts .btn.line{align-self:stretch;justify-content:center}
+@media (min-width:641px){#content .glance.g3{grid-template-columns:repeat(3,minmax(0,1fr))}#content .glance.g3 li:nth-child(n){grid-column:auto;border-top:0}#content .glance.g3 li:nth-child(n+2){border-left:1px solid var(--line)}}
+@media (max-width:640px){#content .glance.g3 li:nth-child(3){grid-column:1/-1}}
+.gsum{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gsum a{position:relative;display:flex;flex-direction:column;gap:6px;height:100%;padding:20px 22px 20px 26px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;overflow:hidden;transition:border-color .2s,transform .2s}
+.gsum a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.gsum a:hover{border-color:var(--c);transform:translateY(-2px)}
+.gsum .gk{font:700 .72rem var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.gsum b{font:500 1.2rem/1.25 var(--f-serif);color:var(--ink)}
+.gsum .gv{font-size:.92rem;color:var(--ink-2)}
+.gsum .ar{position:absolute;right:18px;top:18px;color:var(--c);font-weight:700;transition:transform .2s}
+.gsum a:hover .ar{transform:translateX(3px)}
+/* the two about cards side by side on wide screens, logo above the text */
+@media (min-width:1101px){.about-two{flex-direction:row}.about-card{flex:1;grid-template-columns:1fr}.about-card > *:not(.lg){grid-column:1}.about-card .lg{grid-row:auto;justify-self:start;width:170px}.about-card + .about-card{border-top:0;border-left:1px solid var(--line)}}
+.gsum-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:18px}
+@media (max-width:640px){.gsum{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.gsum a,.gsum .ar{transition:none}.gsum a:hover{transform:none}}
+/* Round 2 call pages (Dec 2026): documents as files, the indicative scope numbered, the lead under the title */
+.docf{display:grid;grid-template-columns:40px minmax(0,1fr) 44px;align-items:center;gap:14px;padding:14px 14px 14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.docf:hover{border-color:var(--teal);transform:translateY(-1px)}
+.docf-ic{width:34px;height:42px}
+.docf-ic .pg{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+.docf-ic .fold{fill:none;stroke:var(--ink);stroke-width:1.6}
+.docf-ic .ln{fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-linecap:round}
+.docf-ic .tag{fill:var(--ink)}
+.docf-ic text{font:700 6.6px var(--f-head);fill:var(--bg)}
+.docf.alt .docf-ic .pg,.docf.alt .docf-ic .fold{stroke:var(--teal)}
+.docf.alt .docf-ic .ln{stroke:var(--teal)}
+.docf.alt .docf-ic .tag{fill:var(--teal)}
+.docf-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.docf-t b{font:600 1rem/1.3 var(--f-head);color:var(--ink)}
+.docf-t span{font-size:.84rem;color:var(--ink-2)}
+.docf-dl{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.docf-dl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.docf:hover .docf-dl{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.docs-panel{display:flex;flex-direction:column;gap:10px;padding-top:6px}
+.docs-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+@media (max-width:640px){.docs-row{grid-template-columns:1fr}}
+.fact-who{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact-who span{font-size:.9rem;color:var(--ink-2)}
+.fact-who b{font-weight:500;font-size:.95rem;line-height:1.45;color:var(--ink)}
+.facts .go{font:600 .95rem var(--f-head);color:var(--teal-ink,var(--teal))}
+.cover .back{display:inline-block;margin-bottom:14px;font-size:.9rem}
+.c-lead{display:flex;flex-direction:column;gap:2px;margin:6px 0 14px}
+.c-lead b{font:600 1.05rem var(--f-head);color:var(--ink)}
+.note{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;background:var(--surface);font-size:.92rem;color:var(--ink-2);max-width:46rem}
+.note span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--teal);color:var(--bg);display:grid;place-items:center;font:700 .8rem var(--f-head)}
+.scope{list-style:none;margin:14px 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.scope > li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.scope .sc-n{font:600 1.05rem var(--f-head);color:var(--teal)}
+.scope > li:nth-child(4n+2) .sc-n{color:var(--coral)}
+.scope > li:nth-child(4n+3) .sc-n{color:var(--ink)}
+.scope > li:nth-child(4n+4) .sc-n{color:var(--pink)}
+.scope b{font:600 1rem var(--f-head);color:var(--ink)}
+.scope p{margin:4px 0 0}
+.scope .bullets{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.docf,.docf-dl{transition:none}.docf:hover{transform:none}}
+/* Home, shorter still: guidelines in one row, about and contact in one band, tighter spacing */
+#open-calls .home-main{gap:clamp(36px,3.6vw,48px)}
+@media (min-width:1100px){#open-calls .gsum{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#open-calls .gsum a{padding:16px 16px 16px 20px}#open-calls .gsum b{font-size:1.02rem}#open-calls .gsum .gv{font-size:.84rem}#open-calls .gsum .ar{top:14px;right:12px}}
+#open-calls .gsum-act{margin-top:12px}
+#open-calls .docs-row{margin-top:12px}
+.close-band{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cb-about{display:flex;flex-direction:column;gap:14px;padding:22px 24px}
+.cb-logos{display:flex;flex-wrap:wrap;gap:10px}
+.cb-logos img{height:46px;width:auto;padding:8px 12px;background:#fffcf6;border:1px solid var(--line);border-radius:10px}
+.cb-about p{margin:0;font-size:.95rem}
+.cb-contact{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:22px 24px;border-left:1px solid var(--line);background:var(--bg)}
+.cb-contact b{font:600 1.05rem var(--f-head);color:var(--ink)}
+.cb-contact .btn{margin-top:8px}
+.cb-contact .muted{font-size:.82rem}
+@media (max-width:760px){.close-band{grid-template-columns:1fr}.cb-contact{border-left:0;border-top:1px solid var(--line)}}
 </style>
 <!-- Motion layer added for this site (not part of the prototype): see fx.css and fx.js beside this file. -->
 <link rel="stylesheet" href="/open-calls/fx.css">
@@ -673,120 +749,48 @@ div.card.static:hover::before{opacity:0}
   </div>
 
   <!-- ================= HOME =================
-       Order (29 Oct, user): the calls and how to apply come first; About NZII and Research Frontier Networks sit
-       below Important dates and above Contact information. Copy follows the SPP news post (spp.iitd.ac.in/news/76)
-       and the Round 1 call documents; the step titles and card labels are short guides added at the user's request.
-       Round 2 (2 Nov): calls 2–4 from the Round_02 documents; dates and honorarium amounts to be confirmed. -->
+       Shortened after the 3 Dec 2026 meeting: the home page summarises and links; the full text of the General
+       Guidelines lives only in the Guidelines view, so nothing is said twice. The number of calls is never written
+       here: it comes from the list in calls.js. -->
   <div class="container page" id="open-calls">
     <section class="hero">
       <div class="hero-text">
         <span class="label">Net Zero India Initiative · School of Public Policy, IIT Delhi</span>
         <h1>Collaborate on India’s net-zero transition.<br><span class="teal">IIT Delhi – Schmidt Sciences Open&nbsp;Calls.</span></h1>
         <hr class="rule">
-        <p class="lead">IIT Delhi is collaborating with Schmidt Sciences under the Research Frontier Networks (RFN) programme as part of the Net Zero India Initiative. With Schmidt Sciences’ support, IIT Delhi is launching an open call for collaborative research to support India’s transition to achieving our net-zero emissions target by&nbsp;2070.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#all-calls">See open calls</a><a class="btn line" href="#open-calls" data-goto="hw-proposal">How to apply</a></div>
+        <p class="lead">The Net Zero India Initiative (NZII) Research Frontiers Network pairs academic collaborators with IIT Delhi faculty to co-develop open data, models and tools for India’s net-zero transition. It is one of the Research Frontier Networks supported by the Schmidt Sciences Climate&nbsp;Center.</p>
+        <div class="hero-act"><a class="btn" href="#all-calls">See open calls</a><span data-doc="commonDoc" data-label="Download the call document"></span></div>
       </div>
       <div class="hero-art"><svg class="dots" data-beacons viewBox="0 0 400 220" aria-hidden="true"></svg></div>
     </section>
 
-    <!-- Round at a glance: facts from the call documents; status and days left update themselves.
-         Round 2 (2 Nov): honorarium and deadline to be confirmed (shown muted until they are set) -->
-    <ul class="glance" aria-label="Round 2 at a glance">
+    <!-- Round at a glance: status, the calls (counted from calls.js) and the deadline -->
+    <ul class="glance g3" aria-label="This round at a glance">
       <li id="g-status"></li>
-      <li><b>4 calls</b><span>for collaboration in this&nbsp;round</span></li>
-      <li><b>Up to 6 months</b><span>at IIT&nbsp;Delhi</span></li>
-      <li><b class="tbc">To be confirmed</b><span>honorarium&nbsp;amount</span></li>
-      <li id="g-deadline"><b class="tbc">To be confirmed</b><span>application&nbsp;deadline</span></li>
+      <li id="g-calls"></li>
+      <li id="g-deadline"><b class="tbc">To be confirmed</b><span>deadline for&nbsp;EOIs</span></li>
     </ul>
 
     <div class="home">
       <div class="home-main">
       <section class="section" id="hw-calls">
-        <h2>IIT Delhi’s Open Calls for Collaboration under&nbsp;RFNs</h2>
-        <p>Through the open calls for collaboration, funded by Schmidt Sciences, the IIT Delhi NZII team aims to identify and address emergent capacity deficits across several thematic areas of the Net Zero India Initiative (NZII). In this round, we release four calls for collaboration along the following themes; each theme is described in detail in the corresponding links&nbsp;below.</p>
+        <h2>Open calls for collaboration</h2>
+        <p>Each thematic call sets out an indicative research context, scope, objectives and expected deliverables. They are starting points for discussion, not fixed&nbsp;specifications.</p>
         <ul class="tiles" id="theme-list"></ul>
+        <p>If your interests fall outside the listed themes, you can apply through the <a class="link" href="#call-open-topic">open-topic call</a>. It accepts expressions of interest (EOIs) on any subject that aligns with NZII’s&nbsp;objectives.</p>
       </section>
 
-      <!-- Round 2 (2 Nov): amounts to be confirmed (user). The wording is the Biodiversity call's (the master structure),
-           the only Round 2 document that covers remuneration -->
-      <section class="section" id="hw-terms">
-        <h2>Remuneration terms</h2>
-        <ul class="offers">
-          <li><span class="who">Honorarium</span><b class="tbc">To be confirmed</b></li>
+      <!-- Guidelines at a glance: one line from each part of the General Guidelines, each opening the full section -->
+      <section class="section" id="hw-guide">
+        <h2>Guidelines at a glance</h2>
+        <ul class="gsum">
+          <li style="--c:var(--teal)"><a href="#guidelines" data-goto="gl-collab"><span class="gk">How it works</span><b>Paired with IIT Delhi faculty</b><span class="gv">You and a named faculty member define the research together and jointly guide a researcher funded by&nbsp;NZII.</span><span class="ar" aria-hidden="true">→</span></a></li>
+          <li style="--c:var(--coral)"><a href="#guidelines" data-goto="gl-who"><span class="gk">Who can apply</span><b>5+ years after PhD</b><span class="gv">Faculty members or research scientists at a recognised institution, individually or as a&nbsp;group.</span><span class="ar" aria-hidden="true">→</span></a></li>
+          <li style="--c:var(--lime)"><a href="#guidelines" data-goto="gl-funds"><span class="gk">What NZII funds</span><b>A researcher, 3 to 12 months</b><span class="gv">Based mainly at IIT Delhi: a new hire or your PhD student. It is not a research&nbsp;grant.</span><span class="ar" aria-hidden="true">→</span></a></li>
+          <li style="--c:var(--pink)"><a href="#guidelines" data-goto="gl-eoi"><span class="gk">How to apply</span><b>An expression of interest</b><span class="gv">A short online form, not a full proposal. Shortlisted applicants are invited for&nbsp;discussions.</span><span class="ar" aria-hidden="true">→</span></a></li>
         </ul>
-        <p>The honorarium is intended to contribute to living expenses during the assignment in&nbsp;India.</p>
-        <ul class="bullets">
-          <li>One economy class round-trip air ticket may be arranged by IIT Delhi, subject to programme approval and applicable travel rules.</li>
-          <li>A portion of the honorarium may be linked to submission and acceptance of agreed deliverables.</li>
-        </ul>
-      </section>
-
-      <section class="section highlight" id="hw-expect">
-        <span class="label">Please read before you apply</span>
-        <h2>Points to note</h2>
-        <ol class="expect one">
-          <li><span class="t">Raise any concerns with us early. We will work with you to resolve as many as we&nbsp;can.</span></li>
-          <li><span class="t">Once selected, we count on you to honour your&nbsp;commitment.</span></li>
-          <li><span class="t"><b>Deliverables</b> are agreed jointly by you and the NZII&nbsp;team.</span></li>
-        </ol>
-        <svg class="cluster" data-cluster viewBox="0 0 120 90" aria-hidden="true"></svg>
-      </section>
-
-      <section class="section" id="hw-proposal">
-        <h2>How to apply</h2>
-        <p>How the collaboration works, who can apply and what NZII funds are set out in the <a class="link" href="#guidelines">general guidelines</a>.</p>
-        <ol class="apply-steps">
-          <li>
-            <span class="sn" aria-hidden="true">1</span>
-            <div class="sb">
-              <h3>Read the open calls</h3>
-              <p>Each call sets out its theme, what we want to achieve, the deliverables and who can apply. Choose the call that fits your&nbsp;work.</p>
-              <a class="go" href="#all-calls">See the four calls <span class="ar" aria-hidden="true">→</span></a>
-            </div>
-          </li>
-          <li>
-            <span class="sn" aria-hidden="true">2</span>
-            <div class="sb">
-              <h3>Check that you are eligible</h3>
-              <p>Eligible applicants should be associated with an academic or not-for-profit organisation or NGO (non-governmental) or think-tanks and will need their supervisor’s or institution’s permission to work on the open call. Each call page lists the exact&nbsp;conditions.</p>
-            </div>
-          </li>
-          <li id="hw-docs">
-            <span class="sn" aria-hidden="true">3</span>
-            <div class="sb">
-              <h3>Prepare your documents</h3>
-              <div class="docs">
-                <div class="doc"><b>Research plan</b><span class="fmt">2–3 pages · PDF only</span><p class="muted">From the application form: the research plan should ideally include the following aspects.</p><ol class="qs">
-          <li><span>Research objectives and scope</span></li>
-          <li><span>The methodology</span></li>
-          <li><span>A note on how the research objectives align with the objectives listed in the description of the specific open call theme</span></li>
-          <li><span>Timelines and deliverables</span></li>
-        </ol></div>
-                <!-- 2 Nov: the letter and certificate the form asks for, listed here too (labels from the form's checklist) -->
-                <div class="doc-stack">
-                  <div class="doc"><b>CV</b><span class="fmt">About 2–3 pages · PDF only</span><p class="muted">Your most recent CV, of about 2–3 pages, in PDF format&nbsp;only.</p></div>
-                  <div class="doc"><b>Letter of Recommendation</b><span class="fmt">PDF only</span></div>
-                  <div class="doc"><b>No Objection Certificate</b><span class="fmt">PDF only</span><p class="muted">From your supervisor or institution.</p></div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li class="key">
-            <span class="sn" aria-hidden="true">4</span>
-            <div class="sb">
-              <h3 id="st-apply">Apply online</h3>
-              <p>Submit a 2–3 page research plan, a CV, and other details regarding your&nbsp;application.</p>
-              <div class="step-act" id="step-act"><a class="btn" href="#apply">Start your application <span class="ar" aria-hidden="true">→</span></a><span class="muted" id="step-left"></span></div>
-            </div>
-          </li>
-          <li>
-            <span class="sn" aria-hidden="true">5</span>
-            <div class="sb">
-              <h3 id="st-hear">Hear back</h3>
-              <p id="hw-assess">Applicants will be assessed by a selection committee, based on their prior work and publications in the theme area and of the group they are associated&nbsp;with.</p>
-            </div>
-          </li>
-        </ol>
+        <div class="gsum-act"><a class="btn" href="#guidelines">Read the full guidelines <span class="ar" aria-hidden="true">→</span></a></div>
+        <div class="docs-row" aria-label="Documents"><span data-doccard="guidelinesDoc" data-label="General guidelines" data-tone="alt"></span><span data-doccard="commonDoc" data-label="Round 2 open calls: all calls in one document"></span></div>
       </section>
 
       <section class="section" id="hw-timeline">
@@ -794,39 +798,27 @@ div.card.static:hover::before{opacity:0}
         <!-- Round 2 (2 Nov): dates to be confirmed. When they are set, give each item data-date="YYYY-MM-DD" and a <time>;
              past dates then fill and the next one pulses -->
         <ol class="tline" id="tline">
-          <li><span class="td" aria-hidden="true"></span><b>Application deadline</b><span class="when">To be confirmed</span></li>
-          <li><span class="td" aria-hidden="true"></span><b>Selection of open call</b><span class="when">To be confirmed</span></li>
-          <li><span class="td" aria-hidden="true"></span><b>Collaboration period</b><span class="when">To be confirmed</span></li>
+          <li><span class="td" aria-hidden="true"></span><b>Deadline for EOIs</b><span class="when">To be confirmed</span></li>
+          <li><span class="td" aria-hidden="true"></span><b>Shortlisting</b><span class="when">To be confirmed</span></li>
+          <li><span class="td" aria-hidden="true"></span><b>Collaboration (3 to 12 months)</b><span class="when">To be confirmed</span></li>
         </ol>
       </section>
 
-      <section class="section" id="hw-about" aria-label="About the programme">
-        <div class="about-two">
-          <article class="about-card" id="hw-programme">
-            <span class="lg"><img src="/assets/logos/spp-iit-delhi-tight.png" alt="School of Public Policy, IIT Delhi"></span>
-            <h2>About the Net Zero India Initiative</h2>
-        <p>The <a class="link" href="/v4/who-we-are" target="_blank" rel="noopener">Net Zero India Initiative</a> (NZII) is led by IIT Delhi’s School of Public Policy and supported by Prayas (Energy Group) and Princeton University’s Andlinger Center for Energy and Environment. Our work starts from one&nbsp;question:</p>
-        <p class="quote">What will it take for India to reach net&nbsp;zero?</p>
-        <p>We examine spatially resolved pathways to net-zero emissions by 2070 and their implications for employment, health, energy access, equity, capital allocation, land, water and biodiversity across India. All modelling tools and data used in the study are open access. Through the open calls, we aim to address emergent capacity deficits across the themes of the&nbsp;project.</p>
-          </article>
-          <article class="about-card" id="hw-funder">
-            <span class="lg"><img src="/assets/logos/schmidt-sciences.svg" alt="Schmidt Sciences"></span>
-            <h2>Research Frontier Networks by Schmidt&nbsp;Sciences</h2>
-        <p>The Schmidt Sciences Climate Center is funding Research Frontier Networks (RFNs), designed to cultivate regional talent and develop context-specific tools (e.g., regional databases, energy models, dashboards) that advance earth system research and inform energy and carbon transition pathways. Each RFN serves as an interdisciplinary, cross-sector research hub where academic institutes, research scientists, industry experts, and government representatives collaborate to address global climate challenges with solutions tailored to local needs. The RFN model targets national and sub-national scale research in the Global South, beginning in India with IIT Delhi as one hub, and expanding to other countries over time.</p>
-        <p>Research Frontier Networks (RFNs) seek to build indigenous expertise and support the development of data and models that reflect the specific economic, social, and resource contexts of the Global South – contexts that are distinct from those of developed economies where most currently existing tools and models are developed.</p>
-          </article>
+      <!-- About and contact in one closing band (shortened, Dec 2026) -->
+      <section class="section" id="hw-about" aria-label="About the programme and contact">
+        <div class="close-band">
+          <div class="cb-about" id="hw-programme">
+            <span class="cb-logos"><img src="/assets/logos/spp-iit-delhi-tight.png" alt="School of Public Policy, IIT Delhi"><img src="/assets/logos/schmidt-sciences.svg" alt="Schmidt Sciences"></span>
+            <p>The <a class="link" href="/v4/who-we-are" target="_blank" rel="noopener">Net Zero India Initiative</a> is led by IIT Delhi’s School of Public Policy. The open calls are part of the Research Frontier Networks funded by the Schmidt Sciences Climate Center, with IIT Delhi as one&nbsp;hub.</p>
+          </div>
+          <div class="cb-contact" id="hw-contact">
+            <span class="eyebrow">Questions?</span>
+            <b>Ms Ashwini Mudgal</b>
+            <a class="link" href="mailto:ashwinim.cstaff@iitd.ac.in">ashwinim.cstaff@iitd.ac.in</a>
+            <a class="btn" href="mailto:ashwinim.cstaff@iitd.ac.in?cc=Kaveri@iitd.ac.in,ekta1988.cstaff@iitd.ac.in&amp;subject=NZII%20open%20calls%20query">Email us <span class="ar" aria-hidden="true">→</span></a>
+            <span class="muted">With Dr Kaveri Iychettira and Dr Ekta Baranwal in&nbsp;copy.</span>
+          </div>
         </div>
-      </section>
-
-      <section class="section" id="hw-contact">
-        <h2>Contact information</h2>
-        <p>In case of any query, you may&nbsp;contact:</p>
-        <ul class="contacts">
-          <li class="primary"><span class="eyebrow">Write to</span><b>Ms Ashwini Mudgal</b><a class="link" href="mailto:ashwinim.cstaff@iitd.ac.in">ashwinim.cstaff@iitd.ac.in</a></li>
-          <li><span class="eyebrow">With a copy to</span><b>Dr Kaveri Iychettira</b><a class="link" href="mailto:Kaveri@iitd.ac.in">Kaveri@iitd.ac.in</a></li>
-          <li><span class="eyebrow">With a copy to</span><b>Dr Ekta Baranwal</b><a class="link" href="mailto:ekta1988.cstaff@iitd.ac.in">ekta1988.cstaff@iitd.ac.in</a></li>
-        </ul>
-        <div class="mail-act"><a class="btn" href="mailto:ashwinim.cstaff@iitd.ac.in?cc=Kaveri@iitd.ac.in,ekta1988.cstaff@iitd.ac.in&amp;subject=NZII%20open%20calls%20query">Email us <span class="ar" aria-hidden="true">→</span></a><span class="muted">Opens one email to Ashwini Mudgal, with Kaveri Iychettira and Ekta Baranwal in&nbsp;copy.</span></div>
       </section>
       </div>
 
@@ -834,15 +826,10 @@ div.card.static:hover::before{opacity:0}
         <div class="panel feature" id="feature"></div>
         <nav class="toc" aria-label="On this page" style="border-top:0;padding-top:0">
           <span class="label" style="margin-bottom:6px">On this page</span>
-          <a href="#open-calls" data-goto="hw-calls">Open calls under RFNs</a>
-          <a href="#open-calls" data-goto="hw-terms">Remuneration terms</a>
-          <a href="#open-calls" data-goto="hw-expect">Points to note</a>
-          <a href="#open-calls" data-goto="hw-proposal">How to apply</a>
-          <a href="#guidelines">General guidelines</a>
+          <a href="#open-calls" data-goto="hw-calls">Open calls</a>
+          <a href="#open-calls" data-goto="hw-guide">Guidelines at a glance</a>
           <a href="#open-calls" data-goto="hw-timeline">Important dates</a>
-          <a href="#open-calls" data-goto="hw-programme">About NZII</a>
-          <a href="#open-calls" data-goto="hw-funder">Research Frontier Networks</a>
-          <a href="#open-calls" data-goto="hw-contact">Contact information</a>
+          <a href="#open-calls" data-goto="hw-about">About and contact</a>
         </nav>
       </aside>
     </div>
@@ -863,7 +850,7 @@ div.card.static:hover::before{opacity:0}
       <div class="round-top">
         <div style="display:flex;flex-direction:column;gap:6px">
           <span class="label">Round 2</span>
-          <h2 id="h-round">Four calls for research collaboration</h2>
+          <h2 id="h-round">Calls for research collaboration</h2>
         </div>
         <dl class="round-dates" id="round-dates"></dl>
       </div>
@@ -884,17 +871,17 @@ div.card.static:hover::before{opacity:0}
       <h1>General guidelines and application <span class="teal">process</span></h1>
       <hr class="rule">
       <p class="lead">How the collaboration works, who can apply, and how to submit an expression of interest (EOI).</p>
+      <div class="hero-act"><span data-doc="guidelinesDoc" data-label="Download the guidelines"></span><span data-doc="commonDoc" data-label="Download the call document"></span></div>
     </div>
     <div class="detail-main" style="max-width:52rem">
       <section class="section" id="gl-about"><h2>About NZII</h2><p>The Net Zero India Initiative (NZII) Research Frontiers Network pairs academic collaborators with IIT Delhi faculty to co-develop open data, models and tools for India’s net-zero&nbsp;transition.</p><p>It is one of the Research Frontier Networks (RFNs) supported by the Schmidt Sciences Climate Center. The RFN initiative builds local research capacity in the Global South. It develops context-specific data, models and tools to advance relevant research areas and inform energy and carbon transition&nbsp;pathways.</p><p>Through the network, NZII aims to build a lasting network of academic collaborators across disciplines. Together, we want to develop analytical approaches that reflect India’s economic, social, institutional and resource&nbsp;contexts.</p></section>
-      <section class="section" id="gl-collab"><h2>What the collaboration involves</h2><p>Each selected academic collaborator is paired with a named faculty member at IIT Delhi. Together, they define the research scope, methodology and deliverables, and jointly guide a researcher funded by&nbsp;NZII.</p><p>Collaborations address research questions that help envision development-enabling mitigation pathways for India. The emphasis is on open-source data, models, tools and research&nbsp;outputs.</p><p>NZII publishes thematic calls, each setting out an indicative research context, scope, objectives and expected deliverables. These are starting points for discussion, not fixed specifications: you may propose to focus on a subset of the scope and deliverables. Current thematic calls are listed on the <a class="link" href="#all-calls">open calls page</a>.</p><p>If your interests fall outside the listed themes, you can apply through the open-topic call. It accepts expressions of interest (EOIs) on any subject that aligns with NZII’s&nbsp;objectives.</p></section>
+      <section class="section" id="gl-collab"><h2>What the collaboration involves</h2><p>Each invited academic collaborator is paired with a named faculty member at IIT Delhi. Together, they define the research scope, methodology and deliverables, and jointly guide a researcher funded by&nbsp;NZII.</p><p>Collaborations address research questions that help envision development-enabling mitigation pathways for India. The emphasis is on open-source data, models, tools and research&nbsp;outputs.</p><p>NZII publishes thematic calls, each setting out an indicative research context, scope, objectives and expected deliverables. These are starting points for discussion, not fixed specifications: you may propose to focus on a subset of the scope and deliverables. Current thematic calls are listed on the <a class="link" href="#all-calls">open calls page</a>.</p><p>If your interests fall outside the listed themes, you can apply through the open-topic call. It accepts expressions of interest (EOIs) on any subject that aligns with NZII’s&nbsp;objectives.</p></section>
       <section class="section" id="gl-researcher"><h2>The researcher</h2><p>Each collaboration is carried out by a researcher based mainly at IIT Delhi for 3 to 12 months. The researcher can join in one of two&nbsp;ways:</p><ol class="expect one"><li><b>A new hire</b><span>A researcher with a master’s degree or PhD, jointly selected by the academic collaborator and their IIT Delhi counterpart, and employed by IIT Delhi. A new hire may also make a short research visit (2 to 6 weeks) to the collaborator’s institution.</span></li><li><b>The collaborator’s PhD student</b><span>A doctoral student of the academic collaborator who spends 3 to 12 months at IIT Delhi working on the project.</span></li></ol><p>The academic collaborator provides research guidance throughout and works closely with their IIT Delhi counterpart and the NZII&nbsp;team.</p></section>
       <section class="section" id="gl-funds"><h2>What NZII funds</h2><p>Participation in the network is not a research grant to the academic collaborator or their institution. Instead, NZII&nbsp;funds:</p><ul class="bullets"><li><b>For a new hire:</b> their position at IIT Delhi for 3 to 12 months, and a 2 to 6 week research visit to the collaborator’s institution.</li><li><b>For the collaborator’s PhD student:</b> support for their 3 to 12 month stay at IIT Delhi.</li><li><b>Where needed:</b> a short visit by the academic collaborator to IIT Delhi.</li></ul><p>All support is subject to the approved budget and to IIT Delhi rules and&nbsp;procedures.</p></section>
       <section class="section" id="gl-who"><h2>Who can apply</h2><p>The call is open to academic collaborators who meet all of the&nbsp;following:</p><ul class="bullets"><li>a faculty member (assistant, associate or full professor) or research scientist at a recognised university or research institution;</li><li>at least five years of research experience after completing their PhD;</li><li>expertise relevant to one of the thematic areas, or to a proposed open-topic subject.</li></ul><p>You can apply individually or as a group. A group names one Lead Applicant, who is the main contact with NZII and coordinates the group’s&nbsp;work.</p><p>You may also name researchers at your own or other institutions whose expertise would complement the proposed research. NZII will consider these suggestions when building the wider research team, and those researchers may also submit their own&nbsp;EOIs.</p></section>
       <section class="section" id="gl-eoi"><h2>What to include in your EOI</h2><p>Submit your EOI through the online form (link to be added). It is not a full research proposal; it helps us understand your interests and the potential for collaboration. Please&nbsp;include:</p><ul class="bullets"><li>your academic and institutional profile;</li><li>your relevant research expertise and experience;</li><li>selected publications and research projects;</li><li>your interest in the thematic area and which parts of its indicative scope you propose to focus on, or your proposed topic for the open-topic call;</li><li>a suggested research direction, with potential research questions and approaches;</li><li>how the research could contribute to NZII’s objectives.</li></ul><p>You are welcome to propose changes to the indicative scope, objectives and deliverables set out in the thematic&nbsp;call.</p></section>
-      <section class="section" id="gl-criteria"><h2>Selection criteria</h2><p>The NZII team will assess each EOI&nbsp;on:</p><ul class="bullets"><li>relevant expertise in the thematic area;</li><li>research track record, including publications and projects;</li><li>the proposed research direction and its fit with the thematic objectives;</li><li>interest in interdisciplinary, collaborative research, and willingness to work closely with the NZII team.</li></ul><p>Shortlisted applicants will be invited for discussions before the final selection. That decision rests on the overall fit of the proposed collaboration and its potential contribution to NZII’s research&nbsp;agenda.</p></section>
       <section class="section" id="gl-process"><h2>Process and timeline</h2><ol class="apply-steps"><li><span class="sn" aria-hidden="true">1</span><div class="sb"><h3>Calls published</h3><p>NZII publishes thematic and open-topic calls on its&nbsp;website.</p></div></li><li><span class="sn" aria-hidden="true">2</span><div class="sb"><h3>EOI submission</h3><p>Applicants submit EOIs through the online form by the deadline (to be&nbsp;confirmed).</p></div></li><li><span class="sn" aria-hidden="true">3</span><div class="sb"><h3>Review and shortlisting</h3><p>The NZII team reviews EOIs and shortlists applicants (date to be&nbsp;confirmed).</p></div></li><li><span class="sn" aria-hidden="true">4</span><div class="sb"><h3>Discussions</h3><p>The NZII team meets shortlisted applicants to explore synergies and the proposed research&nbsp;direction.</p></div></li><li><span class="sn" aria-hidden="true">5</span><div class="sb"><h3>Joint research plan</h3><p>The academic collaborator and their IIT Delhi counterpart agree the research questions, scope, methodology, timelines, deliverables and plans for open-source&nbsp;release.</p></div></li><li><span class="sn" aria-hidden="true">6</span><div class="sb"><h3>Researcher appointment</h3><p>The researcher, a new hire or the collaborator’s PhD student, is identified and appointed through IIT&nbsp;Delhi.</p></div></li></ol></section>
-      <section class="section" id="gl-terms"><h2>Terms and conditions</h2><ul class="bullets"><li>Submitting an EOI does not guarantee selection or an offer of collaboration.</li><li>The final research scope, methodology, timelines and deliverables will be agreed between NZII and the selected academic collaborator.</li><li>The researcher’s recruitment, funding, affiliation and placement are subject to IIT Delhi rules and mutually agreed arrangements.</li><li>Research outputs, including models, code, data and documentation, will be made openly available in line with Schmidt Sciences’ open-source requirements, subject to legal, ethical and data-sharing constraints.</li><li>Publications, authorship, intellectual property and dissemination will be agreed before the research begins.</li><li>NZII may modify the call process or timelines as required.</li></ul></section>
+      <section class="section" id="gl-terms"><h2>Terms and conditions</h2><ul class="bullets"><li>Submitting an EOI does not guarantee an offer of collaboration.</li><li>The final research scope, methodology, timelines and deliverables will be agreed between NZII and the invited academic collaborator.</li><li>The researcher’s recruitment, funding, affiliation and placement are subject to IIT Delhi rules and mutually agreed arrangements.</li><li>Research outputs, including models, code, data and documentation, will be made openly available in line with Schmidt Sciences’ open-source requirements, subject to legal, ethical and data-sharing constraints.</li><li>Publications, authorship, intellectual property and dissemination will be agreed before the research begins.</li><li>NZII may modify the call process or timelines as required.</li></ul></section>
       <section class="section" id="gl-next"><h2>Questions</h2><p>Write to <span class="nb">Ashwini Mudgal</span> at <a class="link" href="mailto:ashwinim.cstaff@iitd.ac.in">ashwinim.cstaff@iitd.ac.in</a>, or read the <a class="link" href="#faqs">FAQs</a>.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#all-calls">See the open calls</a></div></section>
     </div>
   </div>
@@ -919,7 +906,7 @@ div.card.static:hover::before{opacity:0}
       <span class="label" id="apply-when">Round 2 · Deadline to be confirmed</span>
       <h1>Apply for an open <span class="teal">call</span></h1>
       <hr class="rule">
-      <p class="lead">All fields are required unless marked optional. New to the open calls? Read <a class="link" href="#open-calls" data-goto="hw-proposal">how to apply</a>&nbsp;first.</p>
+      <p class="lead">All fields are required unless marked optional. New to the open calls? Read <a class="link" href="#open-calls" data-goto="hw-guide">how to apply</a>&nbsp;first.</p>
     </div>
 
     <div class="form-wrap">
@@ -986,7 +973,7 @@ div.card.static:hover::before{opacity:0}
             <label class="dz"><input id="f-cv" name="cv" type="file" accept="application/pdf,.pdf" aria-labelledby="l-cv" required><span class="dz-icon" aria-hidden="true">PDF</span><span class="dz-text"><b>Choose a PDF</b> or drag it&nbsp;here</span><span class="dz-file" hidden><b class="fname"></b><span class="fsize"></span></span></label>
             <button type="button" class="dz-remove" hidden>Remove file</button>
           </div>
-          <div class="field"><span class="flabel" id="l-plan">Your research plan</span><span class="hint">Two to three pages, PDF only.<span data-lim></span> Cover your research objectives and scope, the methodology, how your objectives align with those of the call theme, and timelines and deliverables. See <a class="link" href="#open-calls" data-goto="hw-docs">what to include</a>.</span>
+          <div class="field"><span class="flabel" id="l-plan">Your research plan</span><span class="hint">Two to three pages, PDF only.<span data-lim></span> Cover your research objectives and scope, the methodology, how your objectives align with those of the call theme, and timelines and deliverables. See <a class="link" href="#guidelines" data-goto="gl-eoi">what to include</a>.</span>
             <label class="dz"><input id="f-plan" name="researchPlan" type="file" accept="application/pdf,.pdf" aria-labelledby="l-plan" required><span class="dz-icon" aria-hidden="true">PDF</span><span class="dz-text"><b>Choose a PDF</b> or drag it&nbsp;here</span><span class="dz-file" hidden><b class="fname"></b><span class="fsize"></span></span></label>
             <button type="button" class="dz-remove" hidden>Remove file</button>
           </div>
@@ -1093,6 +1080,7 @@ div.card.static:hover::before{opacity:0}
   <div class="ft-bottom"><span>Net Zero India Initiative · Research, pathways and evidence</span><span>Made for curiosity, grounded in evidence.</span></div>
 </footer>
 
+<script src="/open-calls/calls.js"></script>
 <script>
 /* ============================================================
    SETTINGS
@@ -1100,10 +1088,12 @@ div.card.static:hover::before{opacity:0}
    Until DEADLINE is set every call shows as Live with no countdown, and "To be confirmed" appears wherever
    a date would go. SITE_TODAY can hold a review date (YYYY-MM-DD); null uses the real date.
    ============================================================ */
-var ROUND = 'Round 2';
-var SITE_TODAY = null;
-var DEADLINE = null;          /* application deadline, e.g. '2027-01-31T23:59:00+05:30' */
-var DECISION = null;          /* selection of open call, e.g. '2027-03-01' */
+/* Round settings and the calls themselves live in /open-calls/calls.js, shared with the main site */
+var OC = window.NZII_OPEN_CALLS || { calls: [] };
+var ROUND = OC.round || '';
+var SITE_TODAY = null;        /* a review date (YYYY-MM-DD); null uses the real date */
+var DEADLINE = OC.deadline;
+var DECISION = OC.decision;
 var TBC = 'To be confirmed';
 /* The call shown in the right-hand panel on the home page. Its "View more" button opens the Open calls listing. */
 var FEATURED = 'employment';
@@ -1113,168 +1103,29 @@ var MONTHS = ['January','February','March','April','May','June','July','August',
 function longDate(s){ var p=String(s).slice(0,10).split('-'); return (+p[2])+' '+MONTHS[p[1]-1]+' '+p[0]; }
 function shortDate(s){ var p=String(s).slice(0,10).split('-'); return (+p[2])+' '+MONTHS[p[1]-1].slice(0,3)+' '+p[0]; }
 
-/* ===== Round 2 calls (2 Nov) =====
-   Call 1 is the Round 1 document (Feb 2026); its dates for this round are to be confirmed.
-   Calls 2-4 come from the Round_02 documents: Biodiversity (the master structure for open calls), Capital
-   mobilisation ("Open Call 1") and Agent-based modelling ("Open Call 2"). Their text follows the documents,
-   with British spelling and the NZII name. Nothing is said twice within a call page (user, 2 Nov): where two parts said the same thing, the copy in the
-   section where it belongs stays and the other goes. Opening lines for Calls 2–4 follow the house style of Call 1
-   ("We fund a researcher to…", NZII voice); Call 2's document Aim repeated its objectives word for word. */
-/* Who can apply for Calls 1, 3 and 4. Stay and dates sit in the call's key facts, so they are not repeated here */
-var ELIG_PHD = [
-  'The applicant should be a PhD Scholar or Post-doctoral Fellow associated with an academic institution.',
-  'Applicants will need the supervisor’s permission to work on the open call.'
-];
-var CALLS = [
-  { id:'employment', no:1, theme:'Employment',
-    title:'Modelling employment shifts in India’s energy transition',
-    promise:'We fund a researcher to estimate where, when and for whom jobs are created and lost as India moves to net zero.',
-    pi:'Dr Kaveri Iychettira', piRole:'Assistant Professor, School of Public Policy, IIT Delhi',
-    who:'PhD scholars and postdoctoral fellows', months:[3,6], monthsLabel:'3 to 6 months', window:null, positions:null, elig:ELIG_PHD,
-    about:[
-      'The energy transition is an economic and social transformation as much as a technical one. It reshapes infrastructure, supply chains and the workforce. In 2023 renewable energy employed 16.2 million people worldwide, 1.02 million of them in India (ILO, 2024).',
-      'Earlier studies have estimated jobs in renewables and, to a lesser extent, losses in fossil-fuel industries. Few look at direct, indirect and induced effects along supply chains, or at the quality of the jobs involved. No study yet links high-resolution maps of India’s future energy infrastructure to net employment shifts. NZII’s spatial modelling makes that possible.'
-    ],
-    objectives:[
-      'Choose the best method to project net direct and indirect employment shifts from NZII’s high-resolution energy-system results for FY2026 to FY2071.',
-      'Estimate spatial and temporal patterns of employment shifts across technologies and lifecycle stages (fossil-fuel generation and fuel supply, renewables and grids, manufacturing, construction, operation and decommissioning), by sector (such as transport, steel, cement, aluminium and chemicals) and region.',
-      'Assess the distributional effects, including changes in the nature of jobs, skills needs and gender equity.',
-      'Select, calibrate and validate a spatially resolved employment model for India that can join the NZII framework, or adapt one where existing models fall short.'
-    ],
-    deliverables:['A report on spatially detailed net employment projections for India.','Open datasets of employment-shift estimates by place, year and scenario.','One paper submitted to a peer-reviewed journal within one year of the visit.'],
-    workplan:null, expertise:null },
-  { id:'biodiversity', no:2, theme:'Biodiversity',
-    title:'Modelling multitaxa habitat suitability and optimising spatial buffers for long-term biodiversity persistence',
-    promise:'We fund a researcher to map where India’s species could find suitable habitat in a changing climate, and to design buffers that keep those habitats connected.',
-    pi:'Dr Rajarshi Dasgupta', piRole:'Associate Professor, School of Public Policy, IIT Delhi',
-    who:'Researchers affiliated with a university or research institution', months:[1,6], monthsLabel:'Up to 6 months', window:null,
-    positions:'1 visiting researcher or postdoctoral fellow',
-    about:[
-      'This call is intended to contribute a focused biodiversity-modelling capability to the NZII modelling effort, using transparent and reproducible geospatial analysis.',
-      'Biodiversity persistence depends on the availability, quality, configuration, and connectivity of suitable habitats, as well as the capacity of species to respond to changing environmental and climatic conditions. However, conservation planning often faces the challenge of accounting for the differing habitat requirements and spatial distributions of multiple taxonomic groups while anticipating how these patterns may change under alternative future scenarios.',
-      'Multitaxa species distribution modelling offers an opportunity to assess habitat suitability across species and taxonomic groups within a common analytical framework, identify areas of shared habitat importance, and examine relationships between species distributions, environmental conditions, and landscape characteristics. Integrating these predictions with alternative environmental and climate scenarios can help identify potential shifts in habitat suitability, changes in habitat connectivity, and areas where conservation priorities may remain stable or become more vulnerable in the future.'
-    ],
-    objIntro:null,
-    objectives:[
-      'Developing and validating a multitaxa species distribution modelling approach.',
-      'Predicting habitat suitability under baseline conditions and a feasible set of alternative scenarios.',
-      'Identifying priority habitat areas and optimising spatial habitat buffers to support biodiversity conservation under changing conditions.',
-      'Assess landscape connectivity among priority habitats under alternative scenarios.'
-    ],
-    deliverables:[
-      'A validated and reproducible modelling workflow integrating biodiversity records and environmental predictors for selected taxonomic groups.',
-      'Spatial predictions identifying potential habitat persistence, loss, gain, and redistribution.',
-      'Spatial identification of priority habitats, accompanied by an assessment of habitat representation, fragmentation, and connectivity across selected taxonomic groups. Connectivity maps and comparative metrics will identify potential ecological connections, isolated habitat patches, and changes in landscape connectivity across baseline and alternative scenarios.',
-      'Comparative evaluation of alternative habitat-buffer configurations to identify spatial priorities that improve habitat representation and connectivity under baseline and alternative scenarios.',
-      'A set of biodiversity-sensitive spatial planning outputs.'
-    ],
-    expected:[
-      'Work closely with the NZII modelling team and agree on a feasible workplan and deliverables during inception.',
-      'Work on two or more objectives respective to the duration he/she wants to spend at IIT Delhi.',
-      'Provide brief progress updates at agreed intervals and raise data or execution risks early.',
-      'Share outputs and documentation in formats agreed with IIT Delhi.'
-    ],
-    eligRows:[
-      ['Duration','Full-time engagement is preferred, subject to final programme arrangements.'],
-      ['Institutional affiliation','Applicants should be affiliated with a university, research institution or recognised academic organisation. Independent unaffiliated applicants are not eligible unless the programme confirms otherwise.'],
-      ['Permission','Applicants must obtain permission/NOC from their supervisor or institution to undertake the assignment.'],
-      ['Relevant expertise','Species distribution modelling; ecological or habitat modelling; biodiversity informatics; GIS and remote sensing; spatial statistics; landscape ecology; conservation planning; optimisation or multi-criteria spatial analysis.'],
-      ['Preferred skills','Experience with R or Python and reproducible geospatial workflows; familiarity with presence-only or presence–absence biodiversity data; ability to document assumptions and uncertainty.'],
-      ['Selection basis','Relevant prior work, publications or research outputs, methodological fit, and feasibility of the proposed approach.']
-    ],
-    docs:[
-      'A research plan (max 2 MB).',
-      'A CV (max 2 MB) including relevant publications, reports, code repositories, or research outputs.',
-      'The student must submit a letter of recommendation from their supervisor for a research visit to IIT Delhi, acknowledging that they will be visiting for the intended number of months.'
-    ],
-    maxMB:2,
-    contact:{name:'Dr Ekta Baranwal', email:'ekta1988.cstaff@iitd.ac.in', cc:[['Ashwini Mudgal','ashwinim.cstaff@iitd.ac.in'],['Rajarshi Dasgupta','rajarshidg1@iitd.ac.in']]},
-    workplan:null, expertise:null },
-  { id:'capital', no:3, theme:'Capital mobilisation',
-    title:'Modelling capital mobilisation for India’s energy transition',
-    promise:'We fund a researcher to estimate how much capital India’s net-zero pathways need, where and how fast it can be raised, and who bears the cost.',
-    pi:'Dr Kaveri Iychettira', piRole:'Assistant Professor, School of Public Policy, IIT Delhi',
-    who:'PhD scholars and postdoctoral fellows', months:[3,6], monthsLabel:'3 to 6 months', window:'Apr to Oct 2027', positions:null,
-    elig:ELIG_PHD,
-    about:[
-      'It is commonly asserted that an abundance of financial capital will be committed to a global net-zero economy (Glasgow Financial Alliance for Net Zero, 2022 in Greig & Finch 2025). However, there is a mismatch between the traditional investment parameters associated with global financial capital supplies and the infrastructure investment opportunities of net-zero transitions. Net-zero transitions are highly capital-intensive as they involve technologies with higher upfront capital costs, but typically lower operating costs compared to conventional energy systems.',
-      'System level supply side costs in particular are determined by models that optimise clean energy and industrial decarbonisation technology deployment to meet the projected demand for energy and materials while satisfying an emissions constraint on a least-cost basis. Such models assume frictionless allocation of unlimited capital and simulate perfect coordination among stakeholders which make assets materialise instantaneously as needed. In reality, project developers proceed in deliberate, discrete stages, and must deal with path dependency and chicken-and-egg challenges. This module will draw on reverse-engineering methods (Greig et al. 2023; Uden et al. 2022) applied in prior net-zero projects (Greig and Finch 2025).'
-      /* The document's third paragraph ("The objective of this module is to interrogate…") is left out: objective 2 says the same */
-    ],
-    objIntro:'Collaborative work will:',
-    objectives:[
-      'Conduct research to analyse the incremental costs of the demand side transition, with a particular view towards how those costs are distributed across India’s consumers (especially households and businesses) and the policies needed to enable demand side transitions and mitigate the impacts of costs on those populations. It is likely that the assessment of incremental demand side costs will lead to the re-running of demand side models.',
-      'Interrogate NZII’s results from the perspective of the mobilisation of investment capital needed to deliver the infrastructure associated with envisioned transitions, specifically incorporating the timescales and sequencing of investment decision-making and capital-allocation for real-world infrastructure projects.',
-      'Evaluate potential sources of both domestic and international capital (equity and debt) and policy options to align the investment risk profile with the risk profile of various capital supplies.'
-    ],
-    deliverables:[
-      'Capital spends over time by sector, state, and technology for low-carbon and energy-efficient devices purchased by consumers; impact on households and options to maintain affordability.',
-      'Capital investment for clean energy and industrial infrastructure over time by sector, state, and technology to be mobilised; evaluation of financing options and policy opportunities to increase the supply and reduce the cost of capital.'
-    ],
-    refs:[
-      ['Glasgow Financial Alliance for Net Zero, Press Release 3 November 2021, Amount of Finance Committed to Achieving 1.5°C Now at Scale Needed to Deliver the Transition.','https://www.gfanzero.com/'],
-      ['Greig, Chris, and Benjamin T Finch. 2025. “Downscaling – Capital Mobilisation.” In <i>Net Zero Australia</i>, Rev 2.','https://www.netzeroaustralia.net.au/wp-content/uploads/2023/04/Downscaling-Capital-mobilisation.pdf'],
-      ['Greig, Chris, David Keto, Scott Hobart, Benjamin Finch, and Ryan Winkler. 2023. “Speeding up Risk Capital Allocation to Deliver Net-Zero Ambitions.” <i>Joule</i> 7 (2): 239–43.','https://doi.org/10.1016/j.joule.2023.01.003'],
-      ['Uden, Sam, Robert Socolow, and Chris Greig. 2022. “Bridging Capital Discipline and Energy Scenarios.” <i>Energy &amp; Environmental Science</i> 15 (8): 3114–18.','https://doi.org/10.1039/D2EE01244H']
-    ],
-    workplan:null, expertise:null },
-  { id:'agent-based', no:4, theme:'Agent-based modelling',
-    title:'Agent-based modelling of India’s energy transition',
-    promise:'We fund a researcher to build an agent-based model of how the separate choices of many different actors together shape India’s energy transition.',
-    pi:'Dr Kaveri Iychettira', piRole:'Assistant Professor, School of Public Policy, IIT Delhi',
-    who:'PhD scholars and postdoctoral fellows', months:[3,6], monthsLabel:'3 to 6 months', window:'Apr to Oct 2027', positions:null,
-    elig:ELIG_PHD,
-    about:[
-      'India’s transition towards a net-zero economy will involve investment and technology-adoption decisions by a diverse set of actors, including electricity generators, investors, financial institutions, policymakers, technology providers and consumers. These actors differ in their objectives, expectations, access to information and finance, risk perceptions, and responses to policy and market conditions. Their individual decisions and interactions can have important implications for the pace, direction and distribution of the energy transition.',
-      'Conventional energy-system models typically represent the energy system through system-wide optimisation and aggregate decision-making. This research will explore an alternative approach by developing an agent-based model (ABM) of India’s energy system that explicitly represents heterogeneous actors and their decentralised decisions.',
-      'The work will contribute to the broader objective of the Net Zero India Initiative of developing transparent, open and reproducible tools for understanding alternative pathways for India’s energy transition.'
-    ],
-    objIntro:'The study is expected to include, but need not be limited to, the following:',
-    objLabels:true,
-    objectives:[
-      'Identification and characterisation of key actors: Identify the relevant actors in India’s energy system and characterise their objectives, constraints, incentives, information and decision-making processes.',
-      'Development of the agent-based framework: Design an agent-based model that represents interactions across electricity markets, financial markets, technology choices and policy environments.',
-      'Representation of decision-making: Develop rules and mechanisms to represent investment, financing and technology-adoption decisions under different economic, technological and policy conditions. Where appropriate, the model may incorporate bounded rationality, heterogeneous expectations, risk perceptions, learning and adaptive behaviour.',
-      'Financing and investment constraints: Examine how availability and cost of finance, risk, expected returns, access to capital and other financial constraints influence investment decisions and technology adoption.',
-      'Technology adoption and diffusion: Represent the adoption and deployment of different energy technologies and examine how technology costs, performance, expectations, learning and interactions among actors influence their diffusion.',
-      'Policy and institutional interactions: Represent relevant policy instruments and institutional conditions and examine how changes in policy design, incentives and regulations affect the decisions of different actors.',
-      'Integration of empirical data: Identify and integrate relevant empirical data on energy technologies, investment, financing, electricity markets, technology adoption and policy conditions to inform model parameters and decision rules.',
-      'Scenario development and analysis: Develop scenarios exploring alternative technological, economic, financial and policy conditions and analyse the resulting energy-transition pathways.',
-      'Emergent system-level outcomes: Examine how decentralised decisions and interactions among heterogeneous actors give rise to aggregate outcomes, including investment patterns, technology deployment and the pace and direction of the energy transition.',
-      'Model validation and robustness: Conduct sensitivity analysis, calibration and validation where feasible, and assess the robustness of results to alternative assumptions, behavioural rules and parameter values.'
-    ],
-    delivIntro:'The selected researcher(s) will be expected to contribute to:',
-    deliverables:[
-      'A conceptual framework identifying key actors, interactions and decision-making processes relevant to India’s energy transition.',
-      'A functional agent-based model of India’s energy system, with clearly documented actor characteristics, decision rules and interactions.',
-      'A database of relevant empirical inputs, parameters and assumptions supporting the model.',
-      'Open-source and reproducible model code and associated documentation.',
-      'Research papers, reports and presentations communicating the methodology and findings.'
-    ],
-    workplan:null, expertise:null }
-];
+var CALLS = OC.calls;
 
-var FAQS = [
+var FAQS = [ /* From the General Guidelines (Nov 2026) */
   ['Eligibility', [
-    ['Who can apply?', 'Eligible applicants should be associated with an academic or not-for-profit organisation or NGO (non-governmental) or think-tanks, and will need their supervisor’s or institution’s permission to work on the open call. Each call page lists the exact conditions.'],
-    ['I am based outside India. Can I apply?', 'The call documents do not require an affiliation with an institution in India. Calls 1, 3 and 4 are for PhD Scholars or Post-doctoral Fellows associated with an academic institution. Call 2 is for applicants affiliated with a university, research institution or recognised academic organisation.'],
-    ['I am an independent researcher. Can I apply?', 'Applicants should be associated with an academic or not-for-profit organisation, NGO or think-tank. Call 2 states that independent unaffiliated applicants are not eligible unless the programme confirms otherwise.'],
-    ['Do I need permission from my supervisor or institution?', 'Yes. You will need your supervisor’s or institution’s permission to work on the open call.']
+    ['Who can apply?', 'Academic collaborators who are a faculty member (assistant, associate or full professor) or research scientist at a recognised university or research institution, with at least five years of research experience after completing their PhD, and expertise relevant to one of the thematic areas or to a proposed open-topic subject.'],
+    ['Can we apply as a group?', 'Yes. You can apply individually or as a group. A group names one Lead Applicant, who is the main contact with NZII and coordinates the group’s work.'],
+    ['Can I suggest other researchers?', 'Yes. You may name researchers at your own or other institutions whose expertise would complement the proposed research. NZII will consider these suggestions when building the wider research team, and those researchers may also submit their own EOIs.'],
+    ['My interests fall outside the listed themes. Can I apply?', 'Yes, through the open-topic call. It accepts expressions of interest on any subject that aligns with NZII’s objectives.']
   ]],
-  ['Your application', [
-    ['Can I propose work outside the listed objectives?', 'Call 1 says: we are also open to well-reasoned proposals outside of this scope but broadly aligned with the ideas identified in this theme. For the other calls, see the objectives on each call page.'],
-    ['What should my research plan include?', 'Research objectives and scope, the methodology, a note on how the research objectives align with the objectives listed in the description of the specific open call theme, and timelines and deliverables. It should be 2–3 pages long and in PDF format only.']
+  ['Your expression of interest', [
+    ['What should my EOI include?', 'Your academic and institutional profile; your relevant research expertise and experience; selected publications and research projects; your interest in the thematic area and which parts of its indicative scope you propose to focus on, or your proposed topic for the open-topic call; a suggested research direction, with potential research questions and approaches; and how the research could contribute to NZII’s objectives.'],
+    ['Is the EOI a full research proposal?', 'No. It helps us understand your interests and the potential for collaboration.'],
+    ['Can I propose changes to a call’s scope?', 'Yes. The thematic calls are starting points for discussion, not fixed specifications. You may focus on a subset of the scope and deliverables, and you are welcome to propose changes to the indicative scope, objectives and deliverables.']
   ]],
-  ['Funding and logistics', [
-    ['What does the honorarium cover?', 'The honorarium is intended to contribute to living expenses during the assignment in India. One economy class round-trip air ticket may be arranged by IIT Delhi, subject to programme approval and applicable travel rules.'],
-    ['How is the honorarium paid?', 'The amount is to be confirmed. A portion of the honorarium may be linked to submission and acceptance of agreed deliverables.'],
-    ['How long will I spend at IIT Delhi?', '3–6 months for Calls 1, 3 and 4, and up to 6 months for Call 2. Calls 3 and 4 run between April 2027 and October 2027; dates for Calls 1 and 2 are to be confirmed.'],
-    ['Can a senior colleague visit with me?', 'The application form asks whether a senior researcher from your research group might be interested in visiting the School of Public Policy for a short duration along with you, and whether they would be open to giving a seminar or conducting a short training session.']
+  ['Funding and the researcher', [
+    ['Is this a research grant?', 'No. Participation in the network is not a research grant to the academic collaborator or their institution. NZII funds the researcher who carries out the collaboration and, where needed, a short visit by the academic collaborator to IIT Delhi. All support is subject to the approved budget and to IIT Delhi rules and procedures.'],
+    ['Who carries out the research?', 'A researcher based mainly at IIT Delhi for 3 to 12 months: either a new hire with a master’s degree or PhD, jointly selected by you and your IIT Delhi counterpart and employed by IIT Delhi, or your own PhD student, who spends 3 to 12 months at IIT Delhi working on the project.'],
+    ['Can the researcher visit my institution?', 'A new hire may make a short research visit (2 to 6 weeks) to the collaborator’s institution, which NZII funds.']
   ]],
   ['Selection and after', [
-    ['How are applications assessed?', 'Applicants will be assessed by a selection committee, based on their prior work and publications in the theme area and of the group they are associated with. For Call 2, the selection basis is relevant prior work, publications or research outputs, methodological fit, and feasibility of the proposed approach.'],
-    ['When will I hear back?', 'Selection of open call: '+(DECISION?longDate(DECISION):'to be confirmed')+'.'],
-    ['What will I need to deliver?', 'The deliverables set out in your call. For example, Call 1 asks for a report and open-source datasets.']
+    ['What happens after shortlisting?', 'Shortlisted applicants are invited for discussions before the final selection. The academic collaborator and their IIT Delhi counterpart then agree the research questions, scope, methodology, timelines, deliverables and plans for open-source release, and the researcher is identified and appointed through IIT Delhi.'],
+    ['When will I hear back?', 'Shortlisting: '+(DECISION?longDate(DECISION):'to be confirmed')+'.'],
+    ['Who owns the research outputs?', 'Research outputs, including models, code, data and documentation, will be made openly available in line with Schmidt Sciences’ open-source requirements, subject to legal, ethical and data-sharing constraints. Publications, authorship, intellectual property and dissemination will be agreed before the research begins.']
   ]]
 ];
 
@@ -1387,15 +1238,29 @@ var FAQS = [
 
   /* ---------- Call cards (listing page and overview) ---------- */
   var S=status();
+  /* Round 2 call documents (Dec 2026): every call follows the General Guidelines (3 to 12 months, faculty or
+     research scientists); the hidden Round 1 form still reads these, so they get the guideline values */
+  CALLS.forEach(function(c){ c.months=c.months||[3,12]; c.monthsLabel=c.monthsLabel||'3 to 12 months'; c.who=c.who||'Faculty members or research scientists'; });
+  function leadName(c){ return c.lead||'To be assigned'; }
+  function teaser(c){ return c.about&&c.about.length?c.about[c.about.length>3?2:1]||c.about[0]:''; }
+  /* A document in the brand's file style: icon, title, PDF · pages · size, and a download button */
+  function docCard(d,title,tone){
+    if(!d||!d.url) return '';
+    var meta=['PDF'].concat(d.pages?[d.pages+(d.pages===1?' page':' pages')]:[]).concat(d.kb?[d.kb+' KB']:[]).join(' · ');
+    return '<a class="docf'+(tone?' '+tone:'')+'" href="'+esc(d.url)+'" target="_blank" rel="noopener">'+
+      '<svg class="docf-ic" viewBox="0 0 40 48" aria-hidden="true"><path class="pg" d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path class="fold" d="M26 2v10h10"/><path class="ln" d="M11 20h16M11 26h18M11 32h12"/><rect class="tag" x="1" y="34" width="22" height="10" rx="2"/><text x="12" y="41.6" text-anchor="middle">PDF</text></svg>'+
+      '<span class="docf-t"><b>'+esc(title)+'</b><span>'+meta+'</span><span class="sr-only"> (opens in a new tab)</span></span>'+
+      '<span class="docf-dl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M6 20h12"/></svg></span></a>';
+  }
   /* Between rounds (31 Oct): the listing says Closed and the Apply tab is hidden until a call opens */
-  if(!S.open){ document.querySelectorAll('.main-nav a[data-sec="apply"],.mobile-nav a[data-sec="apply"]').forEach(function(a){a.style.display='none'}); }
+  document.querySelectorAll('.main-nav a[data-sec="apply"],.mobile-nav a[data-sec="apply"]').forEach(function(a){a.style.display='none'}); /* until the EOI form link is set */
   function cardHTML(c){
     return '<li class="card" data-open="'+S.open+'">'+
       '<div class="call-top"><span class="st '+S.cls+'">'+S.label+'</span><span class="call-no">Call '+c.no+' · '+esc(c.theme)+'</span></div>'+
       '<h3><a href="#call-'+c.id+'">'+esc(c.title)+'</a></h3>'+
-      (c.promise?'<p class="promise">'+esc(c.promise)+'</p>':'')+
-      '<dl><div><dt>Open to</dt><dd>'+esc(c.who)+'</dd></div><div><dt>Stay</dt><dd>'+c.monthsLabel+'</dd></div>'+(DEADLINE?'<div><dt>'+(S.open?'Closes':'Closed')+'</dt><dd>'+shortDate(DEADLINE)+'</dd></div>':'')+'</dl>'+
-      '<div class="card-foot"><span>Host: '+esc(c.pi)+'</span><span class="go" aria-hidden="true">Read the call →</span></div></li>';
+      '<p class="promise">'+esc(teaser(c))+'</p>'+
+      '<dl><div><dt>NZII Academic Lead</dt><dd>'+esc(leadName(c))+'</dd></div>'+(DEADLINE?'<div><dt>'+(S.open?'Closes':'Closed')+'</dt><dd>'+shortDate(DEADLINE)+'</dd></div>':'')+'</dl>'+
+      '<div class="card-foot"><span>'+(c.doc&&c.doc.url?'<a class="link" href="'+esc(c.doc.url)+'" target="_blank" rel="noopener">Call document (PDF)</a>':'')+'</span><span class="go" aria-hidden="true">Read the call →</span></div></li>';
   }
   byId('call-list').innerHTML=CALLS.map(cardHTML).join('');
   /* The round's dates on the listing (Round 2: to be confirmed) */
@@ -1418,11 +1283,18 @@ var FAQS = [
   byId('g-status').innerHTML='<span class="st '+S.cls+'">'+S.label+'</span><b>'+ROUND+'</b>'+(!S.open?'<span>Closed on '+longDate(DEADLINE)+'</span>':S.days!=null?'<span>'+(S.days===1?'1 day':S.days+' days')+' left to apply</span>':'');
   if(DEADLINE) byId('g-deadline').innerHTML='<b>'+longDate(DEADLINE)+'</b><span>application&nbsp;deadline</span>';
 
-  /* ---------- How to apply, step 4: the button only while the round is open ---------- */
-  if(DEADLINE) byId('st-apply').textContent='Apply online by '+longDate(DEADLINE);
-  if(DECISION) byId('st-hear').textContent='Hear back by '+longDate(DECISION);
-  if(S.open) byId('step-left').textContent=S.days!=null?(S.days===1?'1 day':S.days+' days')+' left':'Deadline to be confirmed';
-  else byId('step-act').innerHTML='<span class="muted">Applications for this round closed on '+longDate(DEADLINE)+'.</span>';
+  /* ---------- Home: the calls, counted from calls.js ---------- */
+  var nTheme=CALLS.filter(function(c){return !c.openTopic}).length, hasOpen=CALLS.length>nTheme;
+  byId('g-calls').innerHTML='<b>'+(nTheme===1?'1 thematic call':nTheme+' thematic calls')+'</b><span>'+(hasOpen?'and an open-topic&nbsp;call':'for research&nbsp;collaboration')+'</span>';
+
+  /* ---------- Downloads: a button once the document is set in calls.js, a quiet note until then ---------- */
+  function docLink(d,label){
+    return d&&d.url?'<a class="btn line" href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(label)+' <span class="muted">(PDF)</span></a>'
+              :'<span class="doc-soon">'+esc(label.replace(/^Download the /,'The '))+' will be available to download&nbsp;soon</span>';
+  }
+  document.querySelectorAll('[data-doc]').forEach(function(el){ el.outerHTML=docLink(OC[el.dataset.doc],el.dataset.label); });
+  document.querySelectorAll('[data-doccard]').forEach(function(el){ el.outerHTML=docCard(OC[el.dataset.doccard],el.dataset.label,el.dataset.tone||''); });
+
   /* Dates elsewhere: the apply page, its side panel and the confirmation page */
   if(DEADLINE){ byId('apply-when').textContent=ROUND+' · Closes '+longDate(DEADLINE); byId('side-when').textContent='Closes '+longDate(DEADLINE); byId('nx-close').textContent=longDate(DEADLINE); }
   if(DECISION) byId('nx-decision').textContent=longDate(DECISION);
@@ -1444,7 +1316,7 @@ var FAQS = [
   byId('theme-list').innerHTML=CALLS.map(function(c){
     return '<li class="tile"><a href="#call-'+c.id+'">'+
       '<span class="tile-top"><span class="st '+S.cls+'">'+S.label+'</span><span class="call-no">Call '+c.no+' · '+esc(c.theme)+'</span></span>'+
-      '<b>'+esc(c.title)+'</b><span class="tile-meta">Stay: '+c.monthsLabel+'</span>'+
+      '<b>'+esc(c.title)+'</b><span class="tile-meta">NZII Academic Lead: '+esc(leadName(c))+'</span>'+
       '<span class="tile-go" aria-hidden="true">→</span></a></li>';
   }).join('');
   var F=findCall(FEATURED)||CALLS[0], more=CALLS.length-1;
@@ -1475,49 +1347,38 @@ var FAQS = [
      Sections as on the Round 1 pages. The master structure (Call 2, Nov 2026) adds "What you will be expected to do",
      an eligibility table, its own documents and contact; Call 3 adds references. A section shows only when the call has it.
      The contents links keep the call's own address, so they scroll the page instead of leaving it. */
-  var CONTACT={name:'Ms Ashwini Mudgal',email:'ashwinim.cstaff@iitd.ac.in'};
+  /* Sections follow the Round 2 call documents (Dec 2026), in their order and wording; the side panel carries the
+     key facts, the documents (as on the NZII team's reference) and who can apply. */
   function renderCall(c){
-    function list(a,labels){return '<ul class="bullets">'+a.map(function(x){
-      var i=labels?x.indexOf(': '):-1;                                   /* "Label: text" items get a bold label */
-      return '<li>'+(i>0?'<b>'+esc(x.slice(0,i))+'</b>: '+esc(x.slice(i+2)):esc(x))+'</li>'}).join('')+'</ul>'}
-    function link(id,txt){return '<a class="link" href="#open-calls" data-goto="'+id+'">'+txt+'</a>'}
-    var by=DEADLINE?' by <b>'+longDate(DEADLINE)+'</b>':'';
-    var applyBtn=S.open?'<a class="btn" href="#apply" data-apply="'+c.id+'">Apply to this call</a>':'<a class="btn" aria-disabled="true">Applications closed</a>';
-    var wp=c.workplan?'<div class="sub"><h3>Suggested work plan</h3><div class="tbl"><table><tbody>'+c.workplan.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</tbody></table></div></div>':'';
-    var ex=c.expertise?'<div class="sub"><h3>Expertise we are looking for</h3><p>'+esc(c.expertise)+'</p></div>':'';
-    var intro=c.objIntro===undefined?'Your work could advance one or more of these objectives. We also welcome well-reasoned proposals outside them that stay close to the&nbsp;theme.':(c.objIntro?esc(c.objIntro):'');
-    var k=c.contact||CONTACT, mail='mailto:'+k.email+(k.cc?'?cc='+k.cc.map(function(x){return x[1]}).join(','):'');
-    var secs=[
-      ['c-about','About this call',c.about.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')],
-      ['c-scope','What we want to achieve',(intro?'<p>'+intro+'</p>':'')+list(c.objectives,c.objLabels)+ex],
-      ['c-deliver','What you will deliver',(c.delivIntro?'<p>'+esc(c.delivIntro)+'</p>':'')+list(c.deliverables)+wp]
-    ];
-    if(c.expected) secs.push(['c-expect','What you will be expected to do',list(c.expected)]);
-    secs.push(['c-elig','Who can apply',c.eligRows?
-      '<div class="tbl kv"><table><tbody>'+c.eligRows.map(function(r){return '<tr><th scope="row">'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join('')+'</tbody></table></div>':
-      '<ol class="numbered">'+c.elig.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>']);
-    secs.push(['c-terms','Remuneration terms','<p>Honorarium amounts are to be confirmed. See the full '+link('hw-terms','remuneration terms')+'.</p>']);
-    secs.push(['c-apply','How to apply',(c.docs?
-      '<p>Submit the following through the online form'+by+':</p>'+list(c.docs)+'<p>See '+link('hw-docs','what to include')+'.</p>':
-      '<p>Complete the online form'+by+'. You will need a research plan of two to three pages and your CV, both as PDFs. See '+link('hw-docs','what to include')+' and '+link('hw-assess','how we assess applications')+'.</p>')+
-      '<div>'+applyBtn+'</div>']);
-    secs.push(['c-contact','People','<div class="two"><div class="person"><span class="label">Host PI</span><b>'+esc(c.pi)+'</b><span class="muted">'+esc(c.piRole)+'</span></div>'+
-      '<div class="person"><span class="label">Questions</span><b>'+esc(k.name)+'</b><a class="link" href="'+mail+'">'+k.email+'</a>'+
-      (k.cc?'<span class="muted">Opens one email with '+k.cc.map(function(x){return esc(x[0])}).join(' and ')+' in&nbsp;copy.</span>':'')+'</div></div>']);
-    if(c.refs) secs.push(['c-refs','References','<ol class="refs">'+c.refs.map(function(r){return '<li>'+r[0]+' <a class="link" href="'+r[1]+'" target="_blank" rel="noopener">'+r[1]+'</a>.</li>'}).join('')+'</ol>']);
+    function list(a){return '<ul class="bullets">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
+    function paras(a){return (a||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')}
+    function scope(a){return '<ol class="scope">'+a.map(function(x,i){
+      return '<li><span class="sc-n" aria-hidden="true">'+(i<9?'0':'')+(i+1)+'</span><div><b>'+esc(x[0]||'')+'</b><p>'+esc(x[1])+'</p>'+
+        (x[2]?'<ul class="bullets">'+x[2].map(function(y){return '<li><b>'+esc(y[0])+':</b> '+esc(y[1])+'</li>'}).join('')+'</ul>':'')+'</div></li>'}).join('')+'</ol>'}
+    var eoiBtn=OC.eoi&&S.open?'<a class="btn" href="'+esc(OC.eoi)+'" target="_blank" rel="noopener">Submit Expression of Interest</a>':
+      S.open?'<a class="btn" href="#guidelines" data-goto="gl-eoi">How to express interest</a>':'<a class="btn" aria-disabled="true">Applications closed</a>';
+    var secs=[['c-about',c.openTopic?'About this call':'About the research',paras(c.about)]];
+    if(c.scope&&c.scope.length) secs.push(['c-scope','Indicative research scope',paras(c.scopeIntro)+scope(c.scope)+paras(c.scopeOutro)]);
+    if(c.eoi&&c.eoi.length) secs.push(['c-eoi','What your EOI should explain',paras(c.eoiIntro)+list(c.eoi)]);
+    secs.push(['c-deliver','Expected contributions',paras(c.delivIntro)+(c.deliverables.length?list(c.deliverables):'')+paras(c.delivOutro)]);
+    secs.push(['c-expertise','Expertise sought',paras(c.expertiseIntro)+(c.expertise.length?list(c.expertise):'')+paras(c.expertiseOutro)]);
+    secs.push(['c-collab','Collaboration arrangements','<p>'+esc(OC.collaboration||'')+'</p>']);
+    secs.push(['c-apply','How to apply','<p>'+esc(OC.howToApply||'')+'</p><p class="muted">Important dates: '+(DEADLINE?'apply by '+longDate(DEADLINE):'to be confirmed')+'.</p><div class="hero-act">'+eoiBtn+'<a class="btn line" href="#guidelines">Read the General Guidelines</a></div>']);
+    var docs=docCard(c.doc,'Call '+c.no+' document')+docCard(OC.guidelinesDoc,'General guidelines','alt');
     byId('call').innerHTML=
       '<div class="detail">'+
-        '<div class="cover"><div class="call-top"><span class="st '+S.cls+'">'+S.label+'</span><span class="call-no">'+ROUND+' · Call '+c.no+' · '+esc(c.theme)+'</span></div>'+
-        '<h1>'+esc(c.title)+'</h1><hr class="rule">'+(c.promise?'<p class="lead">'+esc(c.promise)+'</p>':'')+'</div>'+
-      '<aside class="facts" aria-label="Key facts"><dl>'+
-        '<dt>'+(S.open?'Closes':'Closed')+'</dt><dd>'+(DEADLINE?shortDate(DEADLINE):TBC)+'</dd>'+
-        (DECISION?'<dt>Decision</dt><dd>'+shortDate(DECISION)+'</dd>':'')+
-        '<dt>Stay</dt><dd>'+c.monthsLabel+'</dd>'+
-        '<dt>Window</dt><dd>'+(c.window||TBC)+'</dd>'+
-        (c.positions?'<dt>Places</dt><dd>'+esc(c.positions)+'</dd>':'')+
-      '</dl>'+applyBtn.replace('class="btn"','class="btn" style="align-self:stretch"')+
-      '<nav class="toc" aria-label="On this page">'+secs.map(function(s){return '<a href="#call-'+c.id+'" data-goto="'+s[0]+'">'+s[1]+'</a>'}).join('')+'</nav>'+
-      (S.open&&S.days!=null?'<small>'+S.days+' days left to apply</small>':'')+
+        '<div class="cover"><a class="link back" href="#all-calls">← All calls</a><div class="call-top"><span class="st '+S.cls+'">'+S.label+'</span><span class="call-no">'+ROUND+' · Call '+c.no+' · '+esc(c.theme)+'</span></div>'+
+        '<h1>'+esc(c.title)+'</h1><hr class="rule">'+
+        '<p class="c-lead"><span class="label">NZII Academic Lead</span><b>'+esc(c.lead||c.leadNote||'To be assigned')+'</b>'+(c.leadRole?'<span class="muted">'+esc(c.leadRole)+'</span>':'')+'</p>'+
+        '<p class="note"><span aria-hidden="true">i</span>These are starting points for discussion, not fixed specifications: you may propose to focus on a subset of the scope and&nbsp;deliverables.</p></div>'+
+      '<aside class="facts" aria-label="Key facts">'+
+        '<dl><dt>Application deadline</dt><dd>'+(DEADLINE?shortDate(DEADLINE):TBC)+'</dd>'+
+        '<dt>Application status</dt><dd>'+(DEADLINE?S.label:TBC)+'</dd></dl>'+
+        eoiBtn.replace('class="btn"','class="btn" style="align-self:stretch"')+
+        (docs?'<div class="docs-panel"><span class="label">Documents</span>'+docs+'</div>':'')+
+        '<div class="fact-who"><span>Who can apply</span><b>Faculty members or research scientists, at least five years after their PhD, individually or as a group</b></div>'+
+        '<a class="go" href="#guidelines" data-goto="gl-collab">How the collaboration works →</a>'+
+        '<nav class="toc" aria-label="On this page">'+secs.map(function(s){return '<a href="#call-'+c.id+'" data-goto="'+s[0]+'">'+s[1]+'</a>'}).join('')+'</nav>'+
       '</aside>'+
       '<article class="detail-main">'+secs.map(function(s){return '<section class="section" id="'+s[0]+'"><h2>'+s[1]+'</h2>'+s[2]+'</section>'}).join('')+'</article>'+
       '</div>';
@@ -1538,9 +1399,10 @@ var FAQS = [
     var h=location.hash.slice(1)||'open-calls', page=h, call=null, jump=null;
     if(h.indexOf('call-')===0){ call=findCall(h.slice(5)); page=call?'call':'open-calls'; }
     /* How it works used to be its own page; old links now land on that section of the home page */
-    if(h==='how-it-works'){ page='open-calls'; jump='hw-proposal'; }
+    if(h==='how-it-works'){ page='open-calls'; jump='hw-guide'; }
     if(page!=='call' && PAGES.indexOf(page)<0) page='open-calls';
     if(page==='submitted' && !lastSubmission) page='apply';
+    if(page==='apply'){ page='guidelines'; jump='gl-eoi'; }  /* EOIs go through NZII's online form (link to come) */
     if(page==='apply' && !S.open) page='open-calls';
     document.querySelectorAll('main > .page').forEach(function(p){p.hidden=(p.id!==page)});
     if(call) renderCall(call);

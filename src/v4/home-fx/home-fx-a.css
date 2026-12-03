@@ -257,3 +257,14 @@ html[data-mode="eco"] .v4-p-home .fxa-globe-src { opacity: 1; }
 
 /* the hero is the whole first screen: nothing of the next section shows until the visitor scrolls */
 .v4-p-home main#content.fx-a .hero { min-height: 100svh !important; padding-bottom: clamp(28px, 4vh, 56px) !important; }
+
+/* Shorter home (Dec 2026): the qualities still pin and slide over each other, on a smaller stage and with less
+   scroll between them. */
+@media (min-width: 1000px) {
+  .v4-p-home main#content.fx-a .qual.fxa-steps { --stage: min(46vh, 420px); }
+  .v4-p-home main#content.fx-a .qual.fxa-steps .qcard { margin-bottom: 9vh; padding-block: clamp(16px, 2vw, 28px); }
+  .v4-p-home main#content.fx-a .qual.fxa-steps .qcard:last-child { margin-bottom: 0; }
+  .v4-p-home main#content.fx-a .qual.fxa-steps .qcard .photo { width: min(calc(100% - 80px), 32vh, 300px); }
+  .v4-p-home main#content.fx-a .qual.fxa-steps .fxa-ring { width: min(100%, calc(32vh + 80px), 380px); }
+  .v4-p-home main#content.fx-a .qual.fxa-steps .qcard h4 { font-size: clamp(1.9rem, 3vw, 2.8rem); }
+}

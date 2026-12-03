@@ -11,6 +11,9 @@ import { GALLERY } from '../data/gallery';
 import '../styles/draft.css';
 import '../styles/gallery.css';
 
+// events with many photos show the first few until 'Show all' is pressed
+const FIRST = 8;
+
 const Play = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>;
 
 export const GalleryPage = () => {
@@ -22,6 +25,7 @@ export const GalleryPage = () => {
   const { hash, key } = useLocation();
   const photos = useMemo(() => GALLERY.flatMap((g) => g.items.filter((it) => !it.video).map((it) => ({ ...it, event: g }))), []);
   const [at, setAt] = useState(-1);
+  const [open, setOpen] = useState({});
   const nPhotos = GALLERY.reduce((n, g) => n + g.items.filter((i) => !i.video).length, 0);
   const nVideos = GALLERY.reduce((n, g) => n + g.items.filter((i) => i.video).length, 0);
 
@@ -53,7 +57,18 @@ export const GalleryPage = () => {
           </div>
         </section>
 
-        {GALLERY.map((g, gi) => (
+        <nav className="gal-index" aria-label="Events in the gallery">
+          {GALLERY.map((g) => (
+            <a key={g.id} href={`#${g.id}`} onClick={(e) => { e.preventDefault(); goToAnchor(g.id, { block: 'start' }); history.replaceState(null, '', `#${g.id}`); }}>
+              {g.title}<span>{g.meta.split(' · ')[0].replace(/^\d+ /, '')}</span>
+            </a>
+          ))}
+        </nav>
+
+        {GALLERY.map((g, gi) => {
+          const all = open[g.id] || g.items.length <= FIRST + 1;
+          const shown = all ? g.items : g.items.slice(0, FIRST);
+          return (
           <section key={g.id} id={g.id} className="gal-event" style={{ '--gc': ['#2b9d8f', '#e76f51', '#a7c957', '#f28482'][gi % 4] }} aria-labelledby={`${g.id}-h`}>
             <header className="gal-head">
               <div>
@@ -62,8 +77,8 @@ export const GalleryPage = () => {
               </div>
               {g.news && <Link className="gal-news" to={`/v4/news-events#${g.news}`}>Read the news <span aria-hidden="true">→</span></Link>}
             </header>
-            <ul className={`gal-grid n-${Math.min(g.items.length, 4)}`}>
-              {g.items.map((it) => (
+            <ul className={`gal-grid n-${Math.min(shown.length, 4)}${shown.length >= 4 && (shown.length + 3) % 4 === 0 ? ' lead' : ''}`}>
+              {shown.map((it) => (
                 <li key={it.src}>
                   {it.video ? (
                     <a className="gal-tile is-video" href={it.video} target="_blank" rel="noopener">
@@ -78,8 +93,14 @@ export const GalleryPage = () => {
                 </li>
               ))}
             </ul>
+            {!all && (
+              <button type="button" className="gal-all" onClick={() => setOpen((o) => ({ ...o, [g.id]: true }))}>
+                Show all {g.items.length} photos <span aria-hidden="true">↓</span>
+              </button>
+            )}
           </section>
-        ))}
+          );
+        })}
 
         <p className="gal-more">More photographs and videos will be added as NZII shares them.</p>
       </div>

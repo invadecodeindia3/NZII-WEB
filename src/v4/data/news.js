@@ -9,7 +9,7 @@ export const NEWS = [
   },
   {
     "id": "2026-11-cop31",
-    "meta": "November 2026 · COP 31",
+    "meta": "14 November 2026 · COP 31, Antalya",
     "title": "Kaveri Iychettira speaks at COP 31",
     "text": "Kaveri Iychettira, Principal Investigator of the Net Zero India Initiative, gave talks at COP 31. A fuller account will follow."
   },
@@ -50,8 +50,14 @@ export const NEWS = [
     "text": "HKUST’s Anurag Gumber showed how widely estimates of decarbonisation capital vary, and taught students to weigh investing in clean technology now against waiting."
   },
   {
-    "id": "2025-12-macro-workshop",
-    "meta": "December 2025 · IIT Delhi",
+    "id": "2025-12-iim-ahmedabad",
+    "meta": "December 2025 · IIM Ahmedabad",
+    "title": "Workshop on understanding land for renewable energy in India",
+    "text": "NZII researcher Sukanya Khar took part in a workshop at IIM Ahmedabad, 16–18 December 2025, on understanding land for renewable energy in India."
+  },
+  {
+    "id": "2025-11-macro-workshop",
+    "meta": "November 2025 · IIT Delhi",
     "title": "Hands-on training in Macro, a core model behind NZII’s energy pathways",
     "text": "Princeton researchers introduced Macro, a model NZII uses to explore how India’s energy system could evolve to 2070, and helped participants run it themselves."
   },

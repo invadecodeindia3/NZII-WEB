@@ -61,8 +61,9 @@ export const NewsEventsPage = () => {
                 <article className="card ev-card">
                   <div className="ev-txt">
                     <span className="ev-flag">Latest</span>
-                    <div className="ev-who"><img className="ev-face" src="/assets/people/pi-kaveri-iychettira.jpg" alt="Kaveri Iychettira" width="900" height="900" loading="lazy" /><div><p className="ev-meta">November 2026 · COP 31</p><h4>Kaveri Iychettira speaks at COP 31</h4></div></div>
+                    <div className="ev-who"><img className="ev-face" src="/assets/people/pi-kaveri-iychettira.jpg" alt="Kaveri Iychettira" width="900" height="900" loading="lazy" /><div><p className="ev-meta">14 November 2026 · COP 31, Antalya</p><h4>Kaveri Iychettira speaks at COP 31</h4></div></div>
                     <p className="ev-sum">Kaveri Iychettira, Principal Investigator of the Net Zero India Initiative, gave talks at COP 31. A fuller account will follow.</p>
+                    <Link className="ev-open" to={`/v4/gallery#${galleryFor('2026-11-cop31')}`}>See the photos <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
                   </div>
                 </article>
               </li>
@@ -131,13 +132,12 @@ export const NewsEventsPage = () => {
             <section className="ev-year" aria-labelledby="y-2025">
               <h3 className="ev-y" id="y-2025">2025</h3>
               <ol className="ev-list">
-              <li className="ev" id="2025-12-macro-workshop">
+              <li className="ev" id="2025-12-iim-ahmedabad">
                 <span className="ev-node" aria-hidden="true"></span>
                 <article className="card ev-card">
                   <div className="ev-txt">
-                    <p className="ev-meta">December 2025 · IIT Delhi</p><h4>Hands-on training in Macro, a core model behind NZII’s energy pathways</h4>
-                    <p className="ev-sum">Princeton researchers introduced Macro, a model NZII uses to explore how India’s energy system could evolve to 2070, and helped participants run it themselves.</p>
-                    <button type="button" className="ev-open" data-dialog="d-2025-12-macro-workshop" aria-haspopup="dialog">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+                    <p className="ev-meta">December 2025 · IIM Ahmedabad</p><h4>Workshop on understanding land for renewable energy in India</h4>
+                    <p className="ev-sum">NZII researcher Sukanya Khar took part in a workshop at IIM Ahmedabad, 16–18 December 2025, on understanding land for renewable energy in India.</p>
                   </div>
                 </article>
               </li>
@@ -148,6 +148,16 @@ export const NewsEventsPage = () => {
                     <div className="ev-who"><img className="ev-face" src="/assets/people/collab-narasimha-rao.jpg" alt="Narasimha Rao" width="900" height="900" loading="lazy" /><div><p className="ev-meta">November 2025 · IIT Delhi</p><h4>Narasimha Rao on judging the energy transition by people’s living standards</h4></div></div>
                     <p className="ev-sum">Yale’s Narasimha Rao explored how the energy transition can be judged by what it means for people’s living standards, not by emissions alone.</p>
                     <button type="button" className="ev-open" data-dialog="d-2025-11-narasimha-rao" aria-haspopup="dialog">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+                  </div>
+                </article>
+              </li>
+              <li className="ev" id="2025-11-macro-workshop">
+                <span className="ev-node" aria-hidden="true"></span>
+                <article className="card ev-card">
+                  <div className="ev-txt">
+                    <p className="ev-meta">November 2025 · IIT Delhi</p><h4>Hands-on training in Macro, a core model behind NZII’s energy pathways</h4>
+                    <p className="ev-sum">Princeton researchers introduced Macro, a model NZII uses to explore how India’s energy system could evolve to 2070, and helped participants run it themselves.</p>
+                    <button type="button" className="ev-open" data-dialog="d-2025-11-macro-workshop" aria-haspopup="dialog">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
                   </div>
                 </article>
               </li>
@@ -309,11 +319,11 @@ export const NewsEventsPage = () => {
           </div>
         </div>
       </dialog>
-      <dialog className="evd" id="d-2025-12-macro-workshop" aria-labelledby="dt-2025-12-macro-workshop" closedby="any">
+      <dialog className="evd" id="d-2025-11-macro-workshop" aria-labelledby="dt-2025-11-macro-workshop" closedby="any">
         <div className="evd-in">
           <button type="button" className="evd-x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
           <div className="evd-txt">
-            <p className="ev-meta">December 2025 · IIT Delhi</p><h2 id="dt-2025-12-macro-workshop">Hands-on training in Macro, a core model behind NZII’s energy pathways</h2>
+            <p className="ev-meta">3 and 8–12 November 2025 · IIT Delhi</p><h2 id="dt-2025-11-macro-workshop">Hands-on training in Macro, a core model behind NZII’s energy pathways</h2>
             <p className="evd-sum">Princeton researchers introduced Macro, a model NZII uses to explore how India’s energy system could evolve to 2070, and helped participants run it themselves.</p>
             <p className="evd-body">Macro, an energy system model developed at Princeton University’s ZERO Lab, led by Prof. <a className="ev-person" href="https://scholar.google.com/citations?user=iCJvalsAAAAJ&hl=en" target="_blank" rel="noopener">Jesse Jenkins<span className="sr-only"> (Google Scholar, opens in a new tab)</span></a>, explores how energy infrastructure across sectors could be built and run at lowest cost. It is one of the core tools NZII uses to explore India’s pathways to net zero by 2070. At a workshop open to students, researchers and staff, <a className="ev-person" href="https://scholar.google.com/citations?user=-mUhRVkAAAAJ&hl=en" target="_blank" rel="noopener">Luca Bonaldo<span className="sr-only"> (Google Scholar, opens in a new tab)</span></a> of the ZERO Lab, and <a className="ev-person" href="https://scholar.google.com/citations?user=LfEPhqYAAAAJ&hl=en" target="_blank" rel="noopener">Andrew Pascale<span className="sr-only"> (Google Scholar, opens in a new tab)</span></a> and <a className="ev-person" href="https://scholar.google.com/citations?user=tg57FhcAAAAJ&hl=en" target="_blank" rel="noopener">Ganesh Hegde<span className="sr-only"> (Google Scholar, opens in a new tab)</span></a> of Princeton’s Andlinger Center, introduced the model with national, regional and sectoral examples such as steel, cement and aluminium. In the afternoon, participants installed and ran Macro on their own laptops.</p>
           </div>

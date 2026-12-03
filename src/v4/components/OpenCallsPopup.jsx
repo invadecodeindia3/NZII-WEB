@@ -148,7 +148,7 @@ export const OpenCallsPopup = ({ heroSelector, smart = false }) => {
           onClick={() => setExpanded(true)}
         >
           <span className="oc-live">{closing ? 'Closing soon' : 'Live'}</span>
-          <b>{n}{n === 1 ? ' open theme' : ' open themes'}{ws && <span className="oc-pill-ws"> · {UPCOMING.name}</span>}</b>
+          <b>Open calls{ws && <span className="oc-pill-ws"> · {UPCOMING.name}</span>}</b>
           <span className="oc-pill-go">{ws ? 'See' : 'Collaborate'} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
         </button>
       </aside>
@@ -177,7 +177,7 @@ export const OpenCallsPopup = ({ heroSelector, smart = false }) => {
       </button>
       <span className="oc-pop-top">
         <span className="oc-live">{closing ? 'Closing soon' : 'Live'}</span>
-        <span>{n}{n === 1 ? ' open theme' : ' open themes'}</span>
+        <span>Open calls</span>
       </span>
       <b className="oc-pop-t">Collaborate with us</b>
       <span className="oc-pop-m">Professors and research groups are invited to express interest in:</span>

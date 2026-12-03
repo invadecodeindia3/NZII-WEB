@@ -15,11 +15,11 @@
     ['.glance > li', 'rise'],
     ['.tline', 'mark'],
     ['.tline > li', 'rise'],
-    ['.tiles > li, .cards > li, .cards > .card', 'rise'],
+    ['.tiles > li, .cards > li, .cards > .card, .gsum > li', 'rise'],
     ['.expect > li', 'wipe'],
     ['.apply-steps > li', 'rise'],
     ['.docs .doc', 'pop'],
-    ['.offers > li, .about-card, .contacts > li, .mail-act, .round-top, .promise, .sub, .fcard, .toc', 'rise'],
+    ['.offers > li, .about-card, .close-band, .contacts > li, .mail-act, .round-top, .promise, .sub, .fcard, .toc', 'rise'],
     ['#feature, .facts', 'right'],
     ['#filters > *, .before li, .callopt, .mchip, .person, .refs li', 'pop'],
     ['.section > h1, .section > h2, .section > h3, .section > .label, .section > p, .section > .tbl', 'rise'],
@@ -64,7 +64,7 @@
     dress();
   }
 
-  // The figures in "the round at a glance" count up: 4 calls, up to 6 months.
+  // The figures in "the round at a glance" count up (the number of calls comes from calls.js).
   function countUp(li) {
     var b = li.querySelector('b');
     if (!b || b.classList.contains('tbc') || b.__fxDone) return;
@@ -96,8 +96,12 @@
     employment: '<g class="a-p1"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c.4-3.6 2.9-5.6 6.2-5.6s5.8 2 6.2 5.6"/></g><g class="a-p2"><circle cx="17.2" cy="9.2" r="2.4"/><path d="M17.4 14.2c2.2.3 3.6 1.9 3.9 4.3"/></g>',
     biodiversity: '<g class="a-leaf"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z"/><path class="a-vein" pathLength="1" d="M5 19c3-4.5 6-7.5 10-10"/></g>',
     capital: '<path d="M3 20h18"/><path class="a-bar" d="M6 20v-5"/><path class="a-bar b2" d="M11 20v-9"/><path class="a-bar b3" d="M16 20v-6"/><path class="a-line" pathLength="1" d="M5 9l5-4 4 3 6-5"/><path class="a-tip" d="M16.5 3H20v3.5"/>',
+    equity: '<path d="M12 4v16M7 20h10"/><path d="M4 8h16"/><path d="M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"/>',
+    'open-topic': '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>',
     'agent-based': '<g class="a-net"><path d="M12 7.3v4M10.6 14.1 6.5 16.5M13.4 14.1l4.1 2.4"/><circle class="a-n" cx="12" cy="5" r="2.3"/><circle class="a-n n2" cx="5" cy="18" r="2.3"/><circle class="a-n n3" cx="19" cy="18" r="2.3"/><circle cx="12" cy="13" r="1.7"/></g>'
   };
+  // a call added later without an icon of its own gets this one: three linked dots
+  var ICON_ANY = '<g class="a-net"><circle class="a-n" cx="6" cy="12" r="2.4"/><circle class="a-n n2" cx="18" cy="6" r="2.4"/><circle class="a-n n3" cx="18" cy="18" r="2.4"/><path d="M8.2 11 15.8 7M8.2 13l7.6 4"/></g>';
   var TINTS = ['#e76f51', '#a7c957', '#2b9d8f', '#f28482'];
   // The hero graphic says what the headline says. Two rings, IIT Delhi and Schmidt Sciences, come together;
   // where they overlap are the open calls of this round, one dot each, opening that call. Beneath them a
@@ -134,7 +138,7 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function callIds() { return [].map.call(main.querySelectorAll('#theme-list a'), function (a) { return (a.getAttribute('href').split('#call-')[1] || '').trim(); }); }
   function tintOf(id) { var i = callIds().indexOf(id); return TINTS[(i < 0 ? 0 : i) % TINTS.length]; }
-  function icon(id) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[id] || '<circle cx="12" cy="12" r="4"/>') + '</svg>'; }
+  function icon(id) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[id] || ICON_ANY) + '</svg>'; }
   // the graphic sits in the empty space to the right of a view's heading
   function host(pageId, headSel, cls) {
     var page = document.getElementById(pageId);
@@ -160,12 +164,12 @@
     [].forEach.call(tiles, function (a, i) {
       var id = (a.getAttribute('href').split('#call-')[1] || '').trim();
       var no = (a.querySelector('.call-no') || a).textContent.split('·');
-      var sp = n === 4 ? SPOTS[i] : [60 + (380 / Math.max(1, n - 1)) * i, i % 2 ? 150 : 100, 40];
-      var x = sp[0], y = sp[1], r = sp[2], s = r / 21, up = i % 2 === 1, tint = TINTS[i % 4], last = i === n - 1 && n > 1;
+      var gap = 370 / Math.max(1, n - 1), sp = n === 4 ? SPOTS[i] : [55 + gap * i, i % 2 ? 180 : 96, Math.min(46, gap * 0.4)];   // any other number of calls: an even zigzag
+      var x = sp[0], y = sp[1], r = sp[2], s = r / 21, up = n === 4 ? i % 2 === 1 : i % 2 === 0, tint = TINTS[i % 4], last = i === n - 1 && n > 1;
       chain += (i ? ' L' : 'M') + x + ' ' + y;
       orbs += '<a class="orb" href="#call-' + esc(id) + '" data-call="' + esc(id) + '" style="--i:' + i + ';--c:' + tint + ';--k:' + (-0.05 - i * 0.04).toFixed(2) + '" aria-label="' + esc(no.join(':')) + '">' +
         '<g class="orb-p"><g class="orb-b"><g class="orb-s"><circle class="thr" cx="' + x + '" cy="' + y + '" r="' + r + '"/><circle class="ring" cx="' + x + '" cy="' + y + '" r="' + (r + 9) + '"/><circle class="disc" cx="' + x + '" cy="' + y + '" r="' + r + '"/>' +
-        '<g class="ic" transform="translate(' + (x - 12 * s).toFixed(1) + ' ' + (y - 12 * s).toFixed(1) + ') scale(' + s.toFixed(2) + ')">' + (ICONS[id] || '') + '</g></g>' +
+        '<g class="ic" transform="translate(' + (x - 12 * s).toFixed(1) + ' ' + (y - 12 * s).toFixed(1) + ') scale(' + s.toFixed(2) + ')">' + (ICONS[id] || ICON_ANY) + '</g></g>' +
         '<circle class="sat" style="fill:' + TINTS[(i + 2) % 4] + '" cx="' + (x + r + 9) + '" cy="' + y + '" r="5.5"><animateTransform attributeName="transform" type="rotate" from="' + (i * 90) + ' ' + x + ' ' + y + '" to="' + (i * 90 + (i % 2 ? -360 : 360)) + ' ' + x + ' ' + y + '" dur="' + (9 + i * 2.5) + 's" repeatCount="indefinite"/></circle></g></g>' +
         '<text class="t1" x="' + (last ? x + r : x) + '" y="' + (up ? y - r - 36 : y + r + 32) + '" text-anchor="' + (last ? 'end' : 'middle') + '">' + esc((no[0] || '').trim()) + '</text>' +
         '<text class="t2" x="' + (last ? x + r : x) + '" y="' + (up ? y - r - 20 : y + r + 48) + '" text-anchor="' + (last ? 'end' : 'middle') + '">' + esc((no[1] || '').trim()) + '</text></a>';
@@ -367,7 +371,7 @@
       at = (i + calls.length) % calls.length;
       var c = calls[at];
       f.style.setProperty('--tc', c.c);
-      ic.innerHTML = ICONS[c.id] || '';
+      ic.innerHTML = ICONS[c.id] || ICON_ANY;
       if (no) no.textContent = c.no;
       h.textContent = c.title; h.setAttribute('href', '#call-' + c.id);
       if (btn) btn.setAttribute('href', '#call-' + c.id);
@@ -386,7 +390,34 @@
     if (t && r && !t.hasAttribute('data-ghost')) t.setAttribute('data-ghost', r.textContent.trim());
   }
 
-  function dress() { buildLive(); dressHome(); buildCalls(); dressCards(); dressCall(); buildFaq(); buildApply(); burst(); }
+  // Guidelines: the collaboration itself, drawn. An academic collaborator and an IIT Delhi faculty member,
+  // joined by the work they guide together; the researcher is based at IIT Delhi and makes a short visit to the
+  // collaborator's institution. Beneath it, the sections of the guidelines, following the reading.
+  function buildGuide() {
+    var page = document.getElementById('guidelines');
+    var secs = page && page.querySelectorAll('.detail-main > .section');
+    if (!secs || !secs.length) return;
+    var d = host('guidelines', '.cover', 'fx-guide');
+    if (!d) return;
+    var top = 'M118 84 Q150 46 182 84', bot = 'M118 104 Q150 142 182 104', nav = '';
+    [].forEach.call(secs, function (sec, i) {
+      var h = sec.querySelector('h2'), c = PARTS[i % 5];
+      nav += '<li style="--gc:' + c + ';--i:' + i + '"><button type="button" data-s="' + i + '"><i aria-hidden="true"></i><span>' + esc(h ? h.textContent.trim() : '') + '</span></button></li>';
+    });
+    d.innerHTML = '<div class="fx-stick"><svg class="fx-pair" viewBox="0 0 300 196" role="img" aria-label="An academic collaborator and an IIT Delhi faculty member jointly guide a researcher based at IIT Delhi.">' +
+      '<path class="lk" pathLength="1" d="' + top + '"/><path class="lk b" pathLength="1" d="' + bot + '"/>' +
+      '<g class="side l"><circle class="disc" cx="72" cy="94" r="46"/><text x="72" y="91" text-anchor="middle">Academic</text><text x="72" y="105" text-anchor="middle">collaborator</text></g>' +
+      '<g class="side r"><circle class="disc" cx="228" cy="94" r="46"/><text x="228" y="91" text-anchor="middle">IIT Delhi</text><text x="228" y="105" text-anchor="middle">faculty</text></g>' +
+      '<g class="rs"><circle class="thr" r="8"/><circle class="dot" r="8"/><animateMotion dur="9s" begin="1.8s" repeatCount="indefinite" path="' + top + '" keyPoints="1;1;0;0;1" keyTimes="0;.4;.52;.78;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .3 1;0 0 1 1;.4 0 .3 1"/></g>' +
+      '<g class="leg"><circle cx="70" cy="176" r="5"/><text x="82" y="180">Researcher, 3 to 12 months at IIT Delhi</text></g></svg>' +
+      '<ol class="fx-gnav" aria-label="Sections of the guidelines">' + nav + '</ol></div>';
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button[data-s]'), sec = b && secs[+b.getAttribute('data-s')];
+      if (sec) window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
+    });
+  }
+
+  function dress() { buildLive(); dressHome(); buildCalls(); dressCards(); dressCall(); buildFaq(); buildGuide(); buildApply(); burst(); }
 
   // What follows the scroll inside those graphics: where they sit, how far the discs have drifted,
   // which group of questions and which section of a call is being read.
@@ -414,6 +445,12 @@
         art.__grp = at; if (art.__ask) art.__ask();
       }
     }
+    var gl = document.getElementById('guidelines');
+    if (gl && !gl.hidden) {
+      var gat = 0, gsecs = gl.querySelectorAll('.detail-main > .section'), gart = gl.querySelector('.fx-guide');
+      [].forEach.call(gsecs, function (sec, i) { if (sec.getBoundingClientRect().top < mid) gat = i; });
+      if (gart) [].forEach.call(gart.querySelectorAll('.fx-gnav li'), function (li, i) { li.classList.toggle('on', i === gat); li.classList.toggle('past', i < gat); });
+    }
     var call = document.getElementById('call');
     if (call && !call.hidden) {
       var cur = '', toc = call.querySelectorAll('.toc a');
@@ -424,6 +461,8 @@
 
   // When a view is opened again from its tab, its contents arrive again.
   function replay() {
+    // anything in the view that has not arrived yet is watched afresh (a jump to a section can skip past it)
+    main.querySelectorAll('.page:not([hidden]) [data-fx]:not(.fx-in)').forEach(function (el) { io.unobserve(el); io.observe(el); });
     main.querySelectorAll('.page:not([hidden]) [data-fxd], .page:not([hidden]) [data-fx].fx-in').forEach(function (el) {
       el.removeAttribute('data-fxd');
       el.classList.remove('fx-in');
@@ -463,7 +502,13 @@
     clearTimeout(pending);
     pending = setTimeout(function () { tag(); kick(); }, 60);
   }).observe(main, { childList: true, subtree: true });
-  window.addEventListener('hashchange', function () { setTimeout(function () { replay(); tag(); kick(); }, 40); });
+  // after a jump into the middle of a view, what lies above the landing point is shown as already arrived
+  function settleAbove() {
+    main.querySelectorAll('.page:not([hidden]) [data-fx]:not(.fx-in)').forEach(function (el) {
+      if (el.getBoundingClientRect().bottom < 0) { io.unobserve(el); el.classList.add('fx-in'); }
+    });
+  }
+  window.addEventListener('hashchange', function () { setTimeout(function () { replay(); tag(); kick(); }, 40); setTimeout(settleAbove, 160); });
 
   tag();
   kick();

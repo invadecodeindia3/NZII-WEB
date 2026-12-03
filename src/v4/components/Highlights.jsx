@@ -21,7 +21,7 @@ export const Highlights = () => (
     )}
     <a className="hl-item live" href={OPEN_CALLS_SITE} target="_blank" rel="noopener">
       <span className="hl-tag"><i aria-hidden="true" />Open calls · Live</span>
-      <b>{OPEN_CALLS.round}: {OPEN_CALLS.calls.length} calls for research collaboration at IIT&nbsp;Delhi</b>
+      <b>{OPEN_CALLS.round}: calls for research collaboration at IIT&nbsp;Delhi</b>
       <span className="hl-when">IIT Delhi – Schmidt Sciences Open Calls</span>
       <Arrow />
       <span className="sr-only"> (opens in a new tab)</span>

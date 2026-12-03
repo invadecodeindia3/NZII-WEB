@@ -1,0 +1,70 @@
+/* NZII Open Calls documents: brand colours only (navy, teal, lime, coral, pink, cream), Space Grotesk + Inter. A4. */
+@page { size: A4; margin: 16mm 17mm 20mm; }
+:root { --navy: #1d3658; --teal: #2b9d8f; --lime: #a7c957; --coral: #e76f51; --pink: #f28482; --cream: #fffcf6; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 400 9.6pt/1.55 Inter, Helvetica, Arial, sans-serif; color: var(--navy); }
+b { font-weight: 600; }
+
+.mast { display: flex; align-items: center; justify-content: space-between; padding-bottom: 4.5mm; margin-bottom: 9mm; border-bottom: 0.6pt solid var(--navy); }
+.mast img { height: 15mm; width: auto; }
+.mast span { font: 600 7pt/1.45 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); text-align: right; }
+
+.kicker { margin: 0 0 2.5mm; font: 700 7.6pt 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); display: flex; align-items: center; gap: 2.2mm; }
+.kicker::before { content: ""; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--a, var(--teal)); }
+h1 { margin: 0; font: 700 21pt/1.18 'Space Grotesk', sans-serif; color: var(--navy); letter-spacing: -.01em; }
+h1.h1s { font-size: 17pt; }
+.bar { width: 16mm; height: 1.1mm; margin: 4.5mm 0 6mm; border: 0; background: var(--a, var(--teal)); }
+
+/* key facts */
+.facts { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 7mm; border: 0.6pt solid var(--navy); border-left: 1.6mm solid var(--a, var(--teal)); background: var(--cream); break-inside: avoid; }
+.facts div { padding: 3mm 4mm; border-top: 0.6pt solid var(--navy); }
+.facts div:nth-child(-n+2) { border-top: 0; }
+.facts div:nth-child(even) { border-left: 0.6pt solid var(--navy); }
+.facts dt { font: 700 6.6pt 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin-bottom: 1mm; }
+.facts dd { margin: 0; font-size: 9.2pt; line-height: 1.4; }
+.facts dd b { display: block; }
+.facts dd span { display: block; font-size: 8.4pt; }
+
+section { margin: 0 0 5.5mm; }
+h2 { margin: 0 0 2.2mm; font: 700 8pt 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); break-after: avoid; }
+h2::after { content: ""; display: block; height: 0.6pt; margin-top: 1.6mm; background: var(--teal); }
+p { margin: 0 0 2.4mm; orphans: 3; widows: 3; }
+p.lead { font-size: 10.6pt; line-height: 1.55; }
+h2 + p, h2 + table, h2 + ul { break-before: avoid; }
+.note { font-style: italic; padding-left: 3mm; border-left: 0.9mm solid var(--lime); }
+ul { margin: 0 0 2.6mm; padding: 0; list-style: none; }
+li { position: relative; padding-left: 4.5mm; margin-bottom: 1.3mm; break-inside: avoid; }
+li::before { content: ""; position: absolute; left: .4mm; top: 1.95mm; width: 1.6mm; height: 1.6mm; background: var(--teal); }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 3mm; font-size: 9pt; line-height: 1.45; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+thead th { font: 700 6.6pt 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--cream); background: var(--navy); text-align: left; padding: 2mm 3mm; }
+td, tbody th { padding: 2.3mm 3mm; border-bottom: 0.6pt solid var(--navy); vertical-align: top; text-align: left; }
+tbody th { font-weight: 600; width: 32%; }
+table.kv tbody tr:nth-child(odd) td, table.kv tbody tr:nth-child(odd) th { background: var(--cream); }
+td.no { width: 11mm; }
+td.no span { display: inline-flex; align-items: center; justify-content: center; width: 6mm; height: 6mm; border-radius: 50%; background: var(--a, var(--teal)); color: var(--t, var(--navy)); font: 700 8pt 'Space Grotesk', sans-serif; }
+table.calls td b { display: block; font-weight: 600; }
+table.calls .th { display: block; font-size: 7.8pt; text-transform: uppercase; letter-spacing: .1em; color: var(--teal); margin-top: .8mm; font-weight: 600; }
+table.calls td:last-child { width: 30%; }
+table.steps tbody th { width: 28%; }
+table.check td { border-bottom: 0.6pt solid var(--navy); }
+
+/* dates / questions band */
+.dates { display: flex; align-items: baseline; gap: 4mm; margin: 6mm 0 0; padding: 4mm 5mm; background: var(--navy); color: var(--cream); break-inside: avoid; }
+.dates b { font: 700 8pt 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--lime); white-space: nowrap; }
+.dates span { font-size: 9.6pt; }
+
+.newpage { break-before: page; }
+.newpage + .kicker { margin-top: 0; }
+.keep { break-inside: avoid; }
+.callhead { break-inside: avoid; margin-top: 9mm; padding-top: 6mm; border-top: 0.6pt solid var(--navy); }
+ul.sub { margin: 1.6mm 0 0; }
+ul.sub li { margin-bottom: 1mm; }
+ul.sub li::before { background: var(--lime); }
+body.c { font-size: 9.3pt; line-height: 1.5; }
+body.c .callhead { margin-top: 6mm; padding-top: 5mm; }
+body.c section { margin-bottom: 4.5mm; }

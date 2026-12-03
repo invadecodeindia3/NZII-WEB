@@ -51,3 +51,16 @@ html[data-mode="dark"] .v4-p-collab main#content .cn-core circle, html[data-mode
 html[data-mode="eco"] .v4-p-collab main#content .cn-link line { stroke-dashoffset: 0; }
 html[data-mode="eco"] .v4-p-collab main#content .cn-link.open line, html[data-mode="eco"] .v4-p-collab main#content .cn-node { opacity: 1; }
 html[data-mode="eco"] .v4-p-collab main#content .cn-pulse { display: none; }
+
+/* "Still have a question?" at the foot of the page */
+.v4-p-collab .oc-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 56px; padding: clamp(24px, 3vw, 40px); border-radius: 18px; background: var(--surface, #fff); border: 1px solid var(--line, #e6e3da); border-top: 6px solid #2b9d8f; }
+.v4-p-collab .oc-ask h2 { margin: 0 0 8px; font: 500 clamp(24px, 2.4vw, 32px)/1.2 var(--f-serif, "Space Grotesk", sans-serif); color: var(--ink, #1d3658); }
+.v4-p-collab .oc-ask .lead { margin: 0; }
+.v4-p-collab .oc-ask .lead a { color: var(--accent, #207d72); }
+.v4-p-collab .facts-mini dd { text-wrap: pretty; }
+/* the open-topic tile is navy, so its icon is cream */
+.v4-p-collab main#content .tile-open .tile-ic { color: #fffcf6; }
+html:is([data-mode="dark"], [data-mode="eco"]) .v4-p-collab main#content .tile-open .tile-ic { background: #fffcf6; color: #1d3658; }
+/* longer facts sit under their label, not squeezed beside it */
+.v4-p-collab .facts-mini .fm-wide { flex-direction: column; align-items: flex-start; gap: 3px; }
+.v4-p-collab .facts-mini .fm-wide dd { text-align: left; line-height: 1.45; }
