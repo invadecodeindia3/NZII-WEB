@@ -4,7 +4,13 @@
    Text: the Round 2 call documents (Dec 2026), verbatim.
 
    To add a call: copy one entry in `calls`, give it a new `id` and the next `no`, and fill in its text.
-   `doc`: the call's PDF ({ url, pages, kb }), or null. Round dates: 'YYYY-MM-DD', null while to be confirmed. */
+   `doc`: the call's PDF ({ url, pages, kb }), or null. Round dates: 'YYYY-MM-DD', null while to be confirmed.
+
+   Calls can close one by one. Add to a call, as needed:
+     deadline: '2027-01-31'   its own last date (otherwise the round's `deadline` below applies);
+                             it shows "Closing soon" in its last 14 days and "Closed" after it
+     status: 'closed'         closes it now, whatever the date ('open' keeps it open)
+   The home page, the Open calls filters, each call page, the Collaborate page and the Home pop-up all follow. */
 window.NZII_OPEN_CALLS = {
   round: 'Round 2',
   deadline: null,        /* EOI deadline, e.g. '2027-01-31T23:59:00+05:30' */

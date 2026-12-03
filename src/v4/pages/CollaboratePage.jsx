@@ -73,7 +73,10 @@ export const CollaboratePage = () => {
   useCollabMotion(root);
   usePageTitle('Collaborate with us | Net Zero India Initiative');
   const { displayMode } = useGame();
-  const status = roundStatus(OPEN_CALLS.deadline);
+  // the round: open while any call is open; its date is the nearest deadline among the open calls
+  const openCalls = OPEN_CALLS.calls.filter((c) => c.open);
+  const nextDl = openCalls.map((c) => c.deadline).filter(Boolean).sort()[0] || (openCalls.length ? null : OPEN_CALLS.calls.map((c) => c.deadline).filter(Boolean).sort().pop());
+  const status = openCalls.length ? roundStatus(nextDl) : { ...roundStatus(nextDl || '1970-01-01'), cls: 's-closed', label: 'Closed', due: nextDl ? roundStatus(nextDl).due : 'Closed' };
   const nThemes = OPEN_CALLS.calls.filter((c) => !c.openTopic).length;
   const hasOpen = nThemes < OPEN_CALLS.calls.length;
 
@@ -105,7 +108,7 @@ export const CollaboratePage = () => {
                 </div>
                 <dl className="facts-mini">
                   <div className="fm-wide"><dt>Open themes</dt><dd>{nThemes} thematic {nThemes === 1 ? 'call' : 'calls'}{hasOpen ? ' and an open topic' : ''}</dd></div>
-                  <div><dt>Last date</dt><dd className={status.tbc ? 'tbc' : undefined}>{status.due}</dd></div>
+                  <div><dt>{openCalls.length && openCalls.length < OPEN_CALLS.calls.length ? 'Next deadline' : 'Last date'}</dt><dd className={status.tbc ? 'tbc' : undefined}>{status.due}</dd></div>
                   <div className="fm-wide"><dt>Who can apply</dt><dd>Faculty members or research scientists, at least five years after their PhD, individually or as a group.</dd></div>
                 </dl>
                 <a className="btn" href={OPEN_CALLS_SITE} target="_blank" rel="noopener">
@@ -121,11 +124,11 @@ export const CollaboratePage = () => {
 
             <ul className="tiles" id="theme-list">
               {OPEN_CALLS.calls.map((c) => (
-                <li key={c.id} className={`tile${c.openTopic ? ' tile-open' : ''}`} style={{ '--tc': (THEME_LOOK[c.id] || THEME_LOOK.capital).c }}>
+                <li key={c.id} className={`tile${c.openTopic ? ' tile-open' : ''}${c.open ? '' : ' is-closed'}`} style={{ '--tc': (THEME_LOOK[c.id] || THEME_LOOK.capital).c }}>
                   <a href={`${OPEN_CALLS_SITE}#call-${c.id}`} target="_blank" rel="noopener">
                     <span className="tile-top">
                       <span className="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" {...stroke}>{(THEME_LOOK[c.id] || THEME_LOOK.capital).icon}</svg></span>
-                      <span className="call-no">Call {c.no} · {c.theme}</span>
+                      <span className="call-no">Call {c.no} · {c.theme}{!c.open && <span className="tile-closed"> · Closed</span>}</span>
                     </span>
                     <b>{c.title}</b>
                     <span className="tile-meta">{c.openTopic ? 'Your own research question, on any subject that aligns with NZII’s objectives' : `NZII Academic Lead: ${c.lead}`}</span>

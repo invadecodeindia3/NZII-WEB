@@ -1,7 +1,7 @@
 // People, partners and open calls shown on the V4 'Who we are' and 'Collaborate with us' pages.
 // Source: NZII Version 2 prototype (nzii-version2.lovable.app). Update names, roles and links here only.
 
-import { SHARED_CALLS } from './sharedCalls';
+import { SHARED_CALLS, callDeadline, callOpen } from './sharedCalls';
 
 const gs = (user) => `https://scholar.google.com/citations?user=${user}&hl=en`;
 const li = (handle) => `https://www.linkedin.com/in/${handle}`;
@@ -135,7 +135,7 @@ export const OPEN_CALLS = {
   round: SHARED_CALLS.round,
   deadline: SHARED_CALLS.deadline,
   eoi: SHARED_CALLS.eoi,
-  calls: SHARED_CALLS.calls.map((c) => ({ id: c.id, no: c.no, theme: c.theme, title: c.title, lead: c.lead || 'To be assigned', stay: c.monthsLabel || '3 to 12 months', openTopic: !!c.openTopic, doc: c.doc })),
+  calls: SHARED_CALLS.calls.map((c) => ({ id: c.id, no: c.no, theme: c.theme, title: c.title, lead: c.lead || 'To be assigned', stay: c.monthsLabel || '3 to 12 months', openTopic: !!c.openTopic, doc: c.doc, deadline: callDeadline(c), open: callOpen(c) })),
   guidelinesDoc: SHARED_CALLS.guidelinesDoc,
   commonDoc: SHARED_CALLS.commonDoc,
 };

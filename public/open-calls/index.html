@@ -693,6 +693,96 @@ div.card.static:hover::before{opacity:0}
 .cb-contact .btn{margin-top:8px}
 .cb-contact .muted{font-size:.82rem}
 @media (max-width:760px){.close-band{grid-template-columns:1fr}.cb-contact{border-left:0;border-top:1px solid var(--line)}}
+/* Call pages (Dec 2026): the call's colour across a header card, then the text and a side panel. Wording unchanged. */
+.call-page{grid-template-areas:"cover cover" "main facts";grid-template-columns:minmax(0,1fr) minmax(20rem,25rem);row-gap:clamp(32px,4vw,52px);column-gap:clamp(32px,5vw,80px)}
+.call-page > .cover.call-hero{max-width:none;position:relative;overflow:hidden;background:var(--tc);border-radius:clamp(20px,2.4vw,32px);padding:clamp(24px,3.6vw,52px);gap:14px;color:#1d3658;--ink:#1d3658;--ink-2:#1d3658}
+.call-hero::after{content:"";position:absolute;right:clamp(40px,6vw,110px);top:calc(50% - 140px);width:280px;height:280px;border-radius:50%;border:2px dashed #1d3658;pointer-events:none}
+.call-hero::before{content:"";position:absolute;right:calc(clamp(40px,6vw,110px) + 128px);top:calc(50% - 150px);width:18px;height:18px;border-radius:50%;background:#1d3658;pointer-events:none;transform-origin:9px 159px;animation:hOrbit 16s linear infinite}
+@keyframes hOrbit{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.call-hero::before{animation:none}}
+html[data-mode="eco"] .call-hero::before{animation:none}
+.call-hero > *{position:relative;z-index:1;max-width:52rem}
+.call-hero .back{color:#1d3658;font-weight:600;margin-bottom:4px}
+.call-hero .call-top .call-no{color:#1d3658;font-weight:600}
+.call-hero .st{background:#fffcf6}
+.call-hero .fx-ic{background:#fffcf6}
+.call-hero h1{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.08;color:#1d3658;max-width:22ch}
+.call-hero hr.rule{background:#1d3658!important;width:72px!important}
+.call-hero .c-lead{display:inline-flex;align-self:flex-start;background:#fffcf6;border-radius:14px;padding:14px 18px;margin:4px 0 0}
+.call-hero .c-lead .label{color:#1d3658}
+.call-hero .note{background:#fffcf6;border:0;border-radius:14px;color:#1d3658}
+.call-hero .note span{background:#1d3658;color:#fffcf6}
+/* side panel */
+.call-page > .facts{top:110px;padding:22px;border-radius:18px;gap:14px;border-top:6px solid var(--tc)}
+.call-page .facts dl{grid-template-columns:1fr 1fr;gap:10px}
+.call-page .facts dl dt,.call-page .facts dl dd{grid-column:auto}
+.call-page .facts dl{display:grid;grid-auto-flow:column;grid-template-rows:auto auto}
+.call-page .facts dt{font:700 .68rem var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);padding:12px 14px 0;background:var(--bg);border-radius:12px 12px 0 0;border:1px solid var(--line);border-bottom:0}
+.call-page .facts dd{padding:4px 14px 12px;background:var(--bg);border-radius:0 0 12px 12px;border:1px solid var(--line);border-top:0;font:600 .95rem var(--f-head);color:var(--ink)}
+.call-page .docf{grid-template-columns:30px minmax(0,1fr) 36px;gap:12px;padding:12px}
+.call-page .docf-ic{width:28px;height:35px}
+.call-page .docf-t b{font-size:.95rem;line-height:1.25}
+.call-page .docf-t span{white-space:nowrap;font-size:.8rem}
+.call-page .docf-dl{width:36px;height:36px}
+.call-page .docs-panel .label{margin-bottom:2px}
+/* the text */
+.call-page .detail-main{counter-reset:csec;gap:clamp(36px,4vw,52px)}
+.call-page .detail-main > .section > h2{counter-increment:csec;font-size:clamp(1.5rem,2.4vw,1.95rem);flex-direction:row;align-items:baseline;gap:14px;flex-wrap:wrap}
+.call-page .detail-main > .section > h2::before{content:counter(csec,decimal-leading-zero);font:600 .9rem var(--f-head);letter-spacing:.12em;color:var(--ink);background:var(--tc);border-radius:999px;padding:5px 10px;align-self:center}
+.call-page .detail-main > .section > h2::after{flex-basis:100%;height:0;width:0;margin:0}
+.call-page #c-about > p:first-of-type{font-size:1.14rem;line-height:1.6;color:var(--ink)}
+/* expected contributions: a checklist in two columns */
+.call-page #c-deliver .bullets{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:none}
+.call-page #c-deliver .bullets li{position:relative;padding:14px 16px 14px 46px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.call-page #c-deliver .bullets li::before{content:"";position:absolute;left:16px;top:16px;width:18px;height:18px;border-radius:50%;background:var(--tc)}
+.call-page #c-deliver .bullets li::after{content:"";position:absolute;left:21.5px;top:20px;width:7px;height:4px;border-left:2px solid #1d3658;border-bottom:2px solid #1d3658;transform:rotate(-45deg)}
+/* expertise sought: tags */
+.call-page #c-expertise .bullets{list-style:none;padding:0;flex-direction:row;flex-wrap:wrap;gap:8px;max-width:none}
+.call-page #c-expertise .bullets li{padding:8px 14px;border-radius:999px;background:var(--surface);border:1.5px solid var(--tc);font-size:.92rem;line-height:1.35}
+.call-page #c-expertise .bullets li::before,.call-page #c-deliver .bullets li::marker{display:none}
+/* the EOI list on the open-topic call */
+.call-page #c-eoi .bullets{gap:10px}
+/* collaboration and how to apply as two closing cards */
+.call-page #c-collab,.call-page #c-apply{padding:clamp(20px,2.6vw,32px);border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.call-page #c-apply{background:#1d3658;border-color:#1d3658;color:#fffcf6;--ink:#fffcf6;--ink-2:#fffcf6}
+.call-page #c-apply h2{color:#fffcf6}
+.call-page #c-apply .muted{color:#fffcf6}
+.call-page #c-apply .btn{background:var(--tc);color:#1d3658;border-color:var(--tc)}
+.call-page #c-apply .btn.line{background:transparent;color:#fffcf6;border-color:#fffcf6}
+.call-page #c-apply h2::before{color:#1d3658}
+@media (max-width:900px){.call-page{grid-template-areas:"cover" "facts" "main";grid-template-columns:1fr}.call-page #c-deliver .bullets{grid-template-columns:1fr}.call-hero::before{display:none}}
+/* header card: lead and note side by side on wide screens, so the card stays compact */
+@media (min-width:1100px){.call-page > .cover.call-hero{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:stretch;padding-right:clamp(380px,30vw,460px)}
+.call-hero > *{grid-column:1 / -1}
+.call-hero > .c-lead{grid-column:1;margin:0}
+.call-hero > .note{grid-column:2;margin:0;align-items:center}}
+@media (max-width:1099px){.call-hero::after,.call-hero::before{display:none}}
+.call-hero > .hero-ic{display:none}
+@media (min-width:1100px){.call-hero .call-top .fx-ic{display:none}}
+@media (min-width:1100px){.call-hero > .hero-ic{display:grid;place-items:center;position:absolute;right:calc(clamp(40px,6vw,110px) + 40px);top:calc(50% - 100px);width:200px;height:200px;border-radius:50%;background:#fffcf6;grid-column:auto;animation:fxPop .9s cubic-bezier(.2,1.5,.3,1) .2s backwards}
+.call-hero > .hero-ic svg{width:92px;height:92px;fill:none;stroke:#1d3658;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}}
+@media (prefers-reduced-motion:reduce){.call-hero > .hero-ic{animation:none}}
+/* Call pages, shorter (Dec 2026): description folds after two paragraphs, scope in two columns, tighter spacing */
+.c-more-btn{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 .9rem var(--f-head);cursor:pointer}
+.c-more-btn:hover{background:var(--ink);color:var(--bg)}
+.c-more{display:flex;flex-direction:column;gap:16px}
+.c-more[hidden]{display:none}
+.call-page .detail-main{gap:clamp(30px,3vw,40px)}
+.call-page .detail-main > .section{gap:12px}
+.call-page > .cover.call-hero{padding-block:clamp(22px,2.8vw,38px)}
+@media (min-width:1100px){
+  .call-page .scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .call-page .scope > li{grid-template-columns:1fr;grid-template-rows:none;align-content:start;gap:4px;padding:14px 16px}
+  .call-page .scope > li:last-child:nth-child(odd){grid-column:1 / -1}
+  .call-page .scope p{font-size:.92rem;line-height:1.5}
+}
+.call-page #c-deliver .bullets li{padding:11px 14px 11px 44px;font-size:.95rem}
+.call-page #c-deliver .bullets li::before{top:13px}
+.call-page #c-deliver .bullets li::after{top:17px}
+.call-page #c-collab,.call-page #c-apply{padding:clamp(18px,2.2vw,26px)}
+/* a call that has closed while others stay open */
+.tile.is-closed b,.card[data-open="false"] h3 a{color:var(--ink-2)}
+.tile.is-closed a{border-left-color:var(--grey)!important}
 </style>
 <!-- Motion layer added for this site (not part of the prototype): see fx.css and fx.js beside this file. -->
 <link rel="stylesheet" href="/open-calls/fx.css">
@@ -1133,12 +1223,25 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
 (function(){
   var root=document.documentElement;
   function today(){ return SITE_TODAY ? new Date(SITE_TODAY+'T12:00:00+05:30') : new Date(); }
-  function status(){
-    if(!DEADLINE) return {cls:'s-open',label:'Live',open:true,days:null};      /* deadline to be confirmed: open, no countdown */
-    var t=today(), d=new Date(DEADLINE), days=Math.ceil((d-t)/86400000);
-    if(days<0) return {cls:'s-closed',label:'Closed',open:false};
-    if(days<=14) return {cls:'s-closing',label:'Closing soon',open:true,days:days};
-    return {cls:'s-open',label:'Live',open:true,days:days};
+  /* Each call has its own status: its own `deadline` in calls.js (or the round's), and `status: 'closed'` to close
+     it early or 'open' to keep it open. Calls can therefore close one by one. */
+  function dlOf(c){ return (c&&c.deadline)||DEADLINE; }
+  function status(c){
+    var dl=dlOf(c);
+    if(c&&c.status==='closed') return {cls:'s-closed',label:'Closed',open:false,dl:dl};
+    if(!dl||(c&&c.status==='open')) return {cls:'s-open',label:'Live',open:true,days:null,dl:dl};      /* deadline to be confirmed: open, no countdown */
+    var t=today(), d=new Date(dl), days=Math.ceil((d-t)/86400000);
+    if(days<0) return {cls:'s-closed',label:'Closed',open:false,dl:dl};
+    if(days<=14) return {cls:'s-closing',label:'Closing soon',open:true,days:days,dl:dl};
+    return {cls:'s-open',label:'Live',open:true,days:days,dl:dl};
+  }
+  /* The round as a whole: open while any call is open; its countdown is the nearest open call's */
+  function roundStatus(){
+    var st=CALLS.map(status), open=st.filter(function(x){return x.open});
+    if(!open.length){ var last=st.map(function(x){return x.dl}).filter(Boolean).sort().pop(); return {cls:'s-closed',label:'Closed',open:false,dl:last,nOpen:0}; }
+    var soon=open.filter(function(x){return x.days!=null}).sort(function(a,b){return a.days-b.days})[0];
+    var r=soon?{cls:soon.cls,label:soon.label,open:true,days:soon.days,dl:soon.dl}:{cls:'s-open',label:'Live',open:true,days:null,dl:null};
+    r.nOpen=open.length; return r;
   }
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function byId(id){return document.getElementById(id)}
@@ -1223,11 +1326,11 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
       svg.appendChild(c);
     }
     if(!withB) return;
-    var col=S.cls==='s-closed'?getComputedStyle(root).getPropertyValue('--grey').trim():(S.cls==='s-closing'?'#e76f51':'#2b9d8f');
     CALLS.forEach(function(call,i){
+      var cs=status(call), col=cs.cls==='s-closed'?getComputedStyle(root).getPropertyValue('--grey').trim():(cs.cls==='s-closing'?'#e76f51':'#2b9d8f');
       var b=BEACONS[i];if(!b)return;
       var g=document.createElementNS(ns,'g'),cx=12+(b[0]+shift)*25,cy=12+by(b)*24.5;
-      g.setAttribute('class','beacon'+(S.open?'':' closed'));g.dataset.call=call.id;g.style.setProperty('--bd',(i*.7)+'s');
+      g.setAttribute('class','beacon'+(cs.open?'':' closed'));g.dataset.call=call.id;g.style.setProperty('--bd',(i*.7)+'s');
       [['hit',16],['ring',7],['core',7]].forEach(function(p){
         var e=document.createElementNS(ns,'circle');e.setAttribute('class',p[0]);e.setAttribute('cx',cx);e.setAttribute('cy',cy);e.setAttribute('r',p[1]);
         if(p[0]==='ring')e.setAttribute('stroke',col);if(p[0]==='core')e.setAttribute('fill',col);g.appendChild(e);
@@ -1237,7 +1340,7 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
   }
 
   /* ---------- Call cards (listing page and overview) ---------- */
-  var S=status();
+  var S=roundStatus();
   /* Round 2 call documents (Dec 2026): every call follows the General Guidelines (3 to 12 months, faculty or
      research scientists); the hidden Round 1 form still reads these, so they get the guideline values */
   CALLS.forEach(function(c){ c.months=c.months||[3,12]; c.monthsLabel=c.monthsLabel||'3 to 12 months'; c.who=c.who||'Faculty members or research scientists'; });
@@ -1255,6 +1358,7 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
   /* Between rounds (31 Oct): the listing says Closed and the Apply tab is hidden until a call opens */
   document.querySelectorAll('.main-nav a[data-sec="apply"],.mobile-nav a[data-sec="apply"]').forEach(function(a){a.style.display='none'}); /* until the EOI form link is set */
   function cardHTML(c){
+    var S=status(c), DEADLINE=S.dl;
     return '<li class="card" data-open="'+S.open+'">'+
       '<div class="call-top"><span class="st '+S.cls+'">'+S.label+'</span><span class="call-no">Call '+c.no+' · '+esc(c.theme)+'</span></div>'+
       '<h3><a href="#call-'+c.id+'">'+esc(c.title)+'</a></h3>'+
@@ -1264,9 +1368,9 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
   }
   byId('call-list').innerHTML=CALLS.map(cardHTML).join('');
   /* The round's dates on the listing (Round 2: to be confirmed) */
-  byId('round-dates').innerHTML='<div><dt>'+(S.open?'Closes':'Closed')+'</dt><dd>'+(DEADLINE?shortDate(DEADLINE):TBC)+'</dd></div>'+(DECISION?'<div><dt>Decision</dt><dd>'+shortDate(DECISION)+'</dd></div>':'');
+  byId('round-dates').innerHTML='<div><dt>'+(S.open?(S.dl&&S.nOpen<CALLS.length?'Next closing':'Closes'):'Closed')+'</dt><dd>'+(S.dl?shortDate(S.dl):TBC)+'</dd></div>'+(DECISION?'<div><dt>Decision</dt><dd>'+shortDate(DECISION)+'</dd></div>':'');
   /* Filter by status; counts update themselves as calls open and close */
-  var nOpen=S.open?CALLS.length:0, FILTERS=[['all','All',CALLS.length],['open','Live',nOpen],['closed','Closed',CALLS.length-nOpen]];
+  var nOpen=S.nOpen, FILTERS=[['all','All',CALLS.length],['open','Live',nOpen],['closed','Closed',CALLS.length-nOpen]];
   byId('filters').innerHTML=FILTERS.map(function(f,i){return '<button type="button" data-f="'+f[0]+'" aria-pressed="'+(i===0)+'">'+f[1]+' ('+f[2]+')</button>'}).join('');
   byId('filters').addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
@@ -1280,8 +1384,8 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
   });
 
   /* ---------- Home: round at a glance (status and days left update themselves) ---------- */
-  byId('g-status').innerHTML='<span class="st '+S.cls+'">'+S.label+'</span><b>'+ROUND+'</b>'+(!S.open?'<span>Closed on '+longDate(DEADLINE)+'</span>':S.days!=null?'<span>'+(S.days===1?'1 day':S.days+' days')+' left to apply</span>':'');
-  if(DEADLINE) byId('g-deadline').innerHTML='<b>'+longDate(DEADLINE)+'</b><span>application&nbsp;deadline</span>';
+  byId('g-status').innerHTML='<span class="st '+S.cls+'">'+S.label+'</span><b>'+ROUND+'</b>'+(!S.open?(S.dl?'<span>Closed on '+longDate(S.dl)+'</span>':''):(S.nOpen<CALLS.length?'<span>'+S.nOpen+' of '+CALLS.length+' calls open</span>':S.days!=null?'<span>'+(S.days===1?'1 day':S.days+' days')+' left to apply</span>':''));
+  if(S.dl) byId('g-deadline').innerHTML='<b>'+longDate(S.dl)+'</b><span>'+(S.open?(S.nOpen<CALLS.length||CALLS.some(function(c){return c.deadline})?'next deadline':'application&nbsp;deadline'):'applications closed')+'</span>';
 
   /* ---------- Home: the calls, counted from calls.js ---------- */
   var nTheme=CALLS.filter(function(c){return !c.openTopic}).length, hasOpen=CALLS.length>nTheme;
@@ -1314,12 +1418,15 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
   /* ---------- Home: list of calls and the featured call ---------- */
   /* Overview: compact tiles (status, call, title, stay); the Open calls page keeps the full details */
   byId('theme-list').innerHTML=CALLS.map(function(c){
-    return '<li class="tile"><a href="#call-'+c.id+'">'+
+    var S=status(c);
+    return '<li class="tile'+(S.open?'':' is-closed')+'"><a href="#call-'+c.id+'">'+
       '<span class="tile-top"><span class="st '+S.cls+'">'+S.label+'</span><span class="call-no">Call '+c.no+' · '+esc(c.theme)+'</span></span>'+
       '<b>'+esc(c.title)+'</b><span class="tile-meta">NZII Academic Lead: '+esc(leadName(c))+'</span>'+
       '<span class="tile-go" aria-hidden="true">→</span></a></li>';
   }).join('');
-  var F=findCall(FEATURED)||CALLS[0], more=CALLS.length-1;
+  var F=findCall(FEATURED)||CALLS[0];
+  if(!status(F).open) F=CALLS.filter(function(c){return status(c).open})[0]||F;   /* the panel shows a call that is still open */
+  (function(){ var S=status(F), DEADLINE=S.dl;
   byId('feature').innerHTML=
     '<span class="label">'+(S.open?'Live now':'Latest call')+'</span>'+
     '<div class="call-top"><span class="st '+S.cls+'">'+S.label+'</span><span class="call-no">Call '+F.no+' · '+esc(F.theme)+'</span></div>'+
@@ -1327,6 +1434,7 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
     '<p class="muted" style="font-size:.88rem">'+(!S.open?'Closed on '+longDate(DEADLINE):S.days!=null?'Closes '+shortDate(DEADLINE)+' · '+S.days+' days left':'Deadline to be confirmed')+'</p>'+
     '<a class="btn" href="#call-'+F.id+'">Read this call</a>'+
     '<a class="btn line" href="#all-calls">View more</a>';
+  })();
 
   /* ---------- Hero beacons: tooltip and click ---------- */
   (function(){
@@ -1336,7 +1444,7 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
     function hit(e){var g=e.target.closest&&e.target.closest('g.beacon');return g?{g:g,c:findCall(g.dataset.call)}:null}
     svg.addEventListener('pointerover',function(e){var h=hit(e);if(!h)return;
       h.g.classList.add('on');tip.querySelector('b').textContent='Call '+h.c.no+' · '+h.c.theme;
-      tip.querySelector('span').textContent=!S.open?'Closed on '+longDate(DEADLINE):S.label+(DEADLINE?' · closes '+longDate(DEADLINE):' · deadline to be confirmed');
+      var cs=status(h.c); tip.querySelector('span').textContent=!cs.open?(cs.dl?'Closed on '+longDate(cs.dl):'Closed'):cs.label+(cs.dl?' · closes '+longDate(cs.dl):' · deadline to be confirmed');
       var cr=h.g.querySelector('.core').getBoundingClientRect(),ar=art.getBoundingClientRect();
       tip.style.left=(cr.left+cr.width/2-ar.left)+'px';tip.style.top=(cr.top-ar.top)+'px';tip.hidden=false});
     svg.addEventListener('pointerout',function(e){var h=hit(e);if(!h)return;h.g.classList.remove('on');tip.hidden=true});
@@ -1350,6 +1458,7 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
   /* Sections follow the Round 2 call documents (Dec 2026), in their order and wording; the side panel carries the
      key facts, the documents (as on the NZII team's reference) and who can apply. */
   function renderCall(c){
+    var S=status(c), DEADLINE=S.dl;
     function list(a){return '<ul class="bullets">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
     function paras(a){return (a||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')}
     function scope(a){return '<ol class="scope">'+a.map(function(x,i){
@@ -1357,7 +1466,9 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
         (x[2]?'<ul class="bullets">'+x[2].map(function(y){return '<li><b>'+esc(y[0])+':</b> '+esc(y[1])+'</li>'}).join('')+'</ul>':'')+'</div></li>'}).join('')+'</ol>'}
     var eoiBtn=OC.eoi&&S.open?'<a class="btn" href="'+esc(OC.eoi)+'" target="_blank" rel="noopener">Submit Expression of Interest</a>':
       S.open?'<a class="btn" href="#guidelines" data-goto="gl-eoi">How to express interest</a>':'<a class="btn" aria-disabled="true">Applications closed</a>';
-    var secs=[['c-about',c.openTopic?'About this call':'About the research',paras(c.about)]];
+    /* long descriptions show their first two paragraphs; the rest opens with "Read more" (nothing is cut) */
+    var about=c.about||[], aboutHTML=about.length>2?paras(about.slice(0,2))+'<div class="c-more" id="c-more-'+c.id+'" hidden>'+paras(about.slice(2))+'</div><button type="button" class="c-more-btn" aria-expanded="false" aria-controls="c-more-'+c.id+'">Read more <span aria-hidden="true">↓</span></button>':paras(about);
+    var secs=[['c-about',c.openTopic?'About this call':'About the research',aboutHTML]];
     if(c.scope&&c.scope.length) secs.push(['c-scope','Indicative research scope',paras(c.scopeIntro)+scope(c.scope)+paras(c.scopeOutro)]);
     if(c.eoi&&c.eoi.length) secs.push(['c-eoi','What your EOI should explain',paras(c.eoiIntro)+list(c.eoi)]);
     secs.push(['c-deliver','Expected contributions',paras(c.delivIntro)+(c.deliverables.length?list(c.deliverables):'')+paras(c.delivOutro)]);
@@ -1365,15 +1476,16 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
     secs.push(['c-collab','Collaboration arrangements','<p>'+esc(OC.collaboration||'')+'</p>']);
     secs.push(['c-apply','How to apply','<p>'+esc(OC.howToApply||'')+'</p><p class="muted">Important dates: '+(DEADLINE?'apply by '+longDate(DEADLINE):'to be confirmed')+'.</p><div class="hero-act">'+eoiBtn+'<a class="btn line" href="#guidelines">Read the General Guidelines</a></div>']);
     var docs=docCard(c.doc,'Call '+c.no+' document')+docCard(OC.guidelinesDoc,'General guidelines','alt');
+    var tint=['#e76f51','#a7c957','#2b9d8f','#f28482'][Math.max(0,CALLS.indexOf(c))%4];   /* the call's colour, as on its card */
     byId('call').innerHTML=
-      '<div class="detail">'+
-        '<div class="cover"><a class="link back" href="#all-calls">← All calls</a><div class="call-top"><span class="st '+S.cls+'">'+S.label+'</span><span class="call-no">'+ROUND+' · Call '+c.no+' · '+esc(c.theme)+'</span></div>'+
+      '<div class="detail call-page" style="--tc:'+tint+'">'+
+        '<div class="cover call-hero"><a class="link back" href="#all-calls">← All calls</a><div class="call-top"><span class="st '+S.cls+'">'+S.label+'</span><span class="call-no">'+ROUND+' · Call '+c.no+' · '+esc(c.theme)+'</span></div>'+
         '<h1>'+esc(c.title)+'</h1><hr class="rule">'+
         '<p class="c-lead"><span class="label">NZII Academic Lead</span><b>'+esc(c.lead||c.leadNote||'To be assigned')+'</b>'+(c.leadRole?'<span class="muted">'+esc(c.leadRole)+'</span>':'')+'</p>'+
         '<p class="note"><span aria-hidden="true">i</span>These are starting points for discussion, not fixed specifications: you may propose to focus on a subset of the scope and&nbsp;deliverables.</p></div>'+
       '<aside class="facts" aria-label="Key facts">'+
-        '<dl><dt>Application deadline</dt><dd>'+(DEADLINE?shortDate(DEADLINE):TBC)+'</dd>'+
-        '<dt>Application status</dt><dd>'+(DEADLINE?S.label:TBC)+'</dd></dl>'+
+        '<dl><dt>Application deadline</dt><dd>'+(DEADLINE?shortDate(DEADLINE):S.open?TBC:'Closed')+'</dd>'+
+        '<dt>Application status</dt><dd>'+(!S.open?'Closed':DEADLINE||c.status==='open'?S.label:TBC)+'</dd></dl>'+
         eoiBtn.replace('class="btn"','class="btn" style="align-self:stretch"')+
         (docs?'<div class="docs-panel"><span class="label">Documents</span>'+docs+'</div>':'')+
         '<div class="fact-who"><span>Who can apply</span><b>Faculty members or research scientists, at least five years after their PhD, individually or as a group</b></div>'+
@@ -1383,6 +1495,15 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
       '<article class="detail-main">'+secs.map(function(s){return '<section class="section" id="'+s[0]+'"><h2>'+s[1]+'</h2>'+s[2]+'</section>'}).join('')+'</article>'+
       '</div>';
   }
+
+  /* Read more / Show less on a call's description */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.c-more-btn'); if(!b) return;
+    var box=byId(b.getAttribute('aria-controls')), open=b.getAttribute('aria-expanded')==='true';
+    box.hidden=open; b.setAttribute('aria-expanded',String(!open));
+    b.innerHTML=open?'Read more <span aria-hidden="true">↓</span>':'Show less <span aria-hidden="true">↑</span>';
+    if(open){var sec=byId('c-about'); if(sec&&sec.getBoundingClientRect().top<0) window.scrollTo({top:sec.getBoundingClientRect().top+window.scrollY-130,behavior:'smooth'});}
+  });
 
   /* ---------- FAQs ---------- */
   byId('faq-list').innerHTML=FAQS.map(function(g){

@@ -210,6 +210,9 @@
     p.style.setProperty('--tc', tintOf(id));
     p.classList.add('fx-callpage');
     top.insertAdjacentHTML('afterbegin', '<span class="fx-ic big" aria-hidden="true">' + icon(id) + '</span>');
+    // the same icon, large, at the centre of the ring on the header card
+    var hero = p.querySelector('.call-hero');
+    if (hero && !hero.querySelector('.hero-ic')) hero.insertAdjacentHTML('beforeend', '<span class="hero-ic" aria-hidden="true">' + icon(id) + '</span>');
   }
 
   // FAQs: the questions themselves, asked one after another as a conversation. The question is typed out in
