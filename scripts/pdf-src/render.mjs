@@ -26,7 +26,7 @@ await send('Page.enable');
 const footer = `<div style="width:100%;padding:0 17mm;display:flex;justify-content:space-between;font:400 7pt Inter,Helvetica,Arial,sans-serif;color:#1d3658;-webkit-print-color-adjust:exact">
   <span>Net Zero India Initiative · School of Public Policy, IIT Delhi</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
 
-for (const f of readdirSync(build).filter((x) => x.endsWith('.html')).sort()) {
+for (const f of readdirSync(build).filter((x) => x.endsWith('.html') && !x.includes('General_Guidelines')).sort()) {
   await send('Page.navigate', { url: 'file://' + join(build, f) });
   await sleep(600);
   await send('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => document.fonts.size)', awaitPromise: true });
