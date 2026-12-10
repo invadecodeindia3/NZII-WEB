@@ -1,5 +1,6 @@
 // People, partners and open calls shown on the V4 'Who we are' and 'Collaborate with us' pages.
 // Source: NZII Version 2 prototype (nzii-version2.lovable.app). Update names, roles and links here only.
+// Designations, LinkedIn, Google Scholar and ORCID links: NZII's sheet 2026-11-19_NZII_Team_Profiles_Designation_LinkedIn_Scholar.xlsx.
 
 import { SHARED_CALLS, callDeadline, callOpen } from './sharedCalls';
 
@@ -19,22 +20,23 @@ export const RESEARCHERS = [
   // The two PIs who also lead research are listed here as well; their hero dot points at the PI card.
   { name: 'Kaveri Iychettira', initials: 'KI', role: 'Lead', lead: true, alsoPi: true, scholar: gs('0yQF0u8AAAAJ'), linkedin: li('kiychettira/') },
   { name: 'Rajarshi Dasgupta', initials: 'RD', role: 'Lead', lead: true, alsoPi: true, scholar: gs('KfcluxcAAAAJ'), linkedin: li('drrajarshidasgupta/') },
-  { name: 'Tarun Khanna', initials: 'TK', role: 'Lead', lead: true, linkedin: li('tarun-khanna/') },
-  { name: 'Srishti Gwal', initials: 'SG', role: 'Postdoctoral Fellow', scholar: gs('uodwEL4AAAAJ') },
-  { name: 'Aditya Sharma', initials: 'AS', role: 'Postdoctoral Fellow', scholar: gs('I8oSB0AAAAJ') },
-  { name: 'Subhadip Bhattacharya', initials: 'SB', role: 'Postdoctoral Fellow', scholar: gs('jvTl6zIAAAAJ'), linkedin: li('subhadip-bhattacharya-2b98281b') },
-  { name: 'Shashank Prabhakar', initials: 'SP', role: 'Postdoctoral Fellow', scholar: gs('mX0zyNMAAAAJ') },
-  { name: 'Senjuty Bhowmik', initials: 'SB', role: 'Postdoctoral Fellow' },
-  { name: 'Somya Srivastava', initials: 'SS', role: 'Research Associate' },
-  { name: 'Anshul Angira', initials: 'AA', role: 'Research Associate' },
-  { name: 'Satyam Prakash', initials: 'SP', role: 'Research Associate', linkedin: li('satyam-prakash04/') },
-  { name: 'Mallika Bhuyan', initials: 'MB', role: 'Research Associate', scholar: gs('5CkvpKkAAAAJ') },
+  { name: 'Tarun Khanna', initials: 'TK', role: 'Lead', lead: true, scholar: gs('hE7e0YcAAAAJ'), linkedin: li('tarun-khanna/') },
+  { name: 'Srishti Gwal', initials: 'SG', role: 'Principal Project Scientist', scholar: gs('uodwEL4AAAAJ'), linkedin: li('dr-srishti-gwal-757b02a4/'), orcid: 'https://orcid.org/0000-0002-9588-8887' },
+  { name: 'Aditya Sharma', initials: 'AS', role: 'Principal Project Scientist', scholar: gs('I8oSB0AAAAAJ'), linkedin: li('dr-aditya-sharma-3a52b1a4/'), orcid: 'https://orcid.org/0000-0002-1172-5010' },
+  { name: 'Subhadip Bhattacharya', initials: 'SB', role: 'Postdoctoral Fellow', scholar: gs('jvTl6zIAAAAJ'), linkedin: li('subhadip-bhattacharya-2b98281b/'), orcid: 'https://orcid.org/0000-0002-8463-5470' },
+  { name: 'Shashank Prabhakar', initials: 'SP', role: 'Postdoctoral Fellow', scholar: gs('mX0zyNMAAAAJ'), linkedin: li('shashankprabhakar2016/') },
+  { name: 'Senjuty Bhowmik', initials: 'SB', role: 'Postdoctoral Fellow', linkedin: li('senjuty/'), orcid: 'https://orcid.org/0009-0003-5070-4938' },
+  { name: 'Somya Srivastava', initials: 'SS', role: 'Senior Project Scientist', linkedin: li('somyasrivastava12/') },
+  { name: 'Anshul Angira', initials: 'AA', role: 'Research Associate', linkedin: li('anshulangira/'), orcid: 'https://orcid.org/0009-0003-6157-8017' },
+  { name: 'Satyam Prakash', initials: 'SP', role: 'Research Associate', scholar: gs('oxDqdKoAAAAJ'), linkedin: li('satyam-prakash04/') },
+  { name: 'Mallika Bhuyan', initials: 'MB', role: 'Senior Project Scientist', scholar: gs('5CkvpKkAAAAJ'), linkedin: li('mallika-bhuyan-23a92318b/'), orcid: 'https://orcid.org/0000-0001-9624-9537' },
   { name: 'AN Rohith', initials: 'AR', role: 'Researcher', scholar: gs('qKYOv2oAAAAJ') },
+  { name: 'Kapil Anand', initials: 'KA', role: 'Project Scientist', linkedin: li('kapil-anand-85a404209/') },
 ];
 
 export const ADMIN = [
   { name: 'Ashwini Mudgal', initials: 'AM', role: 'Project Manager', linkedin: li('ashwini-mudgal-9443774/') },
-  { name: 'Ekta Baranwal', initials: 'EB', role: 'Postdoctoral Fellow & Coordinator', linkedin: li('dr-ekta-baranwal-10963732/') },
+  { name: 'Ekta Baranwal', initials: 'EB', role: 'Principal Project Scientist & Research Manager', scholar: gs('oUfFehkAAAAJ'), linkedin: li('dr-ekta-baranwal-10963732/'), orcid: 'https://orcid.org/0000-0002-1871-4541' },
   { name: 'Varsha Seharawat', initials: 'VS', role: 'Senior Project Assistant' },
   { name: 'Manash Pratim Deka', initials: 'MD', role: 'Project Assistant' },
   { name: 'Manoj Singh Negi', initials: 'MN', role: 'Communications Expert', linkedin: li('negimanoj/') },
@@ -50,7 +52,8 @@ export const PAST = [
   { name: 'Yeshu Vashishtha', initials: 'YV', role: 'Research Associate' },
   { name: 'Ganesh Hegde', initials: 'GH', role: 'Princeton University', scholar: gs('tg57FhcAAAAJ') },
   { name: 'Malini Nambiar', initials: 'MN', role: 'Princeton University', scholar: gs('cbwiuSAAAAAJ') },
-  { name: 'Niranjan S', initials: 'NS', role: 'Intern' },
+  { name: 'Niranjan S', initials: 'NS', role: 'Intern', linkedin: li('niranjan-s-555595280/') },
+  { name: 'Kislay Prajapati', initials: 'KP', role: 'Intern', linkedin: li('kislay-prajapati-01aba1175/') },
 ];
 
 export const CORE_PARTNERS = [
@@ -61,9 +64,9 @@ export const CORE_PARTNERS = [
     desc: 'Partner in research. Developer of the PIER demand-side energy model; provided the foundational model and data framework to further build and expand NZII’s energy demand model.',
     team: [
       { name: 'Ashok Sreenivas', initials: 'AS', role: 'Lead', lead: true },
-      { name: 'Srihari Dukkipati', initials: 'SD', role: 'Lead', lead: true, scholar: gs('MCoCRpkAAAAJ') },
-      { name: 'Narendra Pai', initials: 'NP' },
-      { name: 'Aniruddha Ketkar', initials: 'AK' },
+      { name: 'Srihari Dukkipati', initials: 'SD', role: 'Fellow', scholar: gs('MCoCRpkAAAAJ'), linkedin: li('sriharid/'), orcid: 'https://orcid.org/0009-0009-8714-873X' },
+      { name: 'Narendra Pai', initials: 'NP', role: 'Principal Research Associate', linkedin: li('narenpai/'), orcid: 'https://orcid.org/0009-0000-2759-2067' },
+      { name: 'Aniruddha Ketkar', initials: 'AK', role: 'Senior Research Associate', linkedin: li('aniruddha-ketkar/') },
       { name: 'Varun Nair', initials: 'VN' },
     ],
   },
@@ -74,8 +77,8 @@ export const CORE_PARTNERS = [
     logo: '/assets/logos/princeton-university.png',
     desc: 'Provided seed funding. Brings international experience in net-zero studies across countries such as the US, Australia, Brazil and China. Partner in research, particularly in developing the supply-side energy model using Princeton’s MACRO platform.',
     team: [
-      { name: 'Chris Greig', initials: 'CG', role: 'Lead', lead: true, scholar: gs('AxDVkNMAAAAJ') },
-      { name: 'Andrew Pascale', initials: 'AP', scholar: gs('LfEPhqYAAAAJ') },
+      { name: 'Chris Greig', initials: 'CG', role: 'Lead / Principal Investigator', lead: true, scholar: gs('AxDVkNMAAAAJ'), linkedin: li('chris-greig-3a820464/'), orcid: 'https://orcid.org/0000-0001-7671-6388' },
+      { name: 'Andrew Pascale', initials: 'AP', role: 'Research Scholar', scholar: gs('LfEPhqYAAAAJ'), linkedin: li('acpascale/'), orcid: 'https://orcid.org/0000-0003-1619-9715' },
       { name: 'Luca Bonaldo', initials: 'LB', scholar: gs('-mUhRVkAAAAJ') },
     ],
   },

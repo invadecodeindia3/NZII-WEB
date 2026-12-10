@@ -14,9 +14,15 @@ const LinkedInIcon = () => (
   </svg>
 );
 
-/** Google Scholar and LinkedIn icon links for one person; renders nothing when they have neither. */
+const OrcidIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zM8.2 17.2H6.6V8.4h1.6v8.8zM7.4 7.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm3 9.9V8.4h3.3c3.1 0 4.5 2.2 4.5 4.4 0 2.4-1.9 4.4-4.5 4.4h-3.3zm1.6-1.4h1.6c2.3 0 3-1.7 3-3 0-1.9-1.2-3-3-3H12v6z" />
+  </svg>
+);
+
+/** Google Scholar, LinkedIn and ORCID icon links for one person; renders nothing when they have none. */
 export const ProfileLinks = ({ person }) => {
-  if (!person.scholar && !person.linkedin) return null;
+  if (!person.scholar && !person.linkedin && !person.orcid) return null;
   return (
     <span className="plinks">
       {person.scholar && (
@@ -27,6 +33,11 @@ export const ProfileLinks = ({ person }) => {
       {person.linkedin && (
         <a className="plk" href={person.linkedin} target="_blank" rel="noopener" aria-label={`${person.name} on LinkedIn (opens in a new tab)`} title="LinkedIn">
           <LinkedInIcon />
+        </a>
+      )}
+      {person.orcid && (
+        <a className="plk" href={person.orcid} target="_blank" rel="noopener" aria-label={`${person.name} on ORCID (opens in a new tab)`} title="ORCID">
+          <OrcidIcon />
         </a>
       )}
     </span>

@@ -91,3 +91,6 @@ html[data-mode="dark"] .v4-p-who main#content .im-c.navy, html[data-mode="eco"] 
 .v4-p-who main#content .team-list > li.is-lead .role, .v4-p-who main#content .team-col.org .team-list > li.is-lead .role { margin-top: 2px; padding: 0; border-radius: 0; background: none; color: var(--av-ink, var(--c)); font: 600 10.5px/1.5 var(--f-head); letter-spacing: .14em; text-transform: uppercase; }
 .v4-p-who main#content .team-list > li:hover { border-color: var(--c); box-shadow: none; }
 .v4-p-who main#content #content .team-col h3, .v4-p-who main#content .team-col.org h3 { font-weight: 500; }
+
+/* Three profile links (Scholar, LinkedIn, ORCID): they sit in a row under the name and role, so long names keep the card's width */
+.v4-p-who main#content .team-list > li:has(.plk:nth-child(3)) .plinks { grid-column: 2 / 4; grid-row: 3; align-self: start; justify-self: start; margin-top: 8px; }
