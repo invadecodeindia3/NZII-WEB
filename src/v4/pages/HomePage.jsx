@@ -163,7 +163,7 @@ export const HomePage = ({ variant = 'exact' }) => {
             </div>
             <p className="rv">The Net Zero India Initiative brings together researchers and institutions across energy systems, public policy, land, development, and related fields to build a rigorous, India-specific understanding of the transition.</p>
             <div className="insts rv">
-              <div><span className="eyebrow c-teal">Led by</span><div className="logos"><span className="lg"><img src="/assets/logos/spp-iit-delhi.png" alt="School of Public Policy, IIT Delhi" /></span></div><b>School of Public Policy, IIT&nbsp;Delhi</b></div>
+              <div><span className="eyebrow c-teal">Led by</span><a className="spp-link" href="https://spp.iitd.ac.in" target="_blank" rel="noopener"><div className="logos"><span className="lg"><img src="/assets/logos/spp-iit-delhi.png" alt="" /></span></div><b>School of Public Policy, IIT&nbsp;Delhi <span className="ar" aria-hidden="true">↗</span></b><span className="sr-only"> (opens the School of Public Policy website in a new tab)</span></a></div>
               <div><span className="eyebrow c-teal">Core partners</span><div className="logos"><span className="lg"><img src="/assets/logos/prayas-energy-group.png" alt="Prayas (Energy Group)" /></span><span className="lg"><img src="/assets/logos/princeton-university.png" alt="Princeton University" /></span></div><b>Prayas (Energy Group)<br />Princeton University</b></div>
             </div>
             <div className="rv"><Link className="btn line" to="/v4/who-we-are#iit-delhi-team">Meet the team &amp; partners <span className="ar" aria-hidden="true">→</span></Link></div>

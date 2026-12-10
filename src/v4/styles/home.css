@@ -536,3 +536,9 @@ html[data-mode="eco"] :where(.v4-shell.v4-p-home){--band:#1b1b1b}
 :where(.v4-shell.v4-p-home) .sec[aria-labelledby="h-led"] .card,:where(.v4-shell.v4-p-home) .sec[aria-labelledby="h-news"] .card{background:var(--surface)}
 :where(.v4-shell.v4-p-home) section.final{padding-block:clamp(52px,5.5vw,80px)!important}
 :where(.v4-shell.v4-p-home) #content :is(p,.lead,.hero-text,.bullets,.mc-ticks,.mc-faq,details,details>div,.tcard-sum,.mc-note,.adv-line,.mc-big,.ww-sub .hero-text,.mc-theme-head,.mc-theme-main p,.ev-body,.ev-sum,.card p){max-width:none!important}
+
+/* 'Led by': the School of Public Policy logo and name open its website */
+:where(.v4-shell.v4-p-home) .insts .spp-link{display:block;color:inherit;text-decoration:none}
+:where(.v4-shell.v4-p-home) .insts .spp-link b{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+:where(.v4-shell.v4-p-home) .insts .spp-link:hover b,:where(.v4-shell.v4-p-home) .insts .spp-link:focus-visible b{color:var(--teal,#2b9d8f);text-decoration-color:currentColor}
+:where(.v4-shell.v4-p-home) .insts .spp-link .ar{font-size:.8em}
