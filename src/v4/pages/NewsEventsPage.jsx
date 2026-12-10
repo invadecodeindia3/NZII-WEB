@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import { galleryFor } from '../data/gallery';
 import { UPCOMING } from '../data/upcoming';
 import { usePageTitle, usePrototypeBehaviours } from '../hooks/usePrototypeBehaviours';
-import { useEventDialogs, useYearFolding } from '../hooks/useNewsEvents';
+import { useEventDialogs, useOpenFromHash, useYearFolding } from '../hooks/useNewsEvents';
 import { useNewsMotion } from '../hooks/pageMotions';
 import { NewsRail } from '../components/NewsRail';
 import { Highlights } from '../components/Highlights';
@@ -19,6 +19,7 @@ export const NewsEventsPage = () => {
   usePrototypeBehaviours(root);
   usePageTitle('News & Events | Net Zero India Initiative');
   useEventDialogs(root);
+  useOpenFromHash();
   useYearFolding(root);
   useNewsMotion(root);
 

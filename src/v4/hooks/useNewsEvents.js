@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const CHEVRON =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
@@ -42,19 +43,39 @@ export const useEventDialogs = (rootRef) => {
       down = false;
     };
     root.addEventListener('click', onClick);
-    // a link to a news item (#2026-11-cop31, e.g. from the Home page) also opens its "Read more"
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    const t = id ? setTimeout(() => show(document.getElementById(`d-${id}`)), 700) : 0;
     root.addEventListener('pointerdown', onDown);
     root.addEventListener('pointerup', onUp);
     return () => {
-      clearTimeout(t);
       root.removeEventListener('click', onClick);
       root.removeEventListener('pointerdown', onDown);
       root.removeEventListener('pointerup', onUp);
       root.querySelectorAll('dialog.evd[open]').forEach((d) => d.close());
     };
   }, [rootRef]);
+};
+
+/**
+ * A link to a news item (#2026-11-cop31) scrolls to it and opens its "Read more": on arrival from another page,
+ * and also when the link is followed on this page (the "Upcoming event" card at the top, for example).
+ */
+export const useOpenFromHash = () => {
+  const { hash, key } = useLocation();
+  useEffect(() => {
+    const id = decodeURIComponent(hash.slice(1));
+    if (!id) return undefined;
+    const t = setTimeout(() => {
+      const item = document.getElementById(id);
+      if (item) item.scrollIntoView({ block: 'center' });
+      const d = document.getElementById(`d-${id}`);
+      if (d && !d.open) {
+        d.showModal();
+        const x = d.querySelector('.evd-x');
+        if (x) x.focus({ preventScroll: true });
+        d.scrollTop = 0;
+      }
+    }, 450);
+    return () => clearTimeout(t);
+  }, [hash, key]);
 };
 
 /**
