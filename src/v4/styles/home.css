@@ -276,6 +276,7 @@ html[data-mode="dark"] :where(.v4-shell.v4-p-home),html[data-mode="eco"] :where(
 :where(.v4-shell.v4-p-home) .news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 :where(.v4-shell.v4-p-home) .news .card{display:flex;flex-direction:column;text-decoration:none;color:inherit}
 :where(.v4-shell.v4-p-home) .news .photo{border-radius:0;aspect-ratio:16/10}
+:where(.v4-shell.v4-p-home) .news .photo img{position:absolute;inset:0}  /* every card photo the same 16:10 frame, whatever its shape */
 :where(.v4-shell.v4-p-home) .news .card:hover .photo img{transform:scale(1.05)}
 :where(.v4-shell.v4-p-home) .news .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
 :where(.v4-shell.v4-p-home) .news h3{font-size:1.15rem;transition:color .25s}

@@ -216,13 +216,14 @@ export const HomePage = ({ variant = 'exact' }) => {
           <Link className="go rv" to="/v4/news-events">View all updates <span className="ar" aria-hidden="true">→</span></Link>
         </div>
         <div className="news">
-          <Link className="card c-teal rv" to="/v4/news-events">
-            <div className="photo"><img src="/assets/photos/03_Launch_Jul2024_photo1_room.jpg" alt="" loading="lazy" /><svg className="cluster" data-cluster viewBox="0 0 120 90" aria-hidden="true"></svg></div>
-            <div className="body"><span className="eyebrow c-teal">News &amp; Updates</span><h3>NZII presents its development-compatible approach at Princeton’s NZx workshop</h3><time dateTime="2026-09">September 2026</time></div>
+          {/* each card opens its own item on News & Events, with its "Read more" open */}
+          <Link className="card c-teal rv" to="/v4/news-events#2026-11-cop31">
+            <div className="photo"><img src="/assets/photos/gallery/2026-11-cop31/cop31_nzx_side_event_02-sm.jpg" alt="" loading="lazy" /><svg className="cluster" data-cluster viewBox="0 0 120 90" aria-hidden="true"></svg></div>
+            <div className="body"><span className="eyebrow c-teal">News &amp; Updates</span><h3>At COP31, NZII explores two routes to low-carbon transport for India</h3><time dateTime="2026-11">November 2026</time></div>
           </Link>
-          <Link className="card c-teal rv" to="/v4/news-events">
-            <div className="photo"><img src="/assets/photos/12_Urbanisation_Sep2024_photo1_group.jpg" alt="" loading="lazy" /><svg className="cluster" data-cluster viewBox="0 0 120 90" aria-hidden="true"></svg></div>
-            <div className="body"><span className="eyebrow c-teal">Workshops &amp; Events</span><h3>Workshop asks how land for solar and wind can be governed fairly</h3><time dateTime="2026-05">May 2026</time></div>
+          <Link className="card c-teal rv" to="/v4/news-events#2026-09-nzx-princeton">
+            <div className="photo"><img src="/assets/photos/03_Launch_Jul2024_photo1_room.jpg" alt="" loading="lazy" /><svg className="cluster" data-cluster viewBox="0 0 120 90" aria-hidden="true"></svg></div>
+            <div className="body"><span className="eyebrow c-teal">Workshops &amp; Events</span><h3>NZII presents its development-compatible approach at Princeton’s NZx workshop</h3><time dateTime="2026-09">September 2026</time></div>
           </Link>
           <Link className="card c-teal rv" to="/v4/publications">
             <div className="photo"><img src="/assets/photos/12_Industry_Dec2024_photo1_room.jpg" alt="" loading="lazy" /><svg className="cluster" data-cluster viewBox="0 0 120 90" aria-hidden="true"></svg></div>

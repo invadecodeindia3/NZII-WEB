@@ -170,3 +170,8 @@ html[data-mode="eco"] .v4-p-news main#content .ev-feature .ev-media img { animat
 .v4-p-news .evd-links a:hover { background: #1d3658; color: #fffcf6; }
 .v4-p-news .evd-flyer { display: block; width: min(100%, 360px); margin: 18px 0 0; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line, #e6e3da); }
 .v4-p-news .evd-flyer img { display: block; width: 100%; height: auto; }
+
+/* a news card with a "Read more" opens it from anywhere on the card */
+.ev-card:has(.ev-open[data-dialog]){cursor:pointer}
+.ev-card:has(.ev-open[data-dialog]) h4{transition:color .2s}
+.ev-card:has(.ev-open[data-dialog]):hover h4{color:var(--teal,#2b9d8f)}

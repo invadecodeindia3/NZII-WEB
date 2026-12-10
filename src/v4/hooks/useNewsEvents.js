@@ -15,17 +15,20 @@ export const useEventDialogs = (rootRef) => {
     const native = 'closedBy' in HTMLDialogElement.prototype;
     let down = false;
 
+    const show = (d) => {
+      if (!d || d.open) return;
+      d.showModal();
+      const x = d.querySelector('.evd-x');
+      if (x) x.focus({ preventScroll: true });
+      d.scrollTop = 0;
+    };
     const onClick = (e) => {
-      const opener = e.target.closest('.ev-open');
-      if (opener) {
-        const d = document.getElementById(opener.dataset.dialog);
-        if (!d) return;
-        d.showModal();
-        const x = d.querySelector('.evd-x');
-        if (x) x.focus({ preventScroll: true });
-        d.scrollTop = 0;
-        return;
-      }
+      const opener = e.target.closest('.ev-open[data-dialog]');
+      if (opener) { show(document.getElementById(opener.dataset.dialog)); return; }
+      // a click anywhere else on a news card (not on one of its links) opens the same "Read more"
+      const card = !e.target.closest('a, button, dialog') && e.target.closest('.ev-card');
+      const more = card && card.querySelector('.ev-open[data-dialog]');
+      if (more && !(window.getSelection && String(window.getSelection()))) { show(document.getElementById(more.dataset.dialog)); return; }
       const x = e.target.closest('dialog.evd .evd-x');
       if (x) x.closest('dialog').close();
     };
@@ -39,9 +42,13 @@ export const useEventDialogs = (rootRef) => {
       down = false;
     };
     root.addEventListener('click', onClick);
+    // a link to a news item (#2026-11-cop31, e.g. from the Home page) also opens its "Read more"
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const t = id ? setTimeout(() => show(document.getElementById(`d-${id}`)), 700) : 0;
     root.addEventListener('pointerdown', onDown);
     root.addEventListener('pointerup', onUp);
     return () => {
+      clearTimeout(t);
       root.removeEventListener('click', onClick);
       root.removeEventListener('pointerdown', onDown);
       root.removeEventListener('pointerup', onUp);
