@@ -92,8 +92,7 @@ export const CollaboratePage = () => {
             <div className="oc-head">
               <h1>NZII Research Frontiers&nbsp;Network</h1>
               <hr className="rule" />
-              {/* text from NZII (Mihir Padave, 9 Dec 2026), in place of the opening sentences of the General Guidelines */}
-              <p className="lead">The Net Zero India Initiative (NZII) Research Frontiers Network invites experienced researchers and professors to co-develop open data, models and tools for India’s net-zero transition with IIT Delhi faculty. Find out more about the <a href={`${OPEN_CALLS_SITE}#all-calls`} target="_blank" rel="noopener">specific research questions or knowledge gaps we are looking to address</a> and know more about the <a href={`${OPEN_CALLS_SITE}#guidelines`} target="_blank" rel="noopener">nature and process of&nbsp;collaboration</a>.</p>
+              <p className="lead">The Net Zero India Initiative (NZII) Research Frontiers Network pairs academic collaborators with IIT Delhi faculty to co-develop open data, models and tools for India’s net-zero transition. It is one of the Research Frontier Networks (RFNs) supported by the Schmidt Sciences Climate&nbsp;Center.</p>
               <p className="lead">Each invited academic collaborator is paired with a named faculty member at IIT Delhi. Together, they define the research scope, methodology and deliverables, and jointly guide a researcher funded by NZII. You can respond to one of the thematic calls or propose your own&nbsp;topic.</p>
               <div className="oc-by">
                 <span className="ww-chip"><img src="/assets/logos/spp-iit-delhi.png" alt="School of Public Policy, IIT Delhi" width="455" height="120" /></span>

@@ -20,9 +20,7 @@ window.NZII_OPEN_CALLS = {
   decision: null,        /* shortlisting, e.g. '2027-03-01' */
   eoi: null,             /* the online EOI form address, once NZII sends it */
   commonDoc: { url: '/assets/docs/open-calls/NZII_RFN_Round_2_Open_Calls.pdf', pages: 13, kb: 502 },
-  guidelinesDoc: { url: '/assets/docs/open-calls/NZII_RFN_General_Guidelines_1Dec2026.pdf', pages: 3, kb: 101 },
-  /* the EOI form's questions (NZII, 10 Dec 2026): every 'EOI' on the site links here */
-  eoiFormDoc: { url: '/assets/docs/open-calls/NZII_RFN_EOI_Form_10Dec2026.pdf', pages: 2, kb: 133 },
+  guidelinesDoc: { url: '/assets/docs/open-calls/NZII_RFN_General_Guidelines_10Dec2026.pdf', pages: 3, kb: 78 },
   /* the same in every call document */
   collaboration: "The invited academic collaborator will work with the NZII team to jointly refine the research scope, methodology, objectives and deliverables. A researcher (a new hire or the collaborator's PhD student) will be identified to undertake the research, with the arrangements for recruitment, institutional affiliation, funding and engagement at IIT Delhi guided by the framework outlined in the NZII Research Frontiers Network – General Guidelines.",
   howToApply: "Interested academic collaborators and research groups are invited to submit an Expression of Interest (EOI) through the online application form available on the NZII website. Applicants are requested to refer to the NZII Research Frontiers Network – General Guidelines for eligibility criteria, application requirements and the selection process.",
