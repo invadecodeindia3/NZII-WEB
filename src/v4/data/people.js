@@ -102,10 +102,6 @@ export const COLLABORATORS = [
     photo: '/assets/people/collab-sara-constantino.jpg', scholar: gs('3ShGgmcAAAAJ'), news: [],
   },
   {
-    key: 'pranab-choudhury', name: 'Pranab Choudhury', role: 'Co-founder & CEO, Landstack',
-    photo: '/assets/people/collab-pranab-choudhury.jpg', scholar: gs('SPz4QrwAAAAJ'), linkedin: li('prchoudhury/'), news: [],
-  },
-  {
     key: 'shalini-dhyani', name: 'Shalini Dhyani', role: 'Principal Scientist, CSIR-NEERI',
     photo: '/assets/people/collab-shalini-dhyani.jpg', scholar: gs('alsuByQAAAAJ'), linkedin: li('shalini-d-84b81332/'), news: [],
   },

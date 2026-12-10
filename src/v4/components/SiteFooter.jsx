@@ -27,6 +27,8 @@ export const SiteFooter = () => (
       </div>
       <nav className="ft-nav" aria-label="Footer navigation">
         {LINKS.map((l) => <Link key={l.to} to={l.to}>{l.label}</Link>)}
+        {/* NZII is led by IIT Delhi's School of Public Policy (tracker, 9 Dec 2026) */}
+        <a href="https://spp.iitd.ac.in" target="_blank" rel="noopener">School of Public Policy, IIT Delhi <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
       </nav>
     </div>
     <div className="ft-bottom">

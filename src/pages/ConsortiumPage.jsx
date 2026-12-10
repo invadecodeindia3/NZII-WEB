@@ -37,13 +37,6 @@ const COLLAB_DATA = {
       scholar: "https://scholar.google.com/citations?user=3ShGgmcAAAAJ&hl=en",
       role: "Assistant Professor, Stanford University", news: []
     },
-    "pranab-choudhury": {
-      name: "Pranab Choudhury", initials: "PC",
-      photo: "/assets/people/collab-pranab-choudhury.jpg",
-      scholar: "https://scholar.google.com/citations?user=SPz4QrwAAAAJ&hl=en",
-      linkedin: "https://www.linkedin.com/in/prchoudhury/",
-      role: "Co-founder & CEO, Landstack", news: []
-    },
     "shalini-dhyani": {
       name: "Shalini Dhyani", initials: "SD",
       photo: "/assets/people/collab-shalini-dhyani.jpg",
@@ -364,17 +357,6 @@ export const ConsortiumPage = () => {
                 <span className="muted">Assistant Professor, Stanford University</span>
                 <span className="plinks">
                   <a className="plk" href="https://scholar.google.com/citations?user=3ShGgmcAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Sara Constantino on Google Scholar (opens in a new tab)" title="Google Scholar"><GsIcon /></a>
-                </span>
-              </span>
-            </li>
-            <li className="card">
-              <img className="photo" src="/assets/people/collab-pranab-choudhury.jpg" alt="" loading="lazy" />
-              <span className="pi-txt">
-                <b><button type="button" className="pp-btn" data-person="pranab-choudhury" aria-haspopup="dialog" aria-expanded="false">Pranab Choudhury<span className="pp-ic" aria-hidden="true"></span></button></b>
-                <span className="muted">Co-founder &amp; CEO, Landstack</span>
-                <span className="plinks">
-                  <a className="plk" href="https://scholar.google.com/citations?user=SPz4QrwAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Pranab Choudhury on Google Scholar (opens in a new tab)" title="Google Scholar"><GsIcon /></a>
-                  <a className="plk" href="https://www.linkedin.com/in/prchoudhury/" target="_blank" rel="noopener" aria-label="Pranab Choudhury on LinkedIn (opens in a new tab)" title="LinkedIn"><LiIcon /></a>
                 </span>
               </span>
             </li>

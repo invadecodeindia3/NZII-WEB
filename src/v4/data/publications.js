@@ -40,12 +40,6 @@ export const PUBLICATIONS = [
     link: 'https://doi.org/10.1016/j.landusepol.2025.107798',
   },
   {
-    type: 'journal', ym: '2025-10', status: 'Under review',
-    title: 'Charting Coupled Development - Mitigation Pathways for India: Insights from a Decade of Modelling Studies',
-    venue: 'npj Climate Action', date: 'Under review since October 2025',
-    authors: 'Medhavi Sandhani, Kaveri Iychettira, Sara Constantino',
-  },
-  {
     type: 'journal', ym: '2025-01', status: 'Under review',
     title: 'Analytical overview of India’s Non-CO2 Agricultural Emissions: Long-Term Trends, Projections, and Transformative Mitigation Potential',
     venue: 'Environmental Impact Assessment Review', date: 'Under review',

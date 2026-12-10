@@ -56,7 +56,6 @@ async function run() {
   const imgCollab2 = await uploadImage("public/assets/people/collab-sarath-guttikunda.jpg");
   const imgCollab3 = await uploadImage("public/assets/people/collab-narasimha-rao.jpg");
   const imgCollab4 = await uploadImage("public/assets/people/collab-sara-constantino.jpg");
-  const imgCollab5 = await uploadImage("public/assets/people/collab-pranab-choudhury.jpg");
   const imgCollab6 = await uploadImage("public/assets/people/collab-shalini-dhyani.jpg");
   const imgCollab7 = await uploadImage("public/assets/people/collab-ps-roy.jpg");
 
@@ -281,7 +280,6 @@ async function run() {
     { id: "sarath-guttikunda", name: "Sarath Guttikunda", role: "Founder, UrbanEmissions.info", photo: imgCollab2, scholar: "https://scholar.google.com/citations?user=XyEvdnMAAAAJ&hl=en", linkedin: "https://www.linkedin.com/in/sarath-guttikunda-3a01149/", order: 2 },
     { id: "narasimha-rao", name: "Narasimha Rao", role: "Professor of Energy Systems, Yale School of the Environment", photo: imgCollab3, scholar: "https://scholar.google.com/citations?user=cwli_mwAAAAJ&hl=en", linkedin: "https://www.linkedin.com/in/narasimhadrao/", order: 3 },
     { id: "sara-constantino", name: "Sara Constantino", role: "Assistant Professor, Stanford University", photo: imgCollab4, scholar: "https://scholar.google.com/citations?user=3ShGgmcAAAAJ&hl=en", order: 4 },
-    { id: "pranab-choudhury", name: "Pranab Choudhury", role: "Co-founder & CEO, Landstack", photo: imgCollab5, scholar: "https://scholar.google.com/citations?user=SPz4QrwAAAAJ&hl=en", linkedin: "https://www.linkedin.com/in/prchoudhury/", order: 5 },
     { id: "shalini-dhyani", name: "Shalini Dhyani", role: "Principal Scientist, CSIR-NEERI", photo: imgCollab6, scholar: "https://scholar.google.com/citations?user=alsuByQAAAAJ&hl=en", linkedin: "https://www.linkedin.com/in/shalini-d-84b81332/", order: 6 },
     { id: "ps-roy", name: "PS Roy", role: "Former Director, NRSC Hyderabad", photo: imgCollab7, scholar: "https://scholar.google.com/citations?user=DyxITKYAAAAJ&hl=en", linkedin: "https://www.linkedin.com/in/parth-sarathi-roy-74831761/", order: 7 },
   ];

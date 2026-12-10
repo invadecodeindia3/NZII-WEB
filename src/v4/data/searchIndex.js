@@ -21,7 +21,7 @@ const PAGES = [
   { title: 'News & Events', text: 'Workshops, talks, conferences, seminars, announcements', to: '/v4/news-events' },
   { title: 'Collaborate with us', text: 'NZII Research Frontiers Network, open calls, Schmidt Sciences, academic collaborators, expression of interest', to: '/v4/collaborate' },
   { title: 'Contact', text: 'Email, address, get in touch', to: '/v4/contact' },
-  { title: 'Open Calls: overview', text: 'IIT Delhi – Schmidt Sciences Open Calls. Guidelines at a glance, call document, important dates', to: OPEN_CALLS_SITE, ext: true },
+  { title: 'Open Calls: overview', text: 'IIT Delhi – Schmidt Sciences Open Calls. Collaboration process at a glance, call document, important dates', to: OPEN_CALLS_SITE, ext: true },
   { title: 'Open Calls: how to apply', text: 'Application steps, expression of interest, EOI, eligibility, faculty, research scientists', to: `${OPEN_CALLS_SITE}#guidelines`, ext: true },
   { title: 'Open Calls: FAQs', text: 'Frequently asked questions, eligibility, funding, selection', to: `${OPEN_CALLS_SITE}#faqs`, ext: true },
   { title: 'Open Calls: general guidelines', text: 'NZII Research Frontiers Network, who can apply, what NZII funds, expression of interest, EOI, process and timeline, open topic', to: `${OPEN_CALLS_SITE}#guidelines`, ext: true },
