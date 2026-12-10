@@ -92,5 +92,8 @@ html[data-mode="dark"] .v4-p-who main#content .im-c.navy, html[data-mode="eco"] 
 .v4-p-who main#content .team-list > li:hover { border-color: var(--c); box-shadow: none; }
 .v4-p-who main#content #content .team-col h3, .v4-p-who main#content .team-col.org h3 { font-weight: 500; }
 
-/* Three profile links (Scholar, LinkedIn, ORCID): they sit in a row under the name and role, so long names keep the card's width */
-.v4-p-who main#content .team-list > li:has(.plk:nth-child(3)) .plinks { grid-column: 2 / 4; grid-row: 3; align-self: start; justify-self: start; margin-top: 8px; }
+/* Profile links (Scholar, LinkedIn, ORCID) always sit in one place: a row under the name and role, lined up with the text,
+   so every card reads the same and long names keep the card's width */
+.v4-p-who main#content .team-list > li { grid-template-columns: 46px minmax(0, 1fr); align-content: start; }
+.v4-p-who main#content .team-list > li .av { grid-row: 1 / 3; align-self: start; }
+.v4-p-who main#content .team-list .plinks { grid-column: 2; grid-row: 3; align-self: start; justify-self: start; margin-top: 10px; }
