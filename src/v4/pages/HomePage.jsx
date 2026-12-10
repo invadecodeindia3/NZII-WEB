@@ -225,9 +225,9 @@ export const HomePage = ({ variant = 'exact' }) => {
             <div className="photo"><img src="/assets/photos/03_Launch_Jul2024_photo1_room.jpg" alt="" loading="lazy" /><svg className="cluster" data-cluster viewBox="0 0 120 90" aria-hidden="true"></svg></div>
             <div className="body"><span className="eyebrow c-teal">Workshops &amp; Events</span><h3>NZII presents its development-compatible approach at Princeton’s NZx workshop</h3><time dateTime="2026-09">September 2026</time></div>
           </Link>
-          <Link className="card c-teal rv" to="/v4/publications">
+          <Link className="card c-teal rv" to="/v4/news-events#2026-04-icef-report">
             <div className="photo"><img src="/assets/photos/12_Industry_Dec2024_photo1_room.jpg" alt="" loading="lazy" /><svg className="cluster" data-cluster viewBox="0 0 120 90" aria-hidden="true"></svg></div>
-            <div className="body"><span className="eyebrow c-teal">Research &amp; Publications</span><h3>NZII researchers write the opening chapter of the ICEF report</h3><time dateTime="2026-04">April 2026</time></div>
+            <div className="body"><span className="eyebrow c-teal">Research &amp; Publications</span><h3>NZII researchers lead the opening chapter of the ICEF report</h3><time dateTime="2026-04">April 2026</time></div>
           </Link>
         </div>
       </section>
