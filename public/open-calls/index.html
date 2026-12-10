@@ -100,6 +100,13 @@ svg{flex-shrink:0}
 @media (min-width:1536px){.main-nav a{padding:8px 14px;font-size:12px}}
 .main-nav a:hover{background:var(--nav-hover);color:var(--pill-ink)}
 .main-nav a[aria-current="page"]{background:var(--nav-on-bg);color:var(--nav-on-ink)}
+.main-nav a.nav-cta{background:var(--ink);color:var(--bg)}
+.main-nav a.nav-cta:hover,.main-nav a.nav-cta[aria-current="page"]{background:var(--teal);color:#fff}
+.field .qh{font-family:var(--f-body);font-weight:400;color:var(--ink-2)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.checks li{position:relative;padding-left:28px;font-size:.92rem;line-height:1.45}
+.checks li::before{content:"";position:absolute;left:2px;top:.3em;width:7px;height:12px;border:solid var(--teal);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.side-before .docf{padding:10px 10px 10px 12px}
 .hd-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .modes{display:none;align-items:center;border-radius:999px;padding:4px;background:var(--mode-bg)}
 @media (min-width:640px){.modes{display:flex}}
@@ -244,7 +251,7 @@ legend h2 span{font-family:var(--f-head);font-size:.8rem;font-weight:700;color:v
 .hint{font-size:.86rem;color:var(--ink-2)}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media (max-width:640px){.row2{grid-template-columns:1fr}}
-input[type=text],input[type=email],input[type=tel],select,textarea{font:400 1rem var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:11px 13px;width:100%;min-width:0}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],select,textarea{font:400 1rem var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:11px 13px;width:100%;min-width:0}
 textarea{min-height:8rem;resize:vertical;line-height:1.55}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
 .count{font-size:.8rem;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
@@ -483,7 +490,7 @@ legend{margin-bottom:10px}
 legend h2{display:flex;align-items:center;gap:14px;font-size:1.4rem}
 legend h2 span{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--tint);border:1.5px solid color-mix(in srgb,var(--teal) 45%,transparent);color:var(--accent);font:800 .92rem var(--f-head);transition:background .25s,color .25s,border-color .25s}
 fieldset.done legend h2 span{background:var(--teal);border-color:var(--teal);color:#fff}
-.req{display:none}
+/* required marks show (the EOI form marks its required questions) */
 .opt{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);font:600 .72rem var(--f-head);color:var(--ink-2);vertical-align:2px}
 .field > .flabel{font-family:var(--f-head);font-weight:700;font-size:.92rem}
 /* The call: four cards */
@@ -803,7 +810,7 @@ html[data-mode="eco"] .call-hero::before{animation:none}
         <a href="#all-calls" data-sec="all-calls">Open calls</a>
         <a href="#guidelines" data-sec="guidelines">Guidelines</a>
         <a href="#faqs" data-sec="faqs">FAQs</a>
-        <a href="#apply" data-sec="apply">Apply</a>
+        <a href="#apply" data-sec="apply" class="nav-cta">Express interest</a>
         <a href="/v4">NZII website</a>
       </nav>
       <div class="hd-tools">
@@ -826,7 +833,7 @@ html[data-mode="eco"] .call-hero::before{animation:none}
     <a href="#all-calls" data-sec="all-calls">Open calls<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
     <a href="#guidelines" data-sec="guidelines">Guidelines<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
     <a href="#faqs" data-sec="faqs">FAQs<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-    <a href="#apply" data-sec="apply">Apply<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="#apply" data-sec="apply">Express interest<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
     <a href="/v4">NZII website<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
   </nav>
 </header>
@@ -859,7 +866,7 @@ html[data-mode="eco"] .call-hero::before{animation:none}
     <ul class="glance g3" aria-label="This round at a glance">
       <li id="g-status"></li>
       <li id="g-calls"></li>
-      <li id="g-deadline"><b class="tbc">To be confirmed</b><span>deadline for&nbsp;<a class="link" data-eoiform href="/assets/docs/open-calls/NZII_RFN_EOI_Form_10Dec2026.pdf" target="_blank" rel="noopener">EOIs<span class="sr-only"> (EOI form, PDF, opens in a new tab)</span></a></span></li>
+      <li id="g-deadline"><b class="tbc">To be confirmed</b><span>deadline for&nbsp;<a class="link" data-eoiform href="#apply">EOIs</a></span></li>
     </ul>
 
     <div class="home">
@@ -868,7 +875,7 @@ html[data-mode="eco"] .call-hero::before{animation:none}
         <h2>Open calls for collaboration</h2>
         <p>Each thematic call sets out an indicative research context, scope, objectives and expected deliverables. They are starting points for discussion, not fixed&nbsp;specifications.</p>
         <ul class="tiles" id="theme-list"></ul>
-        <p>If your interests fall outside the listed themes, you can apply through the <a class="link" href="#call-open-topic">open-topic call</a>. It accepts <a class="link" data-eoiform href="/assets/docs/open-calls/NZII_RFN_EOI_Form_10Dec2026.pdf" target="_blank" rel="noopener">expressions of interest (EOIs)<span class="sr-only"> (EOI form, PDF, opens in a new tab)</span></a> on any subject that aligns with NZII’s&nbsp;objectives.</p>
+        <p>If your interests fall outside the listed themes, you can apply through the <a class="link" href="#call-open-topic">open-topic call</a>. It accepts <a class="link" data-eoiform href="#apply">expressions of interest (EOIs)</a> on any subject that aligns with NZII’s&nbsp;objectives.</p>
       </section>
 
       <!-- Collaboration process at a glance (renamed 9 Dec 2026): one line from each part of the General Guidelines, each opening the full section -->
@@ -878,10 +885,10 @@ html[data-mode="eco"] .call-hero::before{animation:none}
           <li style="--c:var(--teal)"><a href="#guidelines" data-goto="gl-collab"><span class="gk">How it works</span><b>Paired with IIT Delhi faculty</b><span class="gv">You and a named faculty member define the research together and jointly guide a researcher funded by&nbsp;NZII.</span><span class="ar" aria-hidden="true">→</span></a></li>
           <li style="--c:var(--coral)"><a href="#guidelines" data-goto="gl-who"><span class="gk">Who can apply</span><b>5+ years after PhD</b><span class="gv">Faculty members or research scientists at a recognised institution, individually or as a&nbsp;group.</span><span class="ar" aria-hidden="true">→</span></a></li>
           <li style="--c:var(--lime)"><a href="#guidelines" data-goto="gl-funds"><span class="gk">What NZII funds</span><b>A researcher, 3 to 12 months</b><span class="gv">Based mainly at IIT Delhi: a new hire or your PhD student. It is not a research&nbsp;grant.</span><span class="ar" aria-hidden="true">→</span></a></li>
-          <li style="--c:var(--pink)"><a href="#guidelines" data-goto="gl-eoi"><span class="gk">How to apply</span><b>An expression of interest</b><span class="gv">A short online form, not a full proposal. Shortlisted applicants are invited for&nbsp;discussions.</span><span class="ar" aria-hidden="true">→</span></a></li>
+          <li style="--c:var(--pink)"><a href="#apply"><span class="gk">How to apply</span><b>An expression of interest</b><span class="gv">A short online form, not a full proposal. Shortlisted applicants are invited for&nbsp;discussions.</span><span class="ar" aria-hidden="true">→</span></a></li>
         </ul>
         <div class="gsum-act"><a class="btn" href="#guidelines">Read the full guidelines <span class="ar" aria-hidden="true">→</span></a></div>
-        <div class="docs-row" aria-label="Documents"><span data-doccard="guidelinesDoc" data-label="General guidelines" data-tone="alt"></span><span data-doccard="commonDoc" data-label="Round 2 open calls: all calls in one document"></span><span data-doccard="eoiFormDoc" data-label="Expression of Interest (EOI) form" data-tone="alt"></span></div>
+        <div class="docs-row" aria-label="Documents"><span data-doccard="guidelinesDoc" data-label="General guidelines" data-tone="alt"></span><span data-doccard="commonDoc" data-label="Round 2 open calls: all calls in one document"></span><span data-formcard data-label="Expression of Interest (EOI) form" data-tone="alt"></span></div>
       </section>
 
       <section class="section" id="hw-timeline">
@@ -889,7 +896,7 @@ html[data-mode="eco"] .call-hero::before{animation:none}
         <!-- Round 2 (2 Nov): dates to be confirmed. When they are set, give each item data-date="YYYY-MM-DD" and a <time>;
              past dates then fill and the next one pulses -->
         <ol class="tline" id="tline">
-          <li><span class="td" aria-hidden="true"></span><b>Deadline for <a class="link" data-eoiform href="/assets/docs/open-calls/NZII_RFN_EOI_Form_10Dec2026.pdf" target="_blank" rel="noopener">EOIs<span class="sr-only"> (EOI form, PDF, opens in a new tab)</span></a></b><span class="when">To be confirmed</span></li>
+          <li><span class="td" aria-hidden="true"></span><b>Deadline for <a class="link" data-eoiform href="#apply">EOIs</a></b><span class="when">To be confirmed</span></li>
           <li><span class="td" aria-hidden="true"></span><b>Shortlisting</b><span class="when">To be confirmed</span></li>
           <li><span class="td" aria-hidden="true"></span><b>Collaboration (3 to 12 months)</b><span class="when">To be confirmed</span></li>
         </ol>
@@ -961,18 +968,18 @@ html[data-mode="eco"] .call-hero::before{animation:none}
       <span class="label">NZII Research Frontiers Network</span>
       <h1>Open Call: General Guidelines and Application <span class="teal">Process</span></h1>
       <hr class="rule">
-      <p class="lead">How the collaboration works, who can apply, and how to submit an <a class="link" data-eoiform href="/assets/docs/open-calls/NZII_RFN_EOI_Form_10Dec2026.pdf" target="_blank" rel="noopener">expression of interest (EOI)<span class="sr-only"> (EOI form, PDF, opens in a new tab)</span></a>.</p>
-      <div class="hero-act"><span data-doc="guidelinesDoc" data-label="Download the guidelines"></span><span data-doc="commonDoc" data-label="Download the call document"></span><span data-doc="eoiFormDoc" data-label="Download the EOI form"></span></div>
+      <p class="lead">How the collaboration works, who can apply, and how to submit an <a class="link" data-eoiform href="#apply">expression of interest (EOI)</a>.</p>
+      <div class="hero-act"><span data-doc="guidelinesDoc" data-label="Download the guidelines"></span><span data-doc="commonDoc" data-label="Download the call document"></span><a class="btn" href="#apply">Fill in the EOI form</a></div>
     </div>
     <div class="detail-main" style="max-width:52rem">
       <section class="section" id="gl-about"><h2>About NZII</h2><p>The Net Zero India Initiative (NZII) Research Frontiers Network pairs academic collaborators with IIT Delhi faculty to co-develop open data, models and tools for India’s net-zero&nbsp;transition.</p><p>It is one of the Research Frontier Networks (RFNs) supported by the Schmidt Sciences Climate Center. The RFN initiative builds local research capacity in the Global South. It develops context-specific data, models and tools to advance relevant research areas and inform energy and carbon transition&nbsp;pathways.</p><p>Through the network, NZII aims to build a lasting network of academic collaborators across disciplines. Together, we want to develop analytical approaches that reflect India’s economic, social, institutional and resource&nbsp;contexts.</p></section>
-      <section class="section" id="gl-collab"><h2>What the collaboration involves</h2><p>Each invited academic collaborator is paired with a named faculty member at IIT Delhi. Together, they define the research scope, methodology and deliverables, and jointly guide a researcher funded by&nbsp;NZII.</p><p>Collaborations address research questions that help envision development-enabling mitigation pathways for India. The emphasis is on open-source data, models, tools and research&nbsp;outputs.</p><p>NZII publishes thematic calls, each setting out an indicative research context, scope, objectives and expected deliverables. These are starting points for discussion, not fixed specifications: you may propose to focus on a subset of the scope and deliverables. Current thematic calls are listed on the <a class="link" href="#all-calls">open calls page</a>.</p><p>If your interests fall outside the listed themes, you can apply through the open-topic call. It accepts <a class="link" data-eoiform href="/assets/docs/open-calls/NZII_RFN_EOI_Form_10Dec2026.pdf" target="_blank" rel="noopener">expressions of interest (EOIs)<span class="sr-only"> (EOI form, PDF, opens in a new tab)</span></a> on any subject that aligns with NZII’s&nbsp;objectives.</p></section>
+      <section class="section" id="gl-collab"><h2>What the collaboration involves</h2><p>Each invited academic collaborator is paired with a named faculty member at IIT Delhi. Together, they define the research scope, methodology and deliverables, and jointly guide a researcher funded by&nbsp;NZII.</p><p>Collaborations address research questions that help envision development-enabling mitigation pathways for India. The emphasis is on open-source data, models, tools and research&nbsp;outputs.</p><p>NZII publishes thematic calls, each setting out an indicative research context, scope, objectives and expected deliverables. These are starting points for discussion, not fixed specifications: you may propose to focus on a subset of the scope and deliverables. Current thematic calls are listed on the <a class="link" href="#all-calls">open calls page</a>.</p><p>If your interests fall outside the listed themes, you can apply through the open-topic call. It accepts <a class="link" data-eoiform href="#apply">expressions of interest (EOIs)</a> on any subject that aligns with NZII’s&nbsp;objectives.</p></section>
       <section class="section" id="gl-researcher"><h2>The researcher</h2><p>Each collaboration is carried out by a researcher based mainly at IIT Delhi for 3 to 12 months. The researcher can join in one of two&nbsp;ways:</p><ol class="expect one"><li><b>A new hire</b><span>A researcher with a master’s degree or PhD, jointly selected by the academic collaborator and their IIT Delhi counterpart, and employed by IIT Delhi. A new hire may also make a short research visit (2 to 6 weeks) to the collaborator’s institution.</span></li><li><b>The collaborator’s PhD student</b><span>A doctoral student of the academic collaborator who spends 3 to 12 months at IIT Delhi working on the project.</span></li></ol><p>The academic collaborator provides research guidance throughout and works closely with their IIT Delhi counterpart and the NZII&nbsp;team.</p></section>
       <section class="section" id="gl-funds"><h2>What NZII funds</h2><p>Participation in the network is not a research grant to the academic collaborator or their institution. Instead, NZII&nbsp;funds:</p><ul class="bullets"><li><b>For a new hire:</b> their position at IIT Delhi for 3 to 12 months, and a 2 to 6 week research visit to the collaborator’s institution.</li><li><b>For the collaborator’s PhD student:</b> support for their 3 to 12 month stay at IIT Delhi.</li><li><b>Where needed:</b> a short visit by the academic collaborator to IIT Delhi.</li></ul><p>All support is subject to the approved budget and to IIT Delhi rules and&nbsp;procedures.</p></section>
       <section class="section" id="gl-who"><h2>Who can apply</h2><p>The call is open to academic collaborators who meet all of the&nbsp;following:</p><ul class="bullets"><li>a faculty member (assistant, associate or full professor) or research scientist at a recognised university or research institution;</li><li>at least five years of research experience after completing their PhD;</li><li>expertise relevant to one of the thematic areas, or to a proposed open-topic subject.</li></ul><p>You can apply individually or as a group. A group names one Lead Applicant, who is the main contact with NZII and coordinates the group’s&nbsp;work.</p><p>You may also name researchers at your own or other institutions whose expertise would complement the proposed research. NZII will consider these suggestions when building the wider research team, and those researchers may also submit their own&nbsp;EOIs.</p></section>
-      <section class="section" id="gl-eoi"><h2>What to include in your EOI</h2><p>The questions are set out in the <a class="link" data-eoiform href="/assets/docs/open-calls/NZII_RFN_EOI_Form_10Dec2026.pdf" target="_blank" rel="noopener">EOI form (PDF)<span class="sr-only"> (EOI form, PDF, opens in a new tab)</span></a>. Submit your EOI through the online form (link to be added). It is not a full research proposal; it helps us understand your interests and the potential for collaboration. Please&nbsp;include:</p><ul class="bullets"><li>your academic and institutional profile;</li><li>your relevant research expertise and experience;</li><li>selected publications and research projects;</li><li>your interest in the thematic area and which parts of its indicative scope you propose to focus on, or your proposed topic for the open-topic call;</li><li>a suggested research direction, with potential research questions and approaches;</li><li>how the research could contribute to NZII’s objectives.</li></ul><p>You are welcome to propose changes to the indicative scope, objectives and deliverables set out in the thematic&nbsp;call.</p></section>
-      <section class="section" id="gl-process"><h2>Process and timeline</h2><ol class="apply-steps"><li><span class="sn" aria-hidden="true">1</span><div class="sb"><h3>Calls published</h3><p>NZII publishes thematic and open-topic calls on its&nbsp;website.</p></div></li><li><span class="sn" aria-hidden="true">2</span><div class="sb"><h3>EOI submission</h3><p>Applicants submit EOIs through the online form by the deadline (to be&nbsp;confirmed).</p></div></li><li><span class="sn" aria-hidden="true">3</span><div class="sb"><h3>Review and shortlisting</h3><p>The NZII team reviews EOIs and shortlists applicants (date to be&nbsp;confirmed).</p></div></li><li><span class="sn" aria-hidden="true">4</span><div class="sb"><h3>Discussions</h3><p>The NZII team meets shortlisted applicants to explore synergies and the proposed research&nbsp;direction.</p></div></li><li><span class="sn" aria-hidden="true">5</span><div class="sb"><h3>Joint research plan</h3><p>The academic collaborator and their IIT Delhi counterpart agree the research questions, scope, methodology, timelines, deliverables and plans for open-source&nbsp;release.</p></div></li><li><span class="sn" aria-hidden="true">6</span><div class="sb"><h3>Researcher appointment</h3><p>The researcher, a new hire or the collaborator’s PhD student, is identified and appointed through IIT&nbsp;Delhi.</p></div></li></ol></section>
-      <section class="section" id="gl-terms"><h2>Terms and conditions</h2><ul class="bullets"><li>Submitting an <a class="link" data-eoiform href="/assets/docs/open-calls/NZII_RFN_EOI_Form_10Dec2026.pdf" target="_blank" rel="noopener">EOI<span class="sr-only"> (EOI form, PDF, opens in a new tab)</span></a> does not guarantee an offer of collaboration.</li><li>The final research scope, methodology, timelines and deliverables will be agreed between NZII and the invited academic collaborator.</li><li>The researcher’s recruitment, funding, affiliation and placement are subject to IIT Delhi rules and mutually agreed arrangements.</li><li>Research outputs, including models, code, data and documentation, will be made openly available in line with Schmidt Sciences’ open-source requirements, subject to legal, ethical and data-sharing constraints.</li><li>Publications, authorship, intellectual property and dissemination will be agreed before the research begins.</li><li>NZII may modify the call process or timelines as required.</li></ul></section>
+      <section class="section" id="gl-eoi"><h2>What to include in your EOI</h2><p>Submit your EOI through the <a class="link" data-eoiform href="#apply">online EOI form</a>. If you would like to prepare your answers first, the <a class="link" href="/assets/docs/open-calls/NZII_RFN_EOI_Form_10Dec2026.pdf" target="_blank" rel="noopener">PDF copy<span class="sr-only"> (opens in a new tab)</span></a> lists the same&nbsp;questions. It is not a full research proposal; it helps us understand your interests and the potential for collaboration. Please&nbsp;include:</p><ul class="bullets"><li>your academic and institutional profile;</li><li>your relevant research expertise and experience;</li><li>selected publications and research projects;</li><li>your interest in the thematic area and which parts of its indicative scope you propose to focus on, or your proposed topic for the open-topic call;</li><li>a suggested research direction, with potential research questions and approaches;</li><li>how the research could contribute to NZII’s objectives.</li></ul><p>You are welcome to propose changes to the indicative scope, objectives and deliverables set out in the thematic&nbsp;call.</p></section>
+      <section class="section" id="gl-process"><h2>Process and timeline</h2><ol class="apply-steps"><li><span class="sn" aria-hidden="true">1</span><div class="sb"><h3>Calls published</h3><p>NZII publishes thematic and open-topic calls on its&nbsp;website.</p></div></li><li><span class="sn" aria-hidden="true">2</span><div class="sb"><h3>EOI submission</h3><p>Applicants submit EOIs through the <a class="link" data-eoiform href="#apply">online form</a> by the deadline (to be&nbsp;confirmed).</p></div></li><li><span class="sn" aria-hidden="true">3</span><div class="sb"><h3>Review and shortlisting</h3><p>The NZII team reviews EOIs and shortlists applicants (date to be&nbsp;confirmed).</p></div></li><li><span class="sn" aria-hidden="true">4</span><div class="sb"><h3>Discussions</h3><p>The NZII team meets shortlisted applicants to explore synergies and the proposed research&nbsp;direction.</p></div></li><li><span class="sn" aria-hidden="true">5</span><div class="sb"><h3>Joint research plan</h3><p>The academic collaborator and their IIT Delhi counterpart agree the research questions, scope, methodology, timelines, deliverables and plans for open-source&nbsp;release.</p></div></li><li><span class="sn" aria-hidden="true">6</span><div class="sb"><h3>Researcher appointment</h3><p>The researcher, a new hire or the collaborator’s PhD student, is identified and appointed through IIT&nbsp;Delhi.</p></div></li></ol></section>
+      <section class="section" id="gl-terms"><h2>Terms and conditions</h2><ul class="bullets"><li>Submitting an <a class="link" data-eoiform href="#apply">EOI</a> does not guarantee an offer of collaboration.</li><li>The final research scope, methodology, timelines and deliverables will be agreed between NZII and the invited academic collaborator.</li><li>The researcher’s recruitment, funding, affiliation and placement are subject to IIT Delhi rules and mutually agreed arrangements.</li><li>Research outputs, including models, code, data and documentation, will be made openly available in line with Schmidt Sciences’ open-source requirements, subject to legal, ethical and data-sharing constraints.</li><li>Publications, authorship, intellectual property and dissemination will be agreed before the research begins.</li><li>NZII may modify the call process or timelines as required.</li></ul></section>
       <section class="section" id="gl-next"><h2>Questions</h2><p>Write to <span class="nb">Ashwini Mudgal</span> at <a class="link" href="mailto:ashwinim.cstaff@iitd.ac.in">ashwinim.cstaff@iitd.ac.in</a>, or read the <a class="link" href="#faqs">FAQs</a>.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#all-calls">See the open calls</a></div></section>
     </div>
   </div>
@@ -994,118 +1001,117 @@ html[data-mode="eco"] .call-hero::before{animation:none}
        chips, PDF drop zones and a progress bar. All fields are required unless marked optional. -->
   <div class="container page" id="apply" hidden>
     <div class="cover" style="max-width:48rem">
-      <span class="label" id="apply-when">Round 2 · Deadline to be confirmed</span>
-      <h1>Apply for an open <span class="teal">call</span></h1>
+      <span class="label">NZII Academic Research Collaboration Programme</span>
+      <h1>Expression of Interest <span class="teal">(EOI) form</span></h1>
+      <span class="muted" id="apply-when" style="font:600 .8rem var(--f-head);letter-spacing:.08em;text-transform:uppercase">Round 2 · Deadline to be confirmed</span>
       <hr class="rule">
-      <p class="lead">All fields are required unless marked optional. New to the open calls? Read <a class="link" href="#open-calls" data-goto="hw-guide">how to apply</a>&nbsp;first.</p>
+      <p class="lead">The Net Zero India Initiative (NZII) at IIT Delhi invites professors and academic research groups to express their interest in collaborating on the identified thematic research&nbsp;areas.</p>
+      <p>This form is intended to provide a brief understanding of the applicant's research expertise and interest in the selected theme. The research scope and plan will be jointly developed by NZII and the selected academic&nbsp;collaborator.</p>
+      <p class="note"><span aria-hidden="true">i</span><em style="font-style:normal">Applicants interested in multiple thematic areas are requested to submit a separate EOI for each&nbsp;theme.</em></p>
     </div>
 
     <div class="form-wrap">
       <form class="apply" id="apply-form" novalidate>
+        <p class="note preview-note" id="preview-note"><span aria-hidden="true">!</span><em style="font-style:normal"><b>Preview only.</b> This form is not connected yet, so submitting it will not send your answers to&nbsp;NZII.</em></p>
+        <p class="muted" style="margin:0;font-size:.92rem"><span class="req">*</span> Required. Section D is&nbsp;optional.</p>
         <div class="errbox" id="errbox" role="alert" tabindex="-1" hidden></div>
 
-        <section class="before" aria-labelledby="h-before">
-          <h2 id="h-before">Before you start, have these&nbsp;ready</h2>
-          <ul>
-            <li><b>Your research plan</b><span>2–3 pages, PDF only</span></li>
-            <li><b>Your most recent CV</b><span>About 2–3 pages, PDF only</span></li>
-            <li><b>Letter of Recommendation</b><span>PDF only</span></li>
-            <li><b>No Objection Certificate</b><span>From your supervisor or institution, PDF only</span></li>
-          </ul>
-        </section>
+        <div class="fcard"><fieldset id="fs-a">
+          <legend><h2><span>A</span>Applicant details</h2></legend>
+          <div class="row2">
+            <div class="field"><label for="f-name">Name of applicant<span class="req">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="f-designation">Designation<span class="req">*</span></label><input id="f-designation" name="designation" type="text" placeholder="For example, Associate Professor" required></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-dept">Department / Centre<span class="req">*</span></label><input id="f-dept" name="department" type="text" required></div>
+            <div class="field"><label for="f-org">Institution / University<span class="req">*</span></label><input id="f-org" name="institution" type="text" autocomplete="organization" required></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-email">Email address<span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="name@university.edu" required></div>
+            <div class="field"><label for="f-profile">Institutional profile / website link<span class="req">*</span></label><input id="f-profile" name="profileUrl" type="url" placeholder="https://" required></div>
+          </div>
+          <div class="field"><label for="f-call">Thematic open call<span class="req">*</span></label>
+            <select id="f-call" name="call" required><option value="">Choose a call</option></select></div>
+        </fieldset></div>
 
-        <div class="fcard"><fieldset id="fs-call">
-          <legend><h2><span>1</span>The call</h2></legend>
+        <div class="fcard"><fieldset id="fs-b">
+          <legend><h2><span>B</span>Research profile</h2></legend>
           <div class="field">
-            <span class="flabel" id="l-call">The open call theme you are interested in</span>
-            <div class="callopts" id="callopts" role="radiogroup" aria-labelledby="l-call"></div>
+            <span class="flabel" id="l-type">Type of application<span class="req">*</span></span>
+            <div class="mchips" role="radiogroup" aria-labelledby="l-type">
+              <label class="mchip"><input type="radio" name="appType" value="Individual professor / faculty member" required><span>Individual professor / faculty member</span></label>
+              <label class="mchip"><input type="radio" name="appType" value="Research group from a single institution" required><span>Research group from a single institution</span></label>
+            </div>
           </div>
+          <div class="field"><label for="f-expertise">Briefly describe your (or your group's) relevant research expertise and experience. <span class="qh">(Maximum 150 words)</span><span class="req">*</span></label><textarea id="f-expertise" name="expertise" style="min-height:9rem" data-words="150" required></textarea><span class="count" data-for="f-expertise"></span></div>
+          <div class="field"><span class="flabel" id="l-cv">Upload CV / research group profile.<span class="req">*</span></span><span class="hint">(CV of the lead applicant is required. For group applications, a consolidated profile or CVs of other members may also be provided.) PDF only; you can choose more than one&nbsp;file.</span>
+            <label class="dz"><input id="f-cv" name="cv" type="file" accept="application/pdf,.pdf" multiple aria-labelledby="l-cv" required><span class="dz-icon" aria-hidden="true">PDF</span><span class="dz-text"><b>Choose PDF files</b> or drag them&nbsp;here</span><span class="dz-file" hidden><b class="fname"></b><span class="fsize"></span></span></label>
+            <button type="button" class="dz-remove" hidden>Remove files</button>
+          </div>
+        </fieldset></div>
+
+        <div class="fcard"><fieldset id="fs-c">
+          <legend><h2><span>C</span>Research interest</h2></legend>
+          <div class="field"><label for="f-why">What interests you in collaborating with NZII on this research theme? <span class="qh">(Maximum 150 words)</span><span class="req">*</span></label><textarea id="f-why" name="interest" style="min-height:9rem" data-words="150" required></textarea><span class="count" data-for="f-why"></span></div>
+          <div class="field"><label for="f-ideas">What research questions, approaches or ideas that you would like to explore under this theme? <span class="qh">(Optional – maximum 200 words)</span></label><textarea id="f-ideas" name="ideas" style="min-height:10rem" data-words="200"></textarea><span class="count" data-for="f-ideas"></span></div>
+          <div class="field"><label for="f-months">If a researcher is hired for this project, for how many months would you expect the researcher to be hired for?<span class="req">*</span></label><input id="f-months" name="researcherMonths" type="number" min="1" step="1" inputmode="numeric" style="max-width:10rem" required><span class="hint">Number of months.</span></div>
+          <div class="field"><label for="f-background">What research background would you expect the researcher to have?<span class="req">*</span></label><textarea id="f-background" name="researcherBackground" style="min-height:6rem" required></textarea></div>
           <div class="field">
-            <span class="flabel" id="l-months">Number of months you would like to spend at IIT Delhi</span>
-            <span class="hint">The length of stay depends on the theme. See the call page for your&nbsp;theme.</span>
-            <div class="mchips" id="months" role="radiogroup" aria-labelledby="l-months"></div>
+            <span class="flabel" id="l-phd">Would they like to send their own PhD to IIT Delhi for an exchange?<span class="req">*</span></span>
+            <div class="mchips" role="radiogroup" aria-labelledby="l-phd">
+              <label class="mchip"><input type="radio" name="phdExchange" value="Yes" required><span>Yes</span></label>
+              <label class="mchip"><input type="radio" name="phdExchange" value="No" required><span>No</span></label>
+            </div>
           </div>
+          <div class="field" id="w-phdmonths" hidden><label for="f-phdmonths">If yes, tentatively how many months?</label><input id="f-phdmonths" name="phdMonths" type="number" min="1" step="1" inputmode="numeric" style="max-width:10rem"></div>
         </fieldset></div>
 
-        <div class="fcard"><fieldset id="fs-you">
-          <legend><h2><span>2</span>About you</h2></legend>
-          <div class="row2">
-            <div class="field"><label for="f-name">Your name<span class="req">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-            <div class="field"><label for="f-designation">Designation<span class="req">*</span></label><input id="f-designation" name="designation" type="text" placeholder="For example, PhD scholar" required></div>
-          </div>
-          <div class="row2">
-            <div class="field"><label for="f-email">Official email ID<span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="name@institution.ac.in" required></div>
-            <div class="field"><label for="f-phone">Contact number<span class="req">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required><span class="hint">Include your country code.</span></div>
-          </div>
-        </fieldset></div>
-
-        <div class="fcard"><fieldset id="fs-org">
-          <legend><h2><span>3</span>Your organisation</h2></legend>
-          <div class="field"><label for="f-org">Institute or organisation you are affiliated with<span class="req">*</span></label><input id="f-org" name="organisation" type="text" autocomplete="organization" required></div>
-          <div class="row2">
-            <div class="field"><label for="f-orgtype">Institute type<span class="req">*</span></label>
-              <select id="f-orgtype" name="organisationType" required>
-                <option value="">Choose one</option><option>Academic</option><option>Research</option><option>Think tank</option><option>For-profit organisation</option><option value="Other">Others</option>
-              </select></div>
-            <div class="field" id="w-orgother" hidden><label for="f-orgother">Please specify<span class="req">*</span></label><input id="f-orgother" name="organisationOther" type="text"></div>
-          </div>
-          <div class="field"><label for="f-address">Official address<span class="req">*</span></label><textarea id="f-address" name="address" style="min-height:5rem" required></textarea></div>
-        </fieldset></div>
-
-        <div class="fcard"><fieldset id="fs-proposal">
-          <legend><h2><span>4</span>Your interest</h2></legend>
-          <div class="field"><label for="f-motivation">Motivation to be part of this collaborative exchange<span class="req">*</span></label><span class="hint">Up to 400 words.</span><textarea id="f-motivation" name="motivation" style="min-height:12rem" data-words="400" required></textarea><span class="count" data-for="f-motivation"></span></div>
-          <div class="field"><label for="f-senior">Is there a senior researcher from your research group who might be interested in visiting the School of Public Policy for a short duration along with you, to further deepen the exchange and collaboration?<span class="req">*</span></label><span class="hint">If yes, would they be open to giving a seminar or potentially conducting a short training session when they are&nbsp;here?</span><textarea id="f-senior" name="seniorVisit" style="min-height:6rem" required></textarea></div>
-        </fieldset></div>
-
-        <div class="fcard"><fieldset id="fs-docs">
-          <legend><h2><span>5</span>Documents</h2></legend>
-          <div class="field"><span class="flabel" id="l-cv">Your most recent curriculum vitae (CV)</span><span class="hint">About two to three pages, PDF only.<span data-lim></span></span>
-            <label class="dz"><input id="f-cv" name="cv" type="file" accept="application/pdf,.pdf" aria-labelledby="l-cv" required><span class="dz-icon" aria-hidden="true">PDF</span><span class="dz-text"><b>Choose a PDF</b> or drag it&nbsp;here</span><span class="dz-file" hidden><b class="fname"></b><span class="fsize"></span></span></label>
-            <button type="button" class="dz-remove" hidden>Remove file</button>
-          </div>
-          <div class="field"><span class="flabel" id="l-plan">Your research plan</span><span class="hint">Two to three pages, PDF only.<span data-lim></span> Cover your research objectives and scope, the methodology, how your objectives align with those of the call theme, and timelines and deliverables. See <a class="link" href="#guidelines" data-goto="gl-eoi">what to include</a>.</span>
-            <label class="dz"><input id="f-plan" name="researchPlan" type="file" accept="application/pdf,.pdf" aria-labelledby="l-plan" required><span class="dz-icon" aria-hidden="true">PDF</span><span class="dz-text"><b>Choose a PDF</b> or drag it&nbsp;here</span><span class="dz-file" hidden><b class="fname"></b><span class="fsize"></span></span></label>
-            <button type="button" class="dz-remove" hidden>Remove file</button>
-          </div>
-                  <div class="field"><span class="flabel" id="l-lor">Letter of Recommendation</span><span class="hint">PDF only.</span>
-            <label class="dz"><input id="f-lor" name="letterOfRecommendation" type="file" accept="application/pdf,.pdf" aria-labelledby="l-lor" required><span class="dz-icon" aria-hidden="true">PDF</span><span class="dz-text"><b>Choose a PDF</b> or drag it&nbsp;here</span><span class="dz-file" hidden><b class="fname"></b><span class="fsize"></span></span></label>
-            <button type="button" class="dz-remove" hidden>Remove file</button>
-          </div>
-          <div class="field"><span class="flabel" id="l-noc">No Objection Certificate</span><span class="hint">From your supervisor or institution, PDF only.</span>
-            <label class="dz"><input id="f-noc" name="noObjectionCertificate" type="file" accept="application/pdf,.pdf" aria-labelledby="l-noc" required><span class="dz-icon" aria-hidden="true">PDF</span><span class="dz-text"><b>Choose a PDF</b> or drag it&nbsp;here</span><span class="dz-file" hidden><b class="fname"></b><span class="fsize"></span></span></label>
-            <button type="button" class="dz-remove" hidden>Remove file</button>
-          </div>
+        <div class="fcard"><fieldset id="fs-d">
+          <legend><h2><span>D</span>Additional information <span class="opt" style="width:auto;height:auto;border:0;border-radius:999px;padding:2px 10px;font-size:.72rem">Optional</span></h2></legend>
+          <div class="field"><label for="f-members">For group applications: names and designations of other members of the proposed research group. <span class="opt">Optional</span></label><textarea id="f-members" name="groupMembers" style="min-height:5rem"></textarea></div>
+          <div class="field"><label for="f-recommend">Would you like to recommend any other researchers or research groups whose expertise could complement this research? <span class="opt">Optional</span></label><span class="hint">If yes, please provide their names, institutions and relevant areas of&nbsp;expertise.</span><textarea id="f-recommend" name="recommendations" style="min-height:5rem"></textarea></div>
         </fieldset></div>
 
         <div class="fcard"><fieldset id="fs-declare">
-          <legend><h2><span>6</span>Anything else</h2></legend>
-          <div class="field"><label for="f-remarks">Remarks, special notes or queries, if any <span class="opt">Optional</span></label><textarea id="f-remarks" name="remarks" style="min-height:4.5rem"></textarea></div>
+          <legend><h2><span aria-hidden="true">✓</span>Declaration</h2></legend>
+          <p style="margin:0">I confirm that the information provided is accurate to the best of my knowledge. I understand that submission of this EOI does not guarantee selection or an offer of collaboration.</p>
           <div class="choices">
-            <label class="choice"><input type="checkbox" id="c-privacy" name="agreePrivacy" required> <span>I agree that NZII may use my information to assess this application, as set out in the <a class="link" href="#privacy">privacy notice</a>.<span class="req">*</span></span></label>
+            <label class="choice"><input type="checkbox" id="c-declare" name="declaration" required> <span>I agree to the above declaration.<span class="req">*</span></span></label>
           </div>
+          <p class="muted" style="font-size:.88rem;margin:0">How NZII uses your information: <a class="link" href="#privacy">privacy notice</a>.</p>
         </fieldset></div>
 
         <div class="form-actions">
-          <button class="btn" type="submit">Submit application</button>
+          <button class="btn" type="submit">Submit expression of interest</button>
           <span class="saved" id="saved">Your answers are saved on this device as you type. Files are not&nbsp;saved.</span>
         </div>
       </form>
 
-      <aside class="form-side" aria-label="Application progress">
+      <aside class="form-side" aria-label="Before you start and progress">
+        <div class="panel side-before" style="gap:12px">
+          <h2 style="font-size:1.15rem;margin:0">Before you start</h2>
+          <ul class="checks">
+            <li>The CV of the lead applicant as a PDF, or your group's profile</li>
+            <li>Short answers of up to 150 to 200 words</li>
+            <li>Your plan for the researcher: for how many months, and the background they need; and whether you would send your own PhD student</li>
+            <li>One EOI for each theme</li>
+          </ul>
+          <span class="label" style="margin-top:6px">Prepare offline</span>
+          <span data-doccard="eoiFormDoc" data-label="EOI form (all questions)" data-tone="alt"></span>
+          <span data-doccard="guidelinesDoc" data-label="General guidelines"></span>
+        </div>
         <div class="panel" style="gap:10px">
-          <span class="label">Applying to</span>
+          <span class="label">Expressing interest in</span>
           <b id="side-call">No call chosen yet</b>
           <span class="muted" style="font-size:.88rem" id="side-when">Deadline to be confirmed</span>
-          <div class="prog"><div class="prog-bar"><i id="prog-fill"></i></div><span id="prog-text">0 of 6 parts complete</span></div>
+          <div class="prog"><div class="prog-bar"><i id="prog-fill"></i></div><span id="prog-text">0 of 5 parts complete</span></div>
         </div>
         <ol class="steps-nav" id="steps-nav">
-          <li data-fs="fs-call"><a href="#apply" data-goto="fs-call"><span class="sdot" aria-hidden="true"></span>The call</a></li>
-          <li data-fs="fs-you"><a href="#apply" data-goto="fs-you"><span class="sdot" aria-hidden="true"></span>About you</a></li>
-          <li data-fs="fs-org"><a href="#apply" data-goto="fs-org"><span class="sdot" aria-hidden="true"></span>Your organisation</a></li>
-          <li data-fs="fs-proposal"><a href="#apply" data-goto="fs-proposal"><span class="sdot" aria-hidden="true"></span>Your interest</a></li>
-          <li data-fs="fs-docs"><a href="#apply" data-goto="fs-docs"><span class="sdot" aria-hidden="true"></span>Documents</a></li>
-          <li data-fs="fs-declare"><a href="#apply" data-goto="fs-declare"><span class="sdot" aria-hidden="true"></span>Anything else</a></li>
+          <li data-fs="fs-a"><a href="#apply" data-goto="fs-a"><span class="sdot" aria-hidden="true"></span>A. Applicant details</a></li>
+          <li data-fs="fs-b"><a href="#apply" data-goto="fs-b"><span class="sdot" aria-hidden="true"></span>B. Research profile</a></li>
+          <li data-fs="fs-c"><a href="#apply" data-goto="fs-c"><span class="sdot" aria-hidden="true"></span>C. Research interest</a></li>
+          <li data-fs="fs-d"><a href="#apply" data-goto="fs-d"><span class="sdot" aria-hidden="true"></span>D. Additional information</a></li>
+          <li data-fs="fs-declare"><a href="#apply" data-goto="fs-declare"><span class="sdot" aria-hidden="true"></span>Declaration</a></li>
         </ol>
         <small class="muted">Questions? <a class="link" href="mailto:ashwinim.cstaff@iitd.ac.in">ashwinim.cstaff@iitd.ac.in</a></small>
       </aside>
@@ -1116,18 +1122,18 @@ html[data-mode="eco"] .call-hero::before{animation:none}
   <div class="container page" id="submitted" hidden>
     <div class="confirm">
       <div class="cover">
-        <span class="st s-open static">Application received</span>
-        <h1>Thank you. We have your <span class="teal">application.</span></h1>
+        <span class="st s-soon static">Preview only</span>
+        <h1>Your answers were <span class="teal">not sent.</span></h1>
         <hr class="rule">
-        <p class="lead">We have sent a copy to <b id="sub-email"></b>. Keep your reference number for any&nbsp;questions.</p>
+        <p class="lead">This form is a preview and is not connected yet, so nothing reached NZII. When it is connected, this page will confirm that your EOI was received, and a copy will go to <b id="sub-email"></b>.</p>
       </div>
-      <div class="panel"><span class="label">Your reference</span><span class="ref" id="sub-ref"></span></div>
-      <section class="section"><h2>What you sent</h2><dl class="summary" id="sub-summary"></dl></section>
+      <div class="panel"><span class="label">Reference (preview)</span><span class="ref" id="sub-ref"></span></div>
+      <section class="section"><h2>What you filled in</h2><dl class="summary" id="sub-summary"></dl></section>
       <section class="section"><h2>What happens next</h2>
         <ol class="next">
-          <li><span class="when" id="nx-close">Application deadline</span><span>Applications close. We check every application is complete.</span></li>
-          <li><span class="when" id="nx-decision">Selection of open call</span><span>We email you with the selection committee's decision.</span></li>
-          <li><span class="when">Collaboration period</span><span>If selected, we agree your start date, travel and deliverables with you.</span></li>
+          <li><span class="when" id="nx-close">EOI deadline</span><span>EOIs close. NZII reviews every EOI.</span></li>
+          <li><span class="when" id="nx-decision">Shortlisting</span><span>Shortlisted applicants are invited for discussions.</span></li>
+          <li><span class="when">Collaboration</span><span>The research scope and plan are developed jointly with&nbsp;NZII.</span></li>
         </ol>
       </section>
       <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#open-calls">Back to open calls</a><a class="btn line" href="#faqs">Read the FAQs</a></div>
@@ -1188,8 +1194,9 @@ var DECISION = OC.decision;
 var TBC = 'To be confirmed';
 /* The call shown in the right-hand panel on the home page. Its "View more" button opens the Open calls listing. */
 var FEATURED = 'employment';
-/* A link to the EOI form; its address is set once, in calls.js (eoiFormDoc) */
-function EOIF(label){ return OC.eoiFormDoc?'<a class="link" href="'+OC.eoiFormDoc.url+'" target="_blank" rel="noopener">'+label+'<span class="sr-only"> (opens in a new tab)</span></a>':label; }
+/* A link to the online EOI form (#apply) */
+function EOIF(label){ return '<a class="link" href="#apply">'+label+'</a>'; }
+var EOI_PDF = OC.eoiFormDoc ? '<a class="link" href="'+OC.eoiFormDoc.url+'" target="_blank" rel="noopener">PDF copy<span class="sr-only"> (opens in a new tab)</span></a>' : 'PDF copy';
 
 /* Dates as the site writes them: 15 April 2026 (long) and 15 Apr 2026 (short) */
 var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -1206,9 +1213,9 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
     ['My interests fall outside the listed themes. Can I apply?', 'Yes, through the open-topic call. It accepts expressions of interest on any subject that aligns with NZII’s objectives.']
   ]],
   ['Your expression of interest', [
-    ['Where can I see the EOI form?', 'Download the', EOIF('EOI form (PDF)')+'. It lists every question, so you can prepare your answers before submitting online.'],
+    ['Where can I find the EOI form?', 'Fill in the', EOIF('online EOI form')+'. A '+EOI_PDF+' lists every question, so you can prepare your answers before filling it in.'],
     ['What should my EOI include?', 'Your academic and institutional profile; your relevant research expertise and experience; selected publications and research projects; your interest in the thematic area and which parts of its indicative scope you propose to focus on, or your proposed topic for the open-topic call; a suggested research direction, with potential research questions and approaches; and how the research could contribute to NZII’s objectives.'],
-    ['Is the EOI a full research proposal?', 'No. It helps us understand your interests and the potential for collaboration.', 'The questions are in the '+EOIF('EOI form (PDF)')+'.'],
+    ['Is the EOI a full research proposal?', 'No. It helps us understand your interests and the potential for collaboration.', 'The questions are in the '+EOIF('online EOI form')+'.'],
     ['Can I propose changes to a call’s scope?', 'Yes. The thematic calls are starting points for discussion, not fixed specifications. You may focus on a subset of the scope and deliverables, and you are welcome to propose changes to the indicative scope, objectives and deliverables.']
   ]],
   ['Funding and the researcher', [
@@ -1351,7 +1358,6 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
   function leadName(c){ return c.lead||'To be assigned'; }
   function teaser(c){ return c.about&&c.about.length?c.about[c.about.length>3?2:1]||c.about[0]:''; }
   /* the EOI links written into the page take their address from calls.js too */
-  document.querySelectorAll('a[data-eoiform]').forEach(function(a){ if(OC.eoiFormDoc) a.href=OC.eoiFormDoc.url; });
   /* A document in the brand's file style: icon, title, PDF · pages · size, and a download button */
   function docCard(d,title,tone){
     if(!d||!d.url) return '';
@@ -1361,8 +1367,14 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
       '<span class="docf-t"><b>'+esc(title)+'</b><span>'+meta+'</span><span class="sr-only"> (opens in a new tab)</span></span>'+
       '<span class="docf-dl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M6 20h12"/></svg></span></a>';
   }
+  /* The online EOI form, in the same card style as the documents */
+  function formCard(title,tone){
+    return '<a class="docf'+(tone?' '+tone:'')+'" href="#apply">'+
+      '<svg class="docf-ic" viewBox="0 0 40 48" aria-hidden="true"><path class="pg" d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path class="fold" d="M26 2v10h10"/><path class="ln" d="M11 20h4M18 20h10M11 27h4M18 27h12M11 34h4M18 34h8"/></svg>'+
+      '<span class="docf-t"><b>'+esc(title)+'</b><span>Fill in online</span></span>'+
+      '<span class="docf-dl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5"/></svg></span></a>';
+  }
   /* Between rounds (31 Oct): the listing says Closed and the Apply tab is hidden until a call opens */
-  document.querySelectorAll('.main-nav a[data-sec="apply"],.mobile-nav a[data-sec="apply"]').forEach(function(a){a.style.display='none'}); /* until the EOI form link is set */
   function cardHTML(c){
     var S=status(c), DEADLINE=S.dl;
     return '<li class="card" data-open="'+S.open+'">'+
@@ -1403,6 +1415,7 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
               :'<span class="doc-soon">'+esc(label.replace(/^Download the /,'The '))+' will be available to download&nbsp;soon</span>';
   }
   document.querySelectorAll('[data-doc]').forEach(function(el){ el.outerHTML=docLink(OC[el.dataset.doc],el.dataset.label); });
+  document.querySelectorAll('[data-formcard]').forEach(function(el){ el.outerHTML=formCard(el.dataset.label,el.dataset.tone||''); });
   document.querySelectorAll('[data-doccard]').forEach(function(el){ el.outerHTML=docCard(OC[el.dataset.doccard],el.dataset.label,el.dataset.tone||''); });
 
   /* Dates elsewhere: the apply page, its side panel and the confirmation page */
@@ -1470,18 +1483,17 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
     function scope(a){return '<ol class="scope">'+a.map(function(x,i){
       return '<li><span class="sc-n" aria-hidden="true">'+(i<9?'0':'')+(i+1)+'</span><div><b>'+esc(x[0]||'')+'</b><p>'+esc(x[1])+'</p>'+
         (x[2]?'<ul class="bullets">'+x[2].map(function(y){return '<li><b>'+esc(y[0])+':</b> '+esc(y[1])+'</li>'}).join('')+'</ul>':'')+'</div></li>'}).join('')+'</ol>'}
-    var eoiBtn=OC.eoi&&S.open?'<a class="btn" href="'+esc(OC.eoi)+'" target="_blank" rel="noopener">Submit Expression of Interest</a>':
-      S.open?(OC.eoiFormDoc?'<a class="btn" href="'+esc(OC.eoiFormDoc.url)+'" target="_blank" rel="noopener">Download the EOI form</a>':'<a class="btn" href="#guidelines" data-goto="gl-eoi">How to express interest</a>'):'<a class="btn" aria-disabled="true">Applications closed</a>';
+    var eoiBtn=S.open?'<a class="btn" href="#apply" data-apply="'+c.id+'">Express interest</a>':'<a class="btn" aria-disabled="true">Applications closed</a>';
     /* long descriptions show their first two paragraphs; the rest opens with "Read more" (nothing is cut) */
     var about=c.about||[], aboutHTML=about.length>2?paras(about.slice(0,2))+'<div class="c-more" id="c-more-'+c.id+'" hidden>'+paras(about.slice(2))+'</div><button type="button" class="c-more-btn" aria-expanded="false" aria-controls="c-more-'+c.id+'">Read more <span aria-hidden="true">↓</span></button>':paras(about);
     var secs=[['c-about',c.openTopic?'About this call':'About the research',aboutHTML]];
     if(c.scope&&c.scope.length) secs.push(['c-scope','Indicative research scope',paras(c.scopeIntro)+scope(c.scope)+paras(c.scopeOutro)]);
-    if(c.eoi&&c.eoi.length) secs.push(['c-eoi','What your EOI should explain',paras(c.eoiIntro)+list(c.eoi)+'<p>The full list of questions is in the '+EOIF('EOI form (PDF)')+'.</p>']);
+    if(c.eoi&&c.eoi.length) secs.push(['c-eoi','What your EOI should explain',paras(c.eoiIntro)+list(c.eoi)+'<p>The full list of questions is in the '+EOIF('online EOI form')+'.</p>']);
     secs.push(['c-deliver','Expected contributions',paras(c.delivIntro)+(c.deliverables.length?list(c.deliverables):'')+paras(c.delivOutro)]);
     secs.push(['c-expertise','Expertise sought',paras(c.expertiseIntro)+(c.expertise.length?list(c.expertise):'')+paras(c.expertiseOutro)]);
     secs.push(['c-collab','Collaboration arrangements','<p>'+esc(OC.collaboration||'')+'</p>']);
-    secs.push(['c-apply','How to apply','<p>'+esc(OC.howToApply||'')+'</p><p>The questions are set out in the '+EOIF('EOI form (PDF)')+'.</p><p class="muted">Important dates: '+(DEADLINE?'apply by '+longDate(DEADLINE):'to be confirmed')+'.</p><div class="hero-act">'+eoiBtn+'<a class="btn line" href="#guidelines">Read the General Guidelines</a></div>']);
-    var docs=docCard(c.doc,'Call '+c.no+' document')+docCard(OC.guidelinesDoc,'General guidelines','alt')+docCard(OC.eoiFormDoc,'EOI form','alt');
+    secs.push(['c-apply','How to apply','<p>'+esc(OC.howToApply||'').replace('online application form',EOIF('online application form'))+'</p><p>Fill in the '+EOIF('online EOI form')+'.</p><p class="muted">Important dates: '+(DEADLINE?'apply by '+longDate(DEADLINE):'to be confirmed')+'.</p><div class="hero-act">'+eoiBtn+'<a class="btn line" href="#guidelines">Read the General Guidelines</a></div>']);
+    var docs=docCard(c.doc,'Call '+c.no+' document')+docCard(OC.guidelinesDoc,'General guidelines','alt')+formCard('EOI form','alt');
     var tint=['#e76f51','#a7c957','#2b9d8f','#f28482'][Math.max(0,CALLS.indexOf(c))%4];   /* the call's colour, as on its card */
     byId('call').innerHTML=
       '<div class="detail call-page" style="--tc:'+tint+'">'+
@@ -1520,7 +1532,7 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
 
   /* ---------- Routing ---------- */
   var PAGES=['open-calls','all-calls','guidelines','faqs','apply','submitted','privacy'];
-  var titles={'open-calls':'Open Calls','all-calls':'Open calls by round','guidelines':'General guidelines','faqs':'FAQs','apply':'Apply','submitted':'Application received','privacy':'Privacy notice'};
+  var titles={'open-calls':'Open Calls','all-calls':'Open calls by round','guidelines':'General guidelines','faqs':'FAQs','apply':'Express interest','submitted':'Preview: not sent','privacy':'Privacy notice'};
   var lastSubmission=null;
   function route(){
     var h=location.hash.slice(1)||'open-calls', page=h, call=null, jump=null;
@@ -1529,7 +1541,6 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
     if(h==='how-it-works'){ page='open-calls'; jump='hw-guide'; }
     if(page!=='call' && PAGES.indexOf(page)<0) page='open-calls';
     if(page==='submitted' && !lastSubmission) page='apply';
-    if(page==='apply'){ page='guidelines'; jump='gl-eoi'; }  /* EOIs go through NZII's online form (link to come) */
     if(page==='apply' && !S.open) page='open-calls';
     document.querySelectorAll('main > .page').forEach(function(p){p.hidden=(p.id!==page)});
     if(call) renderCall(call);
@@ -1552,78 +1563,61 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
     setTimeout(function(){var el=byId(target); if(el){var y=el.getBoundingClientRect().top+window.scrollY-130; window.scrollTo({top:y,behavior:'smooth'});}},60);
   });
 
-  /* ---------- Application form ---------- */
-  var form=byId('apply-form'), callBox=byId('callopts'), monthsBox=byId('months');
-  function callVal(){var x=form.querySelector('input[name="call"]:checked');return x?x.value:''}
-  function monthsVal(){var x=form.querySelector('input[name="months"]:checked');return x?x.value:''}
+  /* ---------- EOI form: the questions of NZII's EOI form (10 Dec 2026), sections A to D and the declaration ----------
+     Not connected to a submission service yet, so the form says it is a preview and nothing is sent. */
+  var form=byId('apply-form'), callBox=byId('f-call');
+  function callVal(){return callBox.value}
+  function radioVal(n){var x=form.querySelector('input[name="'+n+'"]:checked');return x?x.value:''}
   /* The call: one card per call, from the same data as the call pages */
-  callBox.innerHTML=CALLS.map(function(c){
-    return '<label class="callopt"><input type="radio" name="call" value="'+c.id+'" required>'+
-      '<span class="co-top">Call '+c.no+' · '+esc(c.theme)+'</span><b>'+esc(c.title)+'</b>'+
-      '<span class="co-meta">'+c.monthsLabel+' · '+esc(c.who)+'</span></label>';
+  callBox.innerHTML='<option value="">Choose a call</option>'+CALLS.map(function(c){
+    return '<option value="'+c.id+'">Call '+c.no+': '+esc(c.title)+'</option>';
   }).join('');
-  /* Stay: one chip for each length the chosen call allows */
-  function fillMonths(){
-    var c=findCall(callVal()), keep=monthsVal();
-    /* A call may cap the CV and research plan size (Call 2: max 2 MB); the two hints say so */
-    form.querySelectorAll('[data-lim]').forEach(function(s){s.textContent=c&&c.maxMB?' Max '+c.maxMB+' MB.':''});
-    if(!c){monthsBox.innerHTML='<span class="muted">Choose a call first.</span>';byId('side-call').textContent='No call chosen yet';return}
-    var h='';
-    for(var m=c.months[0];m<=c.months[1];m++) h+='<label class="mchip"><input type="radio" name="months" value="'+m+'" required'+(String(m)===keep?' checked':'')+'><span>'+(m===1?'1 month':m+' months')+'</span></label>';
-    monthsBox.innerHTML=h;
-    byId('side-call').textContent='Call '+c.no+': '+c.title;
+  function showCall(){ var c=findCall(callVal()); byId('side-call').textContent=c?'Call '+c.no+': '+c.title:'No call chosen yet'; }
+  callBox.addEventListener('change',showCall);
+  /* "If yes, tentatively how many months?" shows after "Yes" */
+  function toggles(){
+    byId('w-phdmonths').hidden=radioVal('phdExchange')!=='Yes';
   }
-  callBox.addEventListener('change',fillMonths);
+  form.addEventListener('change',toggles);
   /* "Apply to this call" preselects the call */
   document.addEventListener('click',function(e){
     var a=e.target.closest('a[data-apply]'); if(!a) return;
-    var x=form.querySelector('input[name="call"][value="'+a.dataset.apply+'"]'); if(x) x.checked=true;
-    fillMonths(); saveDraft(); progress();
+    if(findCall(a.dataset.apply)) callBox.value=a.dataset.apply;
+    showCall(); saveDraft(); progress();
   });
-  byId('f-orgtype').addEventListener('change',function(){var o=this.value==='Other';byId('w-orgother').hidden=!o;byId('f-orgother').required=o});
-
   function words(s){s=s.trim();return s?s.split(/\s+/).length:0}
-  document.querySelectorAll('[data-words]').forEach(function(el){
+  document.querySelectorAll('#apply-form [data-words]').forEach(function(el){
     var out=form.querySelector('.count[data-for="'+el.id+'"]'), max=+el.dataset.words;
     function upd(){var n=words(el.value);out.textContent=n+' / '+max+' words';out.classList.toggle('over',n>max)}
     el.addEventListener('input',upd);el._upd=upd;upd();
   });
-
   /* Documents: click or drop a PDF on the zone; it then shows the file, its size and a way to remove it */
   form.querySelectorAll('.dz').forEach(function(z){
     var inp=z.querySelector('input[type=file]'), rm=z.parentNode.querySelector('.dz-remove');
     function show(){
-      var f=inp.files[0]; z.classList.toggle('has',!!f); z.querySelector('.dz-file').hidden=!f; rm.hidden=!f;
-      if(f){z.querySelector('.fname').textContent=f.name;z.querySelector('.fsize').textContent=(f.size<1048576?Math.max(1,Math.round(f.size/1024))+' KB':(f.size/1048576).toFixed(1)+' MB')}
+      var fs=[].slice.call(inp.files), f=fs[0]; z.classList.toggle('has',!!f); z.querySelector('.dz-file').hidden=!f; rm.hidden=!f;
+      if(f){var t=fs.reduce(function(n,x){return n+x.size},0);z.querySelector('.fname').textContent=fs.map(function(x){return x.name}).join(', ');z.querySelector('.fsize').textContent=(fs.length>1?fs.length+' files · ':'')+(t<1048576?Math.max(1,Math.round(t/1024))+' KB':(t/1048576).toFixed(1)+' MB')}
     }
     z._show=show; inp.addEventListener('change',show);
     ['dragenter','dragover'].forEach(function(t){z.addEventListener(t,function(){z.classList.add('over')})});
     ['dragleave','drop'].forEach(function(t){z.addEventListener(t,function(){z.classList.remove('over')})});
     rm.addEventListener('click',function(){inp.value='';inp.dispatchEvent(new Event('change',{bubbles:true}));inp.focus()});
   });
-
   /* Save drafts on this device (text fields only) */
-  var KEY='nzii-oc-r1-draft';
+  var KEY='nzii-oc-eoi-draft';
   function saveDraft(){
-    var d={};form.querySelectorAll('input[type=text],input[type=email],input[type=tel],textarea,select').forEach(function(el){d[el.id]=el.value});
+    var d={};form.querySelectorAll('input[type=text],input[type=email],input[type=url],input[type=number],textarea,select').forEach(function(el){d[el.id]=el.value});
     form.querySelectorAll('input[type=radio]:checked').forEach(function(el){d['r:'+el.name]=el.value});
     try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
   }
   function loadDraft(){
     var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-    if(!d){fillMonths();return}
-    var cv=d['r:call']||d['f-call'];                     /* drafts saved before the redesign used a select */
-    if(cv){var x=form.querySelector('input[name="call"][value="'+cv+'"]');if(x)x.checked=true}
-    if(!d['r:months']&&d['f-months']) d['r:months']=d['f-months'];
-    fillMonths();
-    Object.keys(d).forEach(function(k){
-      if(k==='r:call') return;
-      if(k.indexOf('r:')===0){var r=form.querySelector('input[name="'+k.slice(2)+'"][value="'+d[k]+'"]');if(r&&!r.disabled)r.checked=true;return}
+    if(d) Object.keys(d).forEach(function(k){
+      if(k.indexOf('r:')===0){var r=form.querySelector('input[name="'+k.slice(2)+'"][value="'+d[k].replace(/"/g,'\\"')+'"]');if(r)r.checked=true;return}
       var el=byId(k);if(el){el.value=d[k];if(el._upd)el._upd()}
     });
-    byId('f-orgtype').dispatchEvent(new Event('change'));
+    showCall(); toggles();
   }
-
   function fieldOf(el){return el.closest('.field')||el.closest('.choice')}
   function clearErr(el){var f=fieldOf(el);if(!f)return;f.classList.remove('invalid');var m=f.querySelector('.err');if(m)m.remove()}
   function setErr(el,msg){var f=fieldOf(el);if(!f)return;f.classList.add('invalid');if(!f.querySelector('.err')){var s=document.createElement('span');s.className='err';s.textContent=msg;f.appendChild(s)}}
@@ -1632,23 +1626,23 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
   function labelText(el){
     var f=el.closest('.field'),l=f&&(f.querySelector('.flabel')||f.querySelector('label[for="'+el.id+'"]'));
     if(l) return l.childNodes[0].textContent.trim();
-    var c=el.closest('.choice'); return c?c.textContent.replace(/\*$/,'').trim():el.name;
+    var c=el.closest('.choice'); return c?'Declaration':el.name;
   }
-  function limitMB(el){ var c=findCall(callVal()); return c&&c.maxMB&&(el.id==='f-cv'||el.id==='f-plan')?c.maxMB:100 }
   function check(el){
     if(el.disabled) return null;
-    if(el.type==='radio'){ if(!el.required) return null; return form.querySelector('input[name="'+el.name+'"]:checked')?null:(el.name==='call'?'Choose the call you are applying to.':el.name==='months'?'Choose how many months you would like to spend.':'Choose one option.'); }
+    if(el.type==='radio'){ if(!el.required) return null; return form.querySelector('input[name="'+el.name+'"]:checked')?null:(el.name==='call'?'Choose the call you are interested in.':'Choose one option.'); }
     if(el.type==='checkbox') return el.required&&!el.checked?'Tick this box to continue.':null;
     if(el.type==='file'){
-      var f=el.files[0]; if(!f) return el.required?'Upload a PDF.':null;
-      if(!/\.pdf$/i.test(f.name)) return 'Upload a PDF file.';
-      var lim=limitMB(el); if(f.size>lim*1024*1024) return 'This file is larger than '+lim+' MB. Reduce its size and upload it again.';
+      var fs=[].slice.call(el.files); if(!fs.length) return el.required?'Upload the CV of the lead applicant (PDF).':null;
+      if(fs.some(function(f){return !/\.pdf$/i.test(f.name)})) return 'Upload PDF files only.';
+      if(fs.some(function(f){return f.size>20*1024*1024})) return 'A file is larger than 20 MB. Reduce its size and upload it again.';
       return null;
     }
     var v=el.value.trim();
-    if(el.required&&!v) return el.tagName==='SELECT'?'Choose an option.':'Enter an answer.';
-    if(v&&el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Enter an email address like name@institution.ac.in.';
-    if(v&&el.type==='tel'&&v.replace(/\D/g,'').length<8) return 'Enter a phone number with your country code.';
+    if(el.required&&!v) return el.tagName==='SELECT'?'Choose the call you are interested in.':'Enter an answer.';
+    if(v&&el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Enter an email address like name@university.edu.';
+    if(v&&el.type==='url'&&!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(v)) return 'Enter a full link, starting with https://';
+    if(v&&el.type==='number'&&!(/^\d+$/.test(v)&&+v>=1)) return 'Enter a whole number of months.';
     if(el.dataset.words&&words(v)>+el.dataset.words) return 'Shorten this to '+el.dataset.words+' words or fewer.';
     return null;
   }
@@ -1671,7 +1665,6 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
     var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)document.querySelectorAll('#steps-nav li').forEach(function(li){li.classList.toggle('cur',li.dataset.fs===e.target.id)})})},{rootMargin:'-35% 0px -60% 0px'});
     document.querySelectorAll('#apply-form fieldset').forEach(function(f){cio.observe(f)});
   }
-
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var errs=[],seen={};
@@ -1690,19 +1683,15 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
       return;
     }
     box.hidden=true;
-    /* Prototype: no server yet. Connect this to the submission service (for example a Google Form or the IIT Delhi portal). */
+    /* Not connected yet: nothing is sent. Connect this to the submission service NZII chooses (for example a Google Form or an IIT Delhi server script). */
     var c=findCall(callVal());
-    var ref='NZII-R2-C'+c.no+'-'+String(Date.now()).slice(-6);
-    lastSubmission={ref:ref};
-    byId('sub-ref').textContent=ref;
+    lastSubmission={ref:'NZII-R2-C'+c.no+'-'+String(Date.now()).slice(-6)};
+    byId('sub-ref').textContent=lastSubmission.ref;
     byId('sub-email').textContent=byId('f-email').value.trim();
-    var rows=[['Call','Call '+c.no+': '+c.title],['Name',byId('f-name').value],['Organisation',byId('f-org').value],['Stay',monthsVal()==='1'?'1 month':monthsVal()+' months'],['CV',byId('f-cv').files[0].name],['Research plan',byId('f-plan').files[0].name],['Letter of Recommendation',byId('f-lor').files[0].name],['No Objection Certificate',byId('f-noc').files[0].name]];
+    var rows=[['Call','Call '+c.no+': '+c.title],['Type of application',radioVal('appType')],['Name',byId('f-name').value],['Institution',byId('f-org').value],['Researcher hired for',byId('f-months').value+' months'],['PhD exchange',radioVal('phdExchange')+(radioVal('phdExchange')==='Yes'&&byId('f-phdmonths').value?', about '+byId('f-phdmonths').value+' months':'')],['CV / profile',[].map.call(byId('f-cv').files,function(f){return f.name}).join(', ')]];
     byId('sub-summary').innerHTML=rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
-    try{localStorage.removeItem(KEY)}catch(err){}
-    form.reset();fillMonths();form.querySelectorAll('.dz').forEach(function(z){z._show()});document.querySelectorAll('[data-words]').forEach(function(el){el._upd&&el._upd()});progress();
     location.hash='submitted';
   });
-
 
   /* ---------- No single words on the last line ---------- */
   function fixWidows(scope){

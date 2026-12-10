@@ -164,16 +164,16 @@ export const HomePage = ({ variant = 'exact' }) => {
             <p className="rv">The Net Zero India Initiative brings together researchers and institutions across energy systems, public policy, land, development, and related fields to build a rigorous, India-specific understanding of the transition.</p>
             <div className="insts rv">
               <div><span className="eyebrow c-teal">Led by</span><a className="spp-link" href="https://spp.iitd.ac.in" target="_blank" rel="noopener"><div className="logos"><span className="lg"><img src="/assets/logos/spp-iit-delhi.png" alt="" /></span></div><b>School of Public Policy, IIT&nbsp;Delhi <span className="ar" aria-hidden="true">↗</span></b><span className="sr-only"> (opens the School of Public Policy website in a new tab)</span></a></div>
-              <div><span className="eyebrow c-teal">Core partners</span><div className="logos"><span className="lg"><img src="/assets/logos/prayas-energy-group.png" alt="Prayas (Energy Group)" /></span><span className="lg"><img src="/assets/logos/princeton-university.png" alt="Princeton University" /></span></div><b>Prayas (Energy Group)<br />Princeton University</b></div>
+              <div><span className="eyebrow c-teal">Core partners</span><div className="logos"><a className="lg org-a" href="https://energy.prayaspune.org/" target="_blank" rel="noopener"><img src="/assets/logos/prayas-energy-group.png" alt="Prayas (Energy Group) website, opens in a new tab" /></a><a className="lg org-a" href="https://www.princeton.edu/" target="_blank" rel="noopener"><img src="/assets/logos/princeton-university.png" alt="Princeton University website, opens in a new tab" /></a></div><b><a className="org-name" href="https://energy.prayaspune.org/" target="_blank" rel="noopener">Prayas (Energy Group) <span className="ar" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a><br /><a className="org-name" href="https://www.princeton.edu/" target="_blank" rel="noopener">Princeton University <span className="ar" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a></b></div>
             </div>
             <div className="rv"><Link className="btn line" to="/v4/who-we-are#iit-delhi-team">Meet the team &amp; partners <span className="ar" aria-hidden="true">→</span></Link></div>
           </div>
         </div>
         <div className="support rv">
           <span className="eyebrow c-teal">Supported by</span>
-          <span className="lg"><img src="/assets/logos/schmidt-sciences.svg" alt="Schmidt Sciences" /></span>
-          <span className="lg"><img src="/assets/logos/giving-green.webp" alt="Giving Green" /></span>
-          <span className="lg"><img src="/assets/logos/princeton-university.png" alt="Princeton University" /></span>
+          <a className="lg org-a" href="https://www.schmidtsciences.org/" target="_blank" rel="noopener"><img src="/assets/logos/schmidt-sciences.svg" alt="Schmidt Sciences website, opens in a new tab" /></a>
+          <a className="lg org-a" href="https://www.givinggreen.earth/" target="_blank" rel="noopener"><img src="/assets/logos/giving-green.webp" alt="Giving Green website, opens in a new tab" /></a>
+          <a className="lg org-a" href="https://www.princeton.edu/" target="_blank" rel="noopener"><img src="/assets/logos/princeton-university.png" alt="Princeton University website, opens in a new tab" /></a>
         </div>
       </section>
       <section className="wrap sec" aria-labelledby="h-work">

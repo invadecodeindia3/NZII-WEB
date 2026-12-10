@@ -119,11 +119,9 @@ export const CollaboratePage = () => {
                 <a className="go" href={`${OPEN_CALLS_SITE}#guidelines`} target="_blank" rel="noopener">
                   How to apply <span className="ar" aria-hidden="true">→</span><span className="sr-only"> (opens in a new tab)</span>
                 </a>
-                {OPEN_CALLS.eoiFormDoc && (
-                  <a className="go" href={OPEN_CALLS.eoiFormDoc.url} target="_blank" rel="noopener">
-                    Expression of Interest (EOI) form, PDF <span className="ar" aria-hidden="true">↓</span><span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                )}
+                <a className="go" href={`${OPEN_CALLS_SITE}#apply`} target="_blank" rel="noopener">
+                  Expression of Interest (EOI) form <span className="ar" aria-hidden="true">→</span><span className="sr-only"> (opens in a new tab)</span>
+                </a>
               </div>
               <CollabNetwork people={COLLABORATORS} />
             </aside>
@@ -179,9 +177,7 @@ export const CollaboratePage = () => {
             ) : (
               <a className="btn" href={`${OPEN_CALLS_SITE}#guidelines`} target="_blank" rel="noopener">How to submit an expression of interest <span className="ar" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
             )}
-            {OPEN_CALLS.eoiFormDoc && (
-              <a className="btn line" href={OPEN_CALLS.eoiFormDoc.url} target="_blank" rel="noopener">Download the EOI form (PDF) <span className="ar" aria-hidden="true">↓</span><span className="sr-only"> (opens in a new tab)</span></a>
-            )}
+            <a className="btn line" href={`${OPEN_CALLS_SITE}#apply`} target="_blank" rel="noopener">Fill in the EOI form <span className="ar" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
           </section>
         </div>
     </main>

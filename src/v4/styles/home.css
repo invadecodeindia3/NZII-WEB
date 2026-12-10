@@ -542,3 +542,11 @@ html[data-mode="eco"] :where(.v4-shell.v4-p-home){--band:#1b1b1b}
 :where(.v4-shell.v4-p-home) .insts .spp-link b{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
 :where(.v4-shell.v4-p-home) .insts .spp-link:hover b,:where(.v4-shell.v4-p-home) .insts .spp-link:focus-visible b{color:var(--teal,#2b9d8f);text-decoration-color:currentColor}
 :where(.v4-shell.v4-p-home) .insts .spp-link .ar{font-size:.8em}
+/* partner and supporter logos and names open their websites, like the School of Public Policy */
+:where(.v4-shell.v4-p-home) a.org-a{text-decoration:none;transition:transform .2s,box-shadow .2s}
+:where(.v4-shell.v4-p-home) a.org-a:hover,:where(.v4-shell.v4-p-home) a.org-a:focus-visible{transform:translateY(-2px)}
+:where(.v4-shell.v4-p-home) .support a.org-a:hover,:where(.v4-shell.v4-p-home) .support a.org-a:focus-visible{box-shadow:0 0 0 1.5px var(--teal,#2b9d8f)}
+:where(.v4-shell.v4-p-home) .insts a.org-name{color:inherit;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+:where(.v4-shell.v4-p-home) .insts a.org-name:hover,:where(.v4-shell.v4-p-home) .insts a.org-name:focus-visible{color:var(--teal,#2b9d8f);text-decoration-color:currentColor}
+:where(.v4-shell.v4-p-home) .insts a.org-name .ar{font-size:.8em}
+@media (prefers-reduced-motion:reduce){:where(.v4-shell.v4-p-home) a.org-a{transition:none}:where(.v4-shell.v4-p-home) a.org-a:hover{transform:none}}
