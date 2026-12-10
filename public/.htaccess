@@ -1,0 +1,36 @@
+# NZII website on an Apache server (IIT Delhi). Vercel ignores this file; on Apache it does what vercel.json does.
+# Needs mod_rewrite (and mod_headers for the caching rules). The site must sit at the root of its domain.
+
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  # files and folders that exist (assets, PDFs, /open-calls/) are served as they are
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  # every other address (/v4, /v4/who-we-are, ...) is a page of the app
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # built files and documents: new versions always get new file names, so browsers may keep them for a year
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <ElseIf "%{REQUEST_URI} =~ m#^/(images|icons|patterns|logos)/#">
+    Header set Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+  </ElseIf>
+  # pages and the open calls list are checked on every visit, so changes show at once
+  <ElseIf "%{REQUEST_URI} =~ m#(\.html|/|/open-calls/calls\.js)$#">
+    Header set Cache-Control "no-cache"
+  </ElseIf>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/javascript .js .mjs
+  AddType image/svg+xml .svg
+  AddType application/pdf .pdf
+</IfModule>
