@@ -6,6 +6,8 @@
 // Dynamic imports keep each version's global stylesheet isolated
 // (switching versions is always a full page load via VersionToggle).
 const { pathname } = window.location
+// The site's address on its own opens the V4 site (the version switcher is hidden, so visitors could not reach it otherwise)
+if (pathname === '/' || pathname === '/index.html') window.location.replace('/v4' + window.location.search + window.location.hash)
 const isOld = pathname === '/old' || pathname.startsWith('/old/')
 const isV2  = pathname === '/v2'  || pathname.startsWith('/v2/')
 const isV4  = pathname === '/v4'  || pathname.startsWith('/v4/') || pathname === '/technology' || pathname.startsWith('/technology/')

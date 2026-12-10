@@ -128,7 +128,12 @@ const Segment = ({ label, href, active, narrow }) => {
  *   'v3'         → the V3 (current/latest) site
  * When omitted the active version is inferred from window.location.pathname.
  */
-export const VersionToggle = ({ current }) => {
+// Hidden for visitors (Dec 2026): the site is V4 only. Set to true to show the V1–V4 switcher again for reviews.
+const SHOW_VERSION_TOGGLE = false;
+
+export const VersionToggle = (props) => (SHOW_VERSION_TOGGLE ? <VersionToggleInner {...props} /> : null);
+
+const VersionToggleInner = ({ current }) => {
   const narrow = useNarrow();
   // Subscribe to React Router navigation so the toggle re-renders on pushState.
   useLocation();
