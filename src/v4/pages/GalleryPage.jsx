@@ -8,6 +8,7 @@ import { usePageTitle, usePrototypeBehaviours } from '../hooks/usePrototypeBehav
 import { useDraftMotion } from '../hooks/pageMotions';
 import { goToAnchor } from '../utils/dom';
 import { GALLERY } from '../data/gallery';
+import { GALLERY_FOCUS, GALLERY_WHOLE } from '../data/galleryFocus';
 import '../styles/draft.css';
 import '../styles/gallery.css';
 
@@ -83,12 +84,12 @@ export const GalleryPage = () => {
                 <li key={it.src}>
                   {it.video ? (
                     <a className="gal-tile is-video" href={it.video} target="_blank" rel="noopener">
-                      <img src={it.sm} width={it.w} height={it.h} alt={it.alt} loading="lazy" />
+                      <img src={it.sm} width={it.w} height={it.h} alt={it.alt} loading="lazy" style={GALLERY_FOCUS[it.src] ? { objectPosition: GALLERY_FOCUS[it.src] } : undefined} />
                       <span className="gal-play"><span className="gal-play-ic"><Play /></span>{it.label}<span className="sr-only"> (opens YouTube in a new tab)</span></span>
                     </a>
                   ) : (
                     <button type="button" className="gal-tile" onClick={() => setAt(photos.findIndex((p) => p.src === it.src))} aria-label={`Open photo: ${it.alt}`}>
-                      <img src={it.sm} width={it.w} height={it.h} alt="" loading="lazy" />
+                      <img src={it.sm} width={it.w} height={it.h} alt="" loading="lazy" className={GALLERY_WHOLE.has(it.src) ? 'whole' : undefined} style={GALLERY_FOCUS[it.src] ? { objectPosition: GALLERY_FOCUS[it.src] } : undefined} />
                     </button>
                   )}
                 </li>

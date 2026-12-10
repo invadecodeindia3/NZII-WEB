@@ -48,3 +48,6 @@
 .v4-p-draft .gal-all:hover, .v4-p-draft .gal-all:focus-visible { background: var(--gc); color: #1d3658; }
 .v4-p-draft .gal-grid.n-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 240px; }
 @media (max-width: 900px) { .v4-p-draft .gal-grid.n-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 160px; } .v4-p-draft .gal-grid.n-3 > li:first-child { grid-column: span 2; } }
+
+/* a designed card or poster is shown whole, not cropped */
+.v4-p-draft .gal-tile img.whole { object-fit: contain; background: #fff; }
