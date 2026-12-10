@@ -61,9 +61,13 @@ export const NewsEventsPage = () => {
                 <article className="card ev-card">
                   <div className="ev-txt">
                     <span className="ev-flag">Latest</span>
-                    <div className="ev-who"><img className="ev-face" src="/assets/people/pi-kaveri-iychettira.jpg" alt="Kaveri Iychettira" width="900" height="900" loading="lazy" /><div><p className="ev-meta">14 November 2026 · COP 31, Antalya</p><h4>Kaveri Iychettira speaks at COP 31</h4></div></div>
-                    <p className="ev-sum">Kaveri Iychettira, Principal Investigator of the Net Zero India Initiative, gave talks at COP 31. A fuller account will follow.</p>
-                    <Link className="ev-open" to={`/v4/gallery#${galleryFor('2026-11-cop31')}`}>See the photos <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
+                    <div className="ev-who"><img className="ev-face" src="/assets/people/pi-kaveri-iychettira.jpg" alt="Kaveri Iychettira" width="900" height="900" loading="lazy" /><div><p className="ev-meta">November 2026 · COP31, Antalya, Türkiye</p><h4>At COP31, NZII explores two routes to low-carbon transport for India</h4></div></div>
+                    {/* text: NZII_Website_News_Blurbs_Draft (Dec 2026) */}
+                    <p className="ev-sum">At two Global Net Zero X (NZx) events at COP31, NZII shared how India’s transport emissions could fall by two very different routes, and what this means for public transport choices.</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                      <button type="button" className="ev-open" data-dialog="d-2026-11-cop31" aria-haspopup="dialog">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+                      <Link className="ev-open" to={`/v4/gallery#${galleryFor('2026-11-cop31')}`}>See the photos <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
+                    </div>
                   </div>
                 </article>
               </li>
@@ -378,6 +382,17 @@ export const NewsEventsPage = () => {
             <p className="ev-meta">September 2026 · IIT Delhi (hybrid)</p><h2 id="dt-2026-09-advisory-committee">Advisory Committee reviews NZII’s first Reference scenario results</h2>
             <p className="evd-sum">NZII presented first Reference scenario results on how India’s energy demand, power supply and land-sector emissions could evolve to 2070, and asked how to close the emissions gap.</p>
             <p className="evd-body">At the Advisory Committee’s third meeting, held in a hybrid format alongside workshops on the research programme, the research team presented the first outputs from NZII’s Reference scenario, a baseline of how India’s energy demand, electricity supply and land-sector emissions could evolve to 2070 if current trends continue. Sector teams shared detailed results for energy supply, industry, transport, homes, agriculture, and land use and forests. The team sought the committee’s guidance on framing the results for policy audiences, on the credibility of the Reference scenario, and on how to close the remaining emissions gap.</p>
+          </div>
+        </div>
+      </dialog>
+      <dialog className="evd" id="d-2026-11-cop31" aria-labelledby="dt-2026-11-cop31" closedby="any">
+        <div className="evd-in">
+          <button type="button" className="evd-x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+          <div className="evd-txt">
+            <div className="evd-who"><img className="ev-face" src="/assets/people/pi-kaveri-iychettira.jpg" alt="Kaveri Iychettira" width="900" height="900" /><div><p className="ev-meta">November 2026 · COP31, Antalya, Türkiye</p><h2 id="dt-2026-11-cop31">At COP31, NZII explores two routes to low-carbon transport for India</h2></div></div>
+            <p className="evd-sum">At two Global Net Zero X (NZx) events at COP31, NZII shared how India’s transport emissions could fall by two very different routes, and what this means for public transport choices.</p>
+            <p className="evd-body">On 14 November at COP31 in Antalya, Prof. Kaveri Iychettira of the School of Public Policy, IIT Delhi, presented NZII’s work at two events of the Global Net Zero X (NZx) network of country-level net-zero studies. At the side event “Net-Zero Pathways: Five Countries, Five Stories”, moderated by Cristiane Prizibisczki of Observatório do Clima, she shared India’s story alongside teams from Brazil, China and Mexico. Using transport as an example, she showed how two of NZII’s preliminary scenarios reach similarly low emissions by very different routes: one led by the fast adoption of clean vehicles, the other by public transport, walking, cycling, shared mobility and moving freight to rail. She pointed to building public transport ahead of India’s private vehicle boom as a near-term choice. Earlier that day, at the Global Alliance of Universities on Climate pavilion, she joined the Brazil and China teams on a panel, organised by GAUC, Tsinghua University and Princeton University, on what international collaboration adds to detailed energy system modelling, in a session that also featured Prof. Ajay Mathur of IIT Delhi.</p>
+            <p className="evd-links"><Link to={`/v4/gallery#${galleryFor('2026-11-cop31')}`}>Photos in the gallery</Link></p>
           </div>
         </div>
       </dialog>

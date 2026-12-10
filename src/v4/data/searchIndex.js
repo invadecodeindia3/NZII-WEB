@@ -23,6 +23,7 @@ const PAGES = [
   { title: 'Contact', text: 'Email, address, get in touch', to: '/v4/contact' },
   { title: 'Open Calls: overview', text: 'IIT Delhi – Schmidt Sciences Open Calls. Collaboration process at a glance, call document, important dates', to: OPEN_CALLS_SITE, ext: true },
   { title: 'Open Calls: how to apply', text: 'Application steps, expression of interest, EOI, eligibility, faculty, research scientists', to: `${OPEN_CALLS_SITE}#guidelines`, ext: true },
+  ...(OPEN_CALLS.eoiFormDoc ? [{ title: 'Open Calls: EOI form (PDF)', text: 'Expression of interest form, EOI questions, application form, download', to: OPEN_CALLS.eoiFormDoc.url, ext: true }] : []),
   { title: 'Open Calls: FAQs', text: 'Frequently asked questions, eligibility, funding, selection', to: `${OPEN_CALLS_SITE}#faqs`, ext: true },
   { title: 'Open Calls: general guidelines', text: 'NZII Research Frontiers Network, who can apply, what NZII funds, expression of interest, EOI, process and timeline, open topic', to: `${OPEN_CALLS_SITE}#guidelines`, ext: true },
 ].map((p) => ({ type: 'Page', ...p }));

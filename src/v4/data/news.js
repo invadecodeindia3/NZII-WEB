@@ -9,9 +9,9 @@ export const NEWS = [
   },
   {
     "id": "2026-11-cop31",
-    "meta": "14 November 2026 · COP 31, Antalya",
-    "title": "Kaveri Iychettira speaks at COP 31",
-    "text": "Kaveri Iychettira, Principal Investigator of the Net Zero India Initiative, gave talks at COP 31. A fuller account will follow."
+    "meta": "November 2026 · COP31, Antalya, Türkiye",
+    "title": "At COP31, NZII explores two routes to low-carbon transport for India",
+    "text": "At two Global Net Zero X (NZx) events at COP31, NZII shared how India’s transport emissions could fall by two very different routes, and what this means for public transport choices."
   },
   {
     "id": "2026-09-nzx-princeton",

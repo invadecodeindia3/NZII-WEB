@@ -3,7 +3,11 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { UPCOMING, upcomingActive } from '../data/upcoming';
 import { OPEN_CALLS_DATA as O } from '../data/openCalls';
+import { SHARED_CALLS } from '../data/sharedCalls';
 import '../styles/open-calls-pill.css';
+
+// the EOI form's questions (PDF), set in public/open-calls/calls.js
+const EOI_FORM = SHARED_CALLS.eoiFormDoc && SHARED_CALLS.eoiFormDoc.url;
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const KEY = 'nzii-oc-pop-closed';
@@ -180,7 +184,7 @@ export const OpenCallsPopup = ({ heroSelector, smart = false }) => {
         <span>Open calls</span>
       </span>
       <b className="oc-pop-t">Collaborate with us</b>
-      <span className="oc-pop-m">Professors and research groups are invited to express interest in:</span>
+      <span className="oc-pop-m">Professors and research groups are invited to {EOI_FORM ? <a href={EOI_FORM} target="_blank" rel="noopener">express interest<span className="sr-only"> (EOI form, PDF, opens in a new tab)</span></a> : 'express interest'} in:</span>
       <ul className="oc-pop-list">
         {open.slice(0, 3).map((t) => (
           <li key={t.id}>

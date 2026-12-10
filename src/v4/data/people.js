@@ -133,5 +133,6 @@ export const OPEN_CALLS = {
   eoi: SHARED_CALLS.eoi,
   calls: SHARED_CALLS.calls.map((c) => ({ id: c.id, no: c.no, theme: c.theme, title: c.title, lead: c.lead || 'To be assigned', stay: c.monthsLabel || '3 to 12 months', openTopic: !!c.openTopic, doc: c.doc, deadline: callDeadline(c), open: callOpen(c) })),
   guidelinesDoc: SHARED_CALLS.guidelinesDoc,
+  eoiFormDoc: SHARED_CALLS.eoiFormDoc,
   commonDoc: SHARED_CALLS.commonDoc,
 };

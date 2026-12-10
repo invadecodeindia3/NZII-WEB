@@ -15,7 +15,7 @@ const AGRI = ', NZII workshop on the future of agriculture, IIT Delhi, December 
 
 export const GALLERY = [
   {
-    id: 'g-2026-11-cop31-gauc', title: 'COP 31: GAUC pavilion panel', meta: '14 November 2026 · COP 31, Antalya', news: '2026-11-cop31',
+    id: 'g-2026-11-cop31-gauc', title: 'COP31: GAUC pavilion panel', meta: '14 November 2026 · COP31, Antalya', news: '2026-11-cop31',
     items: [
       ['cop31_gauc_panel_03', 1600, 1067, `Kaveri Iychettira presents NZII’s work on development-compatible net-zero pathways for India at the GAUC pavilion${COP}`],
       ['cop31_gauc_panel_05', 1066, 1600, `Kaveri Iychettira speaks at the GAUC pavilion panel${COP}`],
@@ -28,7 +28,7 @@ export const GALLERY = [
     ].map(pic('2026-11-cop31')),
   },
   {
-    id: 'g-2026-11-cop31-nzx', title: 'COP 31: NZx side event', meta: '14 November 2026 · COP 31, Antalya', news: '2026-11-cop31',
+    id: 'g-2026-11-cop31-nzx', title: 'COP31: NZx side event', meta: '14 November 2026 · COP31, Antalya', news: '2026-11-cop31',
     items: [
       ['cop31_nzx_side_event_02', 1600, 1106, `Speakers at the NZx side event in front of the UN Climate Change and COP 31 Türkiye backdrop${COP}`],
       ['cop31_nzx_side_event_06', 1600, 900, `Panellists at the NZx side event${COP}`],
