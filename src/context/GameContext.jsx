@@ -17,12 +17,12 @@ export const GameProvider = ({ children }) => {
   const [showBadgeToast, setShowBadgeToast] = useState(null);
   const [soundEnabled, setSoundEnabled] = useState(false);
 
-  // One persisted display setting; public site offers three real, independently
-  // selectable modes: light (default), dark, and eco.
+  // One persisted display setting: light (default) or dark. Eco mode was removed (11 Dec 2026);
+  // a saved 'eco' falls back to light.
   const [displayMode, setDisplayMode] = useState(() => {
     try {
       const saved = localStorage.getItem('nzii_display_mode') || localStorage.getItem('nzii-mode');
-      if (['light', 'dark', 'eco'].includes(saved)) return saved;
+      if (['light', 'dark'].includes(saved)) return saved;
       return 'light';
     } catch (_) { return 'light'; }
   });
@@ -44,7 +44,7 @@ export const GameProvider = ({ children }) => {
   }, [displayMode, theme, ecoMode]);
 
   const changeDisplayMode = (mode) => {
-    if (!['light', 'dark', 'eco'].includes(mode)) return;
+    if (!['light', 'dark'].includes(mode)) return;
     if (mode !== 'eco') setLastRegularMode(mode);
     setDisplayMode(mode);
   };
