@@ -7,37 +7,10 @@
  * The Vercel review copy has no PHP, so its form stays a preview.
  */
 declare(strict_types=1);
-date_default_timezone_set('Asia/Kolkata');
+require __DIR__ . '/eoi-config.php';
 
-// TESTING: PBH's address while the form is tested. Change back to 'ashwinim.cstaff@iitd.ac.in' (confirmed by NZII, 23 Dec 2026) before launch.
-const TO = 'tech.consultant@purplebluehouse.com';
-const FROM = '';                            // sender address, once IIT Delhi CSC names one; empty = the server's default sender
 const MAX_FILES_BYTES = 20 * 1024 * 1024;   // the form allows up to 20 MB of CV files
 const MAX_PER_HOUR = 10;                    // submissions per visitor address per hour
-// copies: /var/www/nzii/https/eoi-submissions (the website folder is /var/www/nzii/https/html, so this is not public)
-define('STORE', dirname(__DIR__, 2) . '/eoi-submissions');
-
-// The form's questions, in order: name => [label, required]
-const FIELDS = [
-    'call'                 => ['Call', true],
-    'callTitle'            => ['Call title', false],
-    'name'                 => ['Name', true],
-    'designation'          => ['Designation', true],
-    'department'           => ['Department', true],
-    'institution'          => ['Institution', true],
-    'email'                => ['Email', true],
-    'profileUrl'           => ['Profile page', true],
-    'appType'              => ['Type of application', true],
-    'expertise'            => ['Expertise', true],
-    'interest'             => ['Why this call', true],
-    'ideas'                => ['Initial research ideas', false],
-    'researcherMonths'     => ['Researcher needed for (months)', true],
-    'researcherBackground' => ['Background the researcher needs', true],
-    'phdExchange'          => ['Would send own PhD student', true],
-    'phdMonths'            => ['PhD student for (months)', false],
-    'groupMembers'         => ['Group members', false],
-    'recommendations'      => ['Researchers recommended', false],
-];
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -64,7 +37,7 @@ if (empty($_POST) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
 }
 // only this website's own pages may send the form
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origin !== '' && parse_url($origin, PHP_URL_HOST) !== ($_SERVER['HTTP_HOST'] ?? '')) {
+if ($origin !== '' && parse_url($origin, PHP_URL_HOST) !== parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) {
     reply(403, ['ok' => false, 'error' => 'Use the form on the open calls page.']);
 }
 // hidden field that people never see: a bot filled it in, so accept quietly and drop it
@@ -151,7 +124,7 @@ $ref = 'NZII-EOI-' . date('Ymd-His') . '-' . strtoupper(bin2hex(random_bytes(2))
 $received = date('j F Y, H:i') . ' IST';
 
 // the spreadsheet of every EOI so far (one row each, columns as the form's questions); opens in Excel and goes with each email
-$sheet = STORE . '/NZII-EOI-submissions.csv';
+$sheet = SHEET;
 $sheetData = null;
 $cell = fn (string $v): string => preg_match('/^[=+\-@\t\r]/', $v) ? "'" . $v : $v;   // so Excel never runs a cell as a formula
 $sh = @fopen($sheet, 'c+');
@@ -170,24 +143,48 @@ if ($sh && flock($sh, LOCK_EX)) {
     @chmod($sheet, 0660);
 }
 
-// the email to NZII
-$lines =["Expression of interest received from the NZII website.", '', "Reference: $ref", "Received: $received", ''];
-foreach (FIELDS as $key => [$label]) {
+// the email to NZII: a short notice (who applied, for which call); every answer is in the sheet and on the submissions page
+const EMAIL_FIELDS = ['callTitle', 'name', 'designation', 'institution', 'email'];
+$cvNames = implode(', ', array_column($files, 'name'));
+$lines = ['New expression of interest from the NZII website.', '', "Reference: $ref", "Received: $received", ''];
+foreach (EMAIL_FIELDS as $key) {
     if ($answers[$key] === '') continue;
-    $lines[] = "$label:";
-    $lines[] = $answers[$key];
-    $lines[] = '';
+    $lines[] = ($key === 'callTitle' ? 'Call' : FIELDS[$key][0]) . ': ' . oneLine($answers[$key]);
 }
-$lines[] = 'Declaration: accepted';
-$lines[] = 'Attached: ' . implode(', ', array_column($files, 'name'));
+$lines[] = '';
+$lines[] = 'Attached: ' . $cvNames;
 if ($sheetData !== null) $lines[] = 'Also attached: NZII-EOI-submissions.csv, every EOI received so far (opens in Excel).';
 $lines[] = '';
+$lines[] = 'All the answers of every EOI: ' . SUBMISSIONS_PAGE;
 $lines[] = 'Reply to this email to write to the applicant.';
-$body = implode("\n", $lines);
+$text = implode("\n", $lines);
+
+$h = fn (string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$rows = '';
+foreach (EMAIL_FIELDS as $key) {
+    $label = FIELDS[$key][0] === 'Call title' ? 'Call' : FIELDS[$key][0];
+    if ($answers[$key] === '') continue;
+    $rows .= '<tr><td style="padding:10px 14px;border-top:1px solid #e3e6e8;color:#5b6670;font-size:13px;vertical-align:top;width:34%">' . $h($label) . '</td>'
+        . '<td style="padding:10px 14px;border-top:1px solid #e3e6e8;color:#1f2d45;font-size:14px;vertical-align:top">' . nl2br($h($answers[$key])) . '</td></tr>';
+}
+$html = '<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f5f4ef">'
+    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f4ef"><tr><td align="center" style="padding:24px 12px">'
+    . '<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#ffffff;border:1px solid #e3e6e8;border-radius:8px;font-family:Arial,Helvetica,sans-serif">'
+    . '<tr><td style="padding:22px 24px 6px;color:#2f7466;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase">Net Zero India Initiative · Open calls</td></tr>'
+    . '<tr><td style="padding:0 24px 4px;color:#1f2d45;font-size:22px;font-weight:bold">New expression of interest</td></tr>'
+    . '<tr><td style="padding:0 24px 18px;color:#5b6670;font-size:14px">' . $h($answers['name']) . ', ' . $h($answers['institution']) . '<br>'
+    . 'Reference <b style="color:#1f2d45">' . $h($ref) . '</b> · ' . $h($received) . '</td></tr>'
+    . '<tr><td style="padding:0 10px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $rows . '</table></td></tr>'
+    . '<tr><td style="padding:18px 24px 4px;color:#5b6670;font-size:13px">Attached: ' . $h($cvNames)
+    . ($sheetData !== null ? '<br>Also attached: NZII-EOI-submissions.csv, every EOI received so far (opens in Excel).' : '') . '</td></tr>'
+    . '<tr><td style="padding:16px 24px 8px"><a href="' . $h(SUBMISSIONS_PAGE) . '" style="display:inline-block;background:#2f7466;color:#ffffff;text-decoration:none;font-size:14px;font-weight:bold;padding:11px 18px;border-radius:6px">See all the answers</a></td></tr>'
+    . '<tr><td style="padding:8px 24px 22px;color:#8a949c;font-size:12px">Reply to this email to write to the applicant.</td></tr>'
+    . '</table></td></tr></table></body></html>';
 
 $callNo = preg_replace('/[^0-9A-Za-z-]/', '', $answers['call']);
 $subject = 'NZII EOI: ' . oneLine($answers['name']) . ', ' . oneLine($answers['institution']) . ' (' . ($answers['callTitle'] !== '' ? oneLine($answers['callTitle']) : $callNo) . ')';
 $boundary = 'nzii-' . bin2hex(random_bytes(12));
+$alt = 'nzii-alt-' . bin2hex(random_bytes(12));
 
 $headers = [
     'MIME-Version: 1.0',
@@ -196,8 +193,10 @@ $headers = [
 ];
 if (FROM !== '') $headers[] = 'From: NZII website <' . FROM . '>';
 
-$msg = "--$boundary\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
-    . chunk_split(base64_encode($body));
+$msg = "--$boundary\r\nContent-Type: multipart/alternative; boundary=\"$alt\"\r\n\r\n"
+    . "--$alt\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($text))
+    . "--$alt\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html))
+    . "--$alt--\r\n";
 foreach ($files as $file) {
     $msg .= "--$boundary\r\nContent-Type: application/pdf; name=\"{$file['name']}\"\r\n"
         . "Content-Disposition: attachment; filename=\"{$file['name']}\"\r\nContent-Transfer-Encoding: base64\r\n\r\n"
@@ -216,6 +215,7 @@ $sent = mail(TO, mb_encode_mimeheader($subject, 'UTF-8'), $msg, implode("\r\n", 
 $stored = false;
 $dir = STORE . '/' . $ref;
 if (@mkdir($dir, 0770, true)) {
+    @chmod($dir, 02770);   // the site's group (the NZII server login included) can manage the copies
     $stored = file_put_contents($dir . '/answers.json', json_encode(
         ['reference' => $ref, 'received' => $received, 'emailed' => $sent] + $answers,
         JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
@@ -223,6 +223,7 @@ if (@mkdir($dir, 0770, true)) {
     foreach ($files as $file) {
         $stored = $stored && file_put_contents($dir . '/' . $file['name'], $file['data']) !== false;
     }
+    foreach (glob($dir . '/*') ?: [] as $f) @chmod($f, 0660);
 }
 
 if (!$sent) error_log("NZII EOI $ref: email to " . TO . ' failed' . ($stored ? ', copy kept in ' . $dir : ' and no copy was kept'));

@@ -4,3 +4,8 @@
   php_value post_max_size 24M
   php_value max_file_uploads 10
 </IfModule>
+
+# settings file, not a page
+<Files "eoi-config.php">
+  Require all denied
+</Files>

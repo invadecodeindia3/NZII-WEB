@@ -1,0 +1,2 @@
+# the NZII team page is index.php (the site root only names index.html)
+DirectoryIndex index.php
