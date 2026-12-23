@@ -6,6 +6,7 @@ const LINKS = [
   { to: '/v4/who-we-are', label: 'Who we are' },
   { to: '/v4/research', label: 'Research' },
   { to: '/v4/publications', label: 'Publications' },
+  { to: '/v4/insights', label: 'Insights' },
   { to: '/v4/news-events', label: 'News & Events' },
   { to: '/v4/collaborate', label: 'Collaborate with us' },
   { to: '/v4/contact', label: 'Contact' },

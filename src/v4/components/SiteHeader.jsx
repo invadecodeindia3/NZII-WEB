@@ -19,10 +19,12 @@ const SITE_NAV = [
     ],
   },
   {
-    to: '/v4/research', label: 'Research', id: 'dd-research',
+    // clicking "Research" opens its menu rather than the Research page (NZII, 23 Dec 2026)
+    to: '/v4/research', label: 'Research', id: 'dd-research', menuOnClick: true,
     sections: [
       { to: '/v4/research', label: 'Research' },
       { to: '/v4/publications', label: 'Publications' },
+      { to: '/v4/insights', label: 'Insights' },
     ],
   },
   {
@@ -77,7 +79,23 @@ const Dropdown = ({ item, current }) => {
         if (e.relatedTarget && !ref.current.contains(e.relatedTarget)) setOpen(false);
       }}
     >
-      <Link to={item.to} aria-current={current ? 'page' : undefined}>{item.label}</Link>
+      {item.menuOnClick ? (
+        <Link
+          to={item.to}
+          aria-current={current ? 'page' : undefined}
+          aria-haspopup="true"
+          aria-expanded={open}
+          aria-controls={item.id}
+          onClick={(e) => {
+            // a plain click opens the menu; Ctrl/Cmd-click or a middle click still opens the page in a new tab
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+            e.preventDefault();
+            setOpen((o) => !o);
+          }}
+        >{item.label}</Link>
+      ) : (
+        <Link to={item.to} aria-current={current ? 'page' : undefined}>{item.label}</Link>
+      )}
       <button type="button" className="dd-btn" ref={btn} aria-expanded={open} aria-controls={item.id} onClick={() => setOpen((o) => !o)}>
         <span className="sr-only">{item.label}: show sections</span>
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>

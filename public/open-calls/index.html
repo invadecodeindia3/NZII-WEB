@@ -1008,7 +1008,9 @@ html[data-mode="eco"] .call-hero::before{animation:none}
     </div>
 
     <div class="form-wrap">
-      <form class="apply" id="apply-form" novalidate>
+      <!-- data-endpoint: empty here, so the form is a preview; the IIT Delhi build (npm run build:iitd) sets it to /open-calls/eoi-submit.php -->
+      <form class="apply" id="apply-form" novalidate data-endpoint="">
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="note preview-note" id="preview-note"><span aria-hidden="true">!</span><em style="font-style:normal"><b>Preview only.</b> This form is not connected yet, so submitting it will not send your answers to&nbsp;NZII.</em></p>
         <p class="muted" style="margin:0;font-size:.92rem"><span class="req">*</span> Required. Section D is&nbsp;optional.</p>
         <div class="errbox" id="errbox" role="alert" tabindex="-1" hidden></div>
@@ -1118,12 +1120,12 @@ html[data-mode="eco"] .call-hero::before{animation:none}
   <div class="container page" id="submitted" hidden>
     <div class="confirm">
       <div class="cover">
-        <span class="st s-soon static">Preview only</span>
-        <h1>Your answers were <span class="teal">not sent.</span></h1>
+        <span class="st s-soon static" id="sub-status">Preview only</span>
+        <h1 id="sub-h1">Your answers were <span class="teal">not sent.</span></h1>
         <hr class="rule">
-        <p class="lead">This form is a preview and is not connected yet, so nothing reached NZII. When it is connected, this page will confirm that your EOI was received, and a copy will go to <b id="sub-email"></b>.</p>
+        <p class="lead" id="sub-lead">This form is a preview and is not connected yet, so nothing reached NZII. When it is connected, this page will confirm that your EOI was received, and a copy will go to <b id="sub-email"></b>.</p>
       </div>
-      <div class="panel"><span class="label">Reference (preview)</span><span class="ref" id="sub-ref"></span></div>
+      <div class="panel"><span class="label" id="sub-reflabel">Reference (preview)</span><span class="ref" id="sub-ref"></span></div>
       <section class="section"><h2>What you filled in</h2><dl class="summary" id="sub-summary"></dl></section>
       <section class="section"><h2>What happens next</h2>
         <ol class="next">
@@ -1561,6 +1563,16 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
   /* ---------- EOI form: the questions of NZII's EOI form (10 Dec 2026), sections A to D and the declaration ----------
      Not connected to a submission service yet, so the form says it is a preview and nothing is sent. */
   var form=byId('apply-form'), callBox=byId('f-call');
+  /* Connected (IIT Delhi build): no preview warning, and the confirmation says the EOI was received */
+  var ENDPOINT=form.getAttribute('data-endpoint')||'';
+  if(ENDPOINT){
+    byId('preview-note').style.display='none';
+    titles.submitted='EOI received';
+    var st=byId('sub-status');st.textContent='Received';st.className='st s-open static';
+    byId('sub-h1').innerHTML='Thank you. Your EOI has been <span class="teal">received.</span>';
+    byId('sub-lead').textContent='The NZII team has received your expression of interest, with your CV. Please quote the reference below if you write to us about it.';
+    byId('sub-reflabel').textContent='Reference';
+  }
   function callVal(){return callBox.value}
   function radioVal(n){var x=form.querySelector('input[name="'+n+'"]:checked');return x?x.value:''}
   /* The call: one card per call, from the same data as the call pages */
@@ -1678,15 +1690,40 @@ var FAQS = [ /* From the General Guidelines (Nov 2026) */
       return;
     }
     box.hidden=true;
-    /* Not connected yet: nothing is sent. Connect this to the submission service NZII chooses (for example a Google Form or an IIT Delhi server script). */
     var c=findCall(callVal());
-    lastSubmission={ref:'NZII-R2-C'+c.no+'-'+String(Date.now()).slice(-6)};
+    if(!ENDPOINT){
+      /* Preview (Vercel review copy): nothing is sent */
+      showSubmitted('NZII-R2-C'+c.no+'-'+String(Date.now()).slice(-6),c);
+      return;
+    }
+    /* IIT Delhi server: eoi-submit.php emails the EOI to NZII with the CV attached */
+    var btn=form.querySelector('button[type=submit]'),btnText=btn.textContent;
+    btn.disabled=true;btn.textContent='Sending…';
+    var fd=new FormData(form);
+    fd.delete('cv');[].forEach.call(byId('f-cv').files,function(f){fd.append('cv[]',f,f.name)});
+    fd.set('callTitle','Call '+c.no+': '+c.title);
+    fetch(ENDPOINT,{method:'POST',body:fd,credentials:'same-origin'})
+      .then(function(r){return r.json().catch(function(){return {ok:false}})})
+      .then(function(res){
+        if(!res||!res.ok) throw new Error(res&&res.error||'');
+        try{localStorage.removeItem(KEY)}catch(e){}
+        showSubmitted(res.ref,c);
+      })
+      .catch(function(err){
+        box.innerHTML='<b>Your EOI could not be sent.</b><p style="margin:.4em 0 0">'+esc(err&&err.message||'Please check your connection and try again.')+' If it keeps failing, email it to <a class="link" href="mailto:ashwinim.cstaff@iitd.ac.in">ashwinim.cstaff@iitd.ac.in</a>.</p>';
+        box.hidden=false;
+        var y=box.getBoundingClientRect().top+window.scrollY-140;window.scrollTo({top:y,behavior:'smooth'});box.focus({preventScroll:true});
+      })
+      .then(function(){btn.disabled=false;btn.textContent=btnText});
+  });
+  function showSubmitted(ref,c){
+    lastSubmission={ref:ref};
     byId('sub-ref').textContent=lastSubmission.ref;
-    byId('sub-email').textContent=byId('f-email').value.trim();
+    var em=byId('sub-email');if(em)em.textContent=byId('f-email').value.trim();
     var rows=[['Call','Call '+c.no+': '+c.title],['Type of application',radioVal('appType')],['Name',byId('f-name').value],['Institution',byId('f-org').value],['Researcher hired for',byId('f-months').value+' months'],['PhD exchange',radioVal('phdExchange')+(radioVal('phdExchange')==='Yes'&&byId('f-phdmonths').value?', about '+byId('f-phdmonths').value+' months':'')],['CV / profile',[].map.call(byId('f-cv').files,function(f){return f.name}).join(', ')]];
     byId('sub-summary').innerHTML=rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
     location.hash='submitted';
-  });
+  }
 
   /* ---------- No single words on the last line ---------- */
   function fixWidows(scope){

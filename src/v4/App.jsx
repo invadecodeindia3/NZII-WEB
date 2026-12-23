@@ -15,6 +15,7 @@ import { NewsEventsPage } from './pages/NewsEventsPage';
 import { CollaboratePage } from './pages/CollaboratePage';
 import { DraftPage } from './pages/DraftPage';
 import { PublicationsPage } from './pages/PublicationsPage';
+import { InsightsPage } from './pages/InsightsPage';
 import { GalleryPage } from './pages/GalleryPage';
 import './styles/v4-base.css';
 
@@ -25,8 +26,9 @@ const PAGES = [
   { path: '/v4/home-original', key: 'home', element: <HomePage key="exact" /> },
   { path: '/v4/home-soft', key: 'home', element: <HomePage key="soft" variant="soft" /> },
   { path: '/v4/who-we-are', key: 'who', element: <WhoWeArePage /> },
-  { path: '/v4/research', key: 'draft', element: <DraftPage name="Research" /> },
+  { path: '/v4/research', key: 'draft', element: <DraftPage name="Research" links={[{ to: '/v4/publications', label: 'See our publications' }, { to: '/v4/insights', label: 'Read our insights' }]} /> },
   { path: '/v4/publications', key: 'draft', element: <PublicationsPage /> },
+  { path: '/v4/insights', key: 'draft', element: <InsightsPage /> },
   { path: '/v4/news-events', key: 'news', element: <NewsEventsPage /> },
   { path: '/v4/gallery', key: 'draft', element: <GalleryPage /> },
   { path: '/v4/collaborate', key: 'collab', element: <CollaboratePage /> },
@@ -78,7 +80,8 @@ const AppContent = () => {
         {PAGES.map((p) => (
           <Route key={p.path} path={p.path} element={p.element} />
         ))}
-        {Object.entries(REDIRECTS).map(([from, to]) => (
+        {/* (in the IIT Delhi build "/v4" becomes "/", so "/" → "/" is skipped rather than looping) */}
+        {Object.entries(REDIRECTS).filter(([from, to]) => from !== to).map(([from, to]) => (
           <Route key={from} path={from} element={<Navigate to={to} replace />} />
         ))}
         <Route path="/v4/open-calls" element={<ToOpenCalls />} />

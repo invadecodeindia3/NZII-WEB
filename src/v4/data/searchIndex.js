@@ -17,6 +17,7 @@ const PAGES = [
   { title: 'Funders', text: 'Who we are. Schmidt Sciences, Research Frontier Networks, RFN, Giving Green, Princeton University', to: `${WHO}#funders` },
   { title: 'Research', text: 'Research themes, models, energy, land, employment', to: '/v4/research' },
   { title: 'Publications', text: 'Journal articles, book chapters, reports, conference presentations, datasets, papers', to: '/v4/publications' },
+  { title: 'Insights', text: 'Articles based on NZII research papers, research findings explained', to: '/v4/insights' },
   { title: 'Gallery', text: 'Photos, pictures, videos from NZII workshops, conferences and events', to: '/v4/gallery' },
   { title: 'News & Events', text: 'Workshops, talks, conferences, seminars, announcements', to: '/v4/news-events' },
   { title: 'Collaborate with us', text: 'NZII Research Frontiers Network, open calls, Schmidt Sciences, academic collaborators, expression of interest', to: '/v4/collaborate' },

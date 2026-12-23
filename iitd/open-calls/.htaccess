@@ -1,0 +1,6 @@
+# The EOI form sends up to 20 MB of CV files (see eoi-submit.php); PHP's default limits are smaller.
+<IfModule mod_php.c>
+  php_value upload_max_filesize 21M
+  php_value post_max_size 24M
+  php_value max_file_uploads 10
+</IfModule>

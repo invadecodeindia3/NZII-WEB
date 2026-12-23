@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:iitd": "VITE_V4_ONLY=1 vite build --outDir dist-iitd --emptyOutDir",
     "lint": "oxlint",
     "preview": "vite preview"
   },
