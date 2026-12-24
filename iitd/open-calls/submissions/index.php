@@ -13,6 +13,7 @@ require dirname(__DIR__) . '/eoi-config.php';
 const IDLE_MINUTES = 30;          // signed out after this long without using the page
 const MAX_FAILED = 5;             // wrong passwords allowed per visitor address ...
 const FAILED_WINDOW = 15 * 60;    // ... in this many seconds
+const MIN_PASSWORD = 10;         // characters, for a new password
 
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -47,6 +48,7 @@ $csrf = $_SESSION['csrf'];
 $signedIn = !empty($_SESSION['in']);
 $self = strtok($_SERVER['REQUEST_URI'] ?? '/open-calls/submissions/', '?');
 $message = '';
+$pwMessage = '';
 
 // sign in / sign out
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
@@ -57,6 +59,29 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         session_regenerate_id(true);
         header('Location: ' . $self, true, 303);
         exit;
+    } elseif ($signedIn && isset($_POST['newpw'])) {
+        // change the password: the current one, then the new one twice
+        $hash = is_readable(PASSWORD_FILE) ? trim((string) file_get_contents(PASSWORD_FILE)) : '';
+        $new = (string) $_POST['newpw'];
+        if ($hash === '' || !password_verify((string) ($_POST['currentpw'] ?? ''), $hash)) {
+            $pwMessage = 'The current password is not right.';
+        } elseif (strlen($new) < MIN_PASSWORD) {
+            $pwMessage = 'The new password needs at least ' . MIN_PASSWORD . ' characters.';
+        } elseif ($new !== (string) ($_POST['newpw2'] ?? '')) {
+            $pwMessage = 'The two new passwords are not the same.';
+        } else {
+            // written to a new file, then put in place of the old one, so the password is never half-written
+            $tmp = PASSWORD_FILE . '.' . bin2hex(random_bytes(4));
+            if (@file_put_contents($tmp, password_hash($new, PASSWORD_DEFAULT)) !== false && @chmod($tmp, 0660) && @rename($tmp, PASSWORD_FILE)) {
+                session_regenerate_id(true);
+                $_SESSION['csrf'] = bin2hex(random_bytes(16));
+                $_SESSION['pwChanged'] = true;
+                header('Location: ' . $self, true, 303);
+                exit;
+            }
+            @unlink($tmp);
+            $pwMessage = 'The password could not be saved. Please try again.';
+        }
     } elseif (isset($_POST['password'])) {
         $failFile = STORE . '/.page-failed.json';
         $ipKey = hash('sha256', (string) ($_SERVER['REMOTE_ADDR'] ?? ''));
@@ -100,6 +125,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     }
 }
 if ($signedIn) $_SESSION['seen'] = time();
+$pwChanged = !empty($_SESSION['pwChanged']);
+unset($_SESSION['pwChanged']);
 
 // downloads (signed in only): the sheet, or one CV
 if ($signedIn && isset($_GET['sheet'])) {
@@ -178,6 +205,10 @@ $calls = array_count_values(array_map(fn ($e) => (string) ($e['a']['callTitle'] 
   .login { max-width:380px; margin:10vh auto 0; background:#fff; border:1px solid var(--line); border-radius:10px; padding:28px; }
   label { display:block; font-size:13px; color:var(--muted); margin:16px 0 6px; }
   input[type=password] { width:100%; padding:10px 12px; border:1px solid #cfd5d9; border-radius:6px; font:inherit; }
+  .ok { background:#e8f3ef; color:#1f5c4f; border-radius:6px; padding:10px 14px; font-size:14px; margin:0 0 16px; }
+  .pwbox { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 18px; margin:0 0 18px; max-width:420px; }
+  .pwbox summary { cursor:pointer; font-weight:600; }
+  .pwbox input[type=password] { width:100%; padding:10px 12px; border:1px solid #cfd5d9; border-radius:6px; font:inherit; }
   .msg { background:#fdf0ee; color:#8a2c1d; border-radius:6px; padding:8px 12px; font-size:14px; margin-top:14px; }
   .empty { background:#fff; border:1px dashed var(--line); border-radius:8px; padding:28px; color:var(--muted); text-align:center; }
   @media (max-width:700px) { .card summary { grid-template-columns:1fr; gap:2px; } .when { text-align:left; } td { display:block; border:0; padding:4px 18px; } td:first-child { width:auto; padding-top:10px; } }
@@ -207,6 +238,21 @@ $calls = array_count_values(array_map(fn ($e) => (string) ($e['a']['callTitle'] 
         <button class="btn line" type="submit" name="signout" value="1">Sign out</button>
       </form>
     </div>
+    <?php if ($pwChanged): ?><div class="ok">The password has been changed. Use the new one from now on.</div><?php endif; ?>
+    <details class="pwbox"<?= $pwMessage !== '' ? ' open' : '' ?>>
+      <summary>Change password</summary>
+      <form method="post" action="<?= h($self) ?>">
+        <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
+        <label for="cpw">Current password</label>
+        <input id="cpw" type="password" name="currentpw" autocomplete="current-password" required>
+        <label for="npw">New password (at least <?= MIN_PASSWORD ?> characters)</label>
+        <input id="npw" type="password" name="newpw" autocomplete="new-password" minlength="<?= MIN_PASSWORD ?>" required>
+        <label for="npw2">New password again</label>
+        <input id="npw2" type="password" name="newpw2" autocomplete="new-password" minlength="<?= MIN_PASSWORD ?>" required>
+        <?php if ($pwMessage !== ''): ?><div class="msg"><?= h($pwMessage) ?></div><?php endif; ?>
+        <p style="margin:16px 0 0"><button class="btn" type="submit">Save new password</button></p>
+      </form>
+    </details>
     <?php if (count($calls) > 1): ?>
       <div class="counts"><?php foreach ($calls as $call => $n): ?><span class="count"><b><?= (int) $n ?></b> · <?= h($call) ?></span><?php endforeach; ?></div>
     <?php endif; ?>
