@@ -1,5 +1,6 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
+import { DocumentIcon, EarthGlobeIcon, FolderIcon } from "@sanity/icons";
 import { schemaTypes } from "./schemaTypes";
 import { V4_PAGES, v4SchemaTypes } from "./schemaTypes/v4";
 
@@ -19,6 +20,7 @@ const pageItem = (S, id) => {
   const p = V4_PAGES.find((x) => x.id === id);
   return S.listItem()
     .title(p.title)
+    .icon(id === "site" ? EarthGlobeIcon : DocumentIcon)
     .id(p.documentId)
     .schemaType(p.type)
     .child(S.document().schemaType(p.type).documentId(p.documentId).title(p.title));
@@ -37,14 +39,16 @@ export default defineConfig({
     structureTool({
       structure: (S) =>
         S.list()
+          .id("website")
           .title("Website")
           .items([
             ...GROUPS.map(([a, ids]) =>
               ids
                 ? S.listItem()
                     .title(a)
-                    .id(`group-${a}`)
-                    .child(S.list().title(a).items(ids.map((id) => pageItem(S, id))))
+                    .icon(FolderIcon)
+                    .id(`group-${a.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`)
+                    .child(S.list().id(`group-${a.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-list`).title(a).items(ids.map((id) => pageItem(S, id))))
                 : pageItem(S, a),
             ),
             S.divider(),
@@ -54,6 +58,7 @@ export default defineConfig({
               .id("earlier-website")
               .child(
                 S.list()
+                  .id("earlier-website-list")
                   .title("Earlier website (not used now)")
                   .items(S.documentTypeListItems().filter((i) => !v4Types.has(i.getId()))),
               ),

@@ -80,7 +80,7 @@ const field = (f) => {
     case 'rich':
       return { ...base, ...richText };
     case 'object':
-      return { ...base, type: 'object', options: { collapsible: true, collapsed: true }, fields: f.fields.map(field) };
+      return { ...base, type: 'object', options: { collapsible: true, collapsed: false }, fields: f.fields.map(field) };
     case 'array':
       if (f.of.type === 'object') {
         const fields = f.of.fields.map(field);
@@ -106,7 +106,8 @@ export const v4SchemaTypes = V4_DOCS.map((d) => ({
   title: d.title,
   type: 'document',
   // each section of the page is a tab along the top of the document, in the page's order
-  groups: d.fields.map((f, i) => ({ name: f.name, title: f.title, default: i === 0 })),
+  // it opens on the first section of the page itself (the browser tab title is rarely what one comes to change)
+  groups: d.fields.map((f) => ({ name: f.name, title: f.title, default: f.name === (d.fields.find((x) => x.name !== 'page') || d.fields[0]).name })),
   fields: d.fields.map((f) => {
     const out = field(f);
     out.group = f.name;
