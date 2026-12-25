@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { UPCOMING, upcomingActive } from '../data/upcoming';
-import { OPEN_CALLS_DATA as O } from '../data/openCalls';
-import { SHARED_CALLS } from '../data/sharedCalls';
+import { useCms } from '../cms/cms';
+import { useUpcoming } from '../cms/lists';
+import { useOpenCalls } from '../cms/openCalls';
 import '../styles/open-calls-pill.css';
 
 // the online EOI form on the Open Calls site
@@ -28,7 +28,10 @@ export const OpenCallsPopup = ({ heroSelector, smart = false }) => {
   const [tucked, setTucked] = useState(false); // smart: stepped aside
   const [flyerOpen, setFlyerOpen] = useState(false);
   const flyerDlg = useRef(null);
-  const ws = upcomingActive();
+  const { t: tx } = useCms();
+  const { OPEN_CALLS_DATA: O } = useOpenCalls();
+  const UPCOMING = useUpcoming();
+  const ws = UPCOMING.active;
   const fold = useRef(0);
   const foldSoon = (ms) => {
     clearTimeout(fold.current);
@@ -109,13 +112,13 @@ export const OpenCallsPopup = ({ heroSelector, smart = false }) => {
   // the Winter School flyer, full size, over the page
   const flyer = ws && createPortal(
     <div className="v4-shell v4-p-home">
-      <dialog ref={flyerDlg} className="ws-flyer" aria-label={`${UPCOMING.name} flyer`} onClose={() => setFlyerOpen(false)} onClick={(e) => { if (e.target === e.currentTarget) setFlyerOpen(false); }}>
+      <dialog ref={flyerDlg} className="ws-flyer" aria-label={`${UPCOMING.name} ${tx('site.popup.flyerWord', 'flyer')}`} onClose={() => setFlyerOpen(false)} onClick={(e) => { if (e.target === e.currentTarget) setFlyerOpen(false); }}>
         <div className="ws-flyer-in">
-          <img src={UPCOMING.flyer} width="1400" height="2027" alt={`Flyer: ${UPCOMING.title}, ${UPCOMING.when}, ${UPCOMING.where}. Organised by the School of Public Policy, IIT Delhi, funded by Schmidt Sciences.`} />
+          <img src={UPCOMING.flyer} width={UPCOMING.flyerW} height={UPCOMING.flyerH} alt={UPCOMING.flyerAlt} />
           <div className="ws-flyer-bar">
             <span>{UPCOMING.status}</span>
-            <a href={UPCOMING.pdf} target="_blank" rel="noopener" download>Download the flyer (PDF)</a>
-            <button type="button" onClick={() => setFlyerOpen(false)}>Close</button>
+            <a href={UPCOMING.pdf} target="_blank" rel="noopener" download>{tx('site.popup.downloadFlyer', 'Download the flyer (PDF)')}</a>
+            <button type="button" onClick={() => setFlyerOpen(false)}>{tx('site.popup.close', 'Close')}</button>
           </div>
         </div>
       </dialog>
@@ -136,9 +139,9 @@ export const OpenCallsPopup = ({ heroSelector, smart = false }) => {
   const closing = days !== null && days <= 14;
   const site = O.site;
   const dateText = last
-    ? `Last date: ${last.getDate()} ${MONTHS[last.getMonth()]} ${last.getFullYear()}` +
-      (closing ? (days === 0 ? ' (today)' : ` (${days}${days === 1 ? ' day' : ' days'} left)`) : '')
-    : 'Last date to be confirmed';
+    ? `${tx('site.popup.lastDate', 'Last date:')} ${last.getDate()} ${MONTHS[last.getMonth()]} ${last.getFullYear()}` +
+      (closing ? (days === 0 ? ` ${tx('site.popup.today', '(today)')}` : ` (${days} ${days === 1 ? tx('site.popup.dayLeft', 'day left') : tx('site.popup.daysLeft', 'days left')})`) : '')
+    : tx('site.popup.lastDateTbc', 'Last date to be confirmed');
 
   if (smart && !expanded) {
     return (
@@ -151,9 +154,9 @@ export const OpenCallsPopup = ({ heroSelector, smart = false }) => {
           aria-expanded="false"
           onClick={() => setExpanded(true)}
         >
-          <span className="oc-live">{closing ? 'Closing soon' : 'Live'}</span>
-          <b>Open calls{ws && <span className="oc-pill-ws"> · {UPCOMING.name}</span>}</b>
-          <span className="oc-pill-go">{ws ? 'See' : 'Collaborate'} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+          <span className="oc-live">{closing ? tx('site.popup.closingSoon', 'Closing soon') : tx('site.popup.live', 'Live')}</span>
+          <b>{tx('site.popup.openCalls', 'Open calls')}{ws && <span className="oc-pill-ws"> · {UPCOMING.name}</span>}</b>
+          <span className="oc-pill-go">{ws ? tx('site.popup.pillSee', 'See') : tx('site.popup.pillCollaborate', 'Collaborate')} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
         </button>
       </aside>
       </>
@@ -180,11 +183,11 @@ export const OpenCallsPopup = ({ heroSelector, smart = false }) => {
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
       <span className="oc-pop-top">
-        <span className="oc-live">{closing ? 'Closing soon' : 'Live'}</span>
-        <span>Open calls</span>
+        <span className="oc-live">{closing ? tx('site.popup.closingSoon', 'Closing soon') : tx('site.popup.live', 'Live')}</span>
+        <span>{tx('site.popup.openCalls', 'Open calls')}</span>
       </span>
-      <b className="oc-pop-t">Collaborate with us</b>
-      <span className="oc-pop-m">Professors and research groups are invited to {EOI_FORM ? <a href={EOI_FORM} target="_blank" rel="noopener">express interest<span className="sr-only"> (EOI form, opens in a new tab)</span></a> : 'express interest'} in:</span>
+      <b className="oc-pop-t">{tx('site.popup.title', 'Collaborate with us')}</b>
+      <span className="oc-pop-m">{tx('site.popup.textBefore', 'Professors and research groups are invited to')} <a href={EOI_FORM} target="_blank" rel="noopener">{tx('site.popup.textLink', 'express interest')}<span className="sr-only"> (EOI form, opens in a new tab)</span></a> {tx('site.popup.textAfter', 'in:')}</span>
       <ul className="oc-pop-list">
         {open.slice(0, 3).map((t) => (
           <li key={t.id}>
@@ -193,25 +196,25 @@ export const OpenCallsPopup = ({ heroSelector, smart = false }) => {
             </a>
           </li>
         ))}
-        {n > 3 && <li>and {n - 3} more</li>}
+        {n > 3 && <li>{tx('site.popup.and', 'and')} {n - 3} {tx('site.popup.more', 'more')}</li>}
       </ul>
       <span className="oc-pop-d">{dateText}</span>
       <a className="btn" href={site + (n === 1 ? `#call-${open[0].id}` : '#all-calls')} target="_blank" rel="noopener">
-        Explore the themes <span className="ar" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
+        {tx('site.popup.button', 'Explore the themes')} <span className="ar" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
       </a>
       {ws && (
         <div className="oc-ws">
-          <button type="button" className="oc-ws-flyer" onClick={() => setFlyerOpen(true)} aria-label={`Open the ${UPCOMING.name} flyer`}>
+          <button type="button" className="oc-ws-flyer" onClick={() => setFlyerOpen(true)} aria-label={`${UPCOMING.name}: ${tx('site.popup.viewFlyer', 'View flyer')}`}>
             <img src={UPCOMING.flyerSm} width="560" height="811" alt="" />
           </button>
           <div className="oc-ws-txt">
-            <span className="oc-ws-tag">Upcoming event</span>
+            <span className="oc-ws-tag">{tx('site.highlights.upcomingLabel', 'Upcoming event')}</span>
             <b>{UPCOMING.name}</b>
             <span className="oc-ws-sub">{UPCOMING.subtitle}</span>
             <span className="oc-pop-d">{UPCOMING.when} · {UPCOMING.where}</span>
             <span className="oc-ws-links">
-              <button type="button" onClick={() => setFlyerOpen(true)}>View flyer</button>
-              <Link to={UPCOMING.to}>Read more <span aria-hidden="true">→</span></Link>
+              <button type="button" onClick={() => setFlyerOpen(true)}>{tx('site.popup.viewFlyer', 'View flyer')}</button>
+              <Link to={UPCOMING.to}>{tx('site.popup.readMore', 'Read more')} <span aria-hidden="true">→</span></Link>
             </span>
           </div>
         </div>

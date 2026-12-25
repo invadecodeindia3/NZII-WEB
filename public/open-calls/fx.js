@@ -1,7 +1,8 @@
 /* Motion layer for the Open Calls microsite. Adds nothing to the content and changes none of the page's own
    behaviour: it marks existing elements so fx.css can bring them in as they are reached, and keeps a few
    content-linked effects in step with the scroll. If this script does not run, the page is simply still. */
-(function () {
+// starts once the page's script has drawn the content (which waits for Sanity: see cms.js)
+(window.NZII_CMS_READY || Promise.resolve()).then(function () {
   var root = document.documentElement;
   if (!('IntersectionObserver' in window) || !('MutationObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -515,4 +516,4 @@
 
   tag();
   kick();
-})();
+});

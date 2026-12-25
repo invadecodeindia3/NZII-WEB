@@ -4,6 +4,7 @@
  * along each, towards NZII. Decorative: the collaborators are named in full further down the page.
  */
 import React from 'react';
+import { useCms } from '../cms/cms';
 
 const W = 420;
 const H = 400;
@@ -13,6 +14,7 @@ const RY = 144;
 const RINGS = ['var(--coral)', 'var(--teal)', 'var(--lime)', 'var(--pink)'];
 
 export const CollabNetwork = ({ people }) => {
+  const { t } = useCms();
   // the collaborators take every place but the top right, which is left open
   const slots = people.length + 1;
   const open = 1;
@@ -54,15 +56,15 @@ export const CollabNetwork = ({ people }) => {
               <circle className="cn-you-halo" cx={n.x} cy={n.y} r="31.5" />
               <circle className="cn-you" cx={n.x} cy={n.y} r="27" />
               <path d={`M${n.x - 9} ${n.y}h18M${n.x} ${n.y - 9}v18`} />
-              <text x={n.x} y={n.y + 50} textAnchor="middle">You?</text>
+              <text x={n.x} y={n.y + 50} textAnchor="middle">{t('collaborate.network.you', 'You?')}</text>
             </g>
           ),
         )}
         <g className="cn-core">
           <circle className="halo" cx={C.x} cy={C.y} r="58" />
           <circle cx={C.x} cy={C.y} r="44" />
-          <text x={C.x} y={C.y + 1} textAnchor="middle">NZII</text>
-          <text className="sub" x={C.x} y={C.y + 17} textAnchor="middle">IIT DELHI</text>
+          <text x={C.x} y={C.y + 1} textAnchor="middle">{t('collaborate.network.centre', 'NZII')}</text>
+          <text className="sub" x={C.x} y={C.y + 17} textAnchor="middle">{t('collaborate.network.centreSub', 'IIT DELHI')}</text>
         </g>
       </svg>
     </figure>

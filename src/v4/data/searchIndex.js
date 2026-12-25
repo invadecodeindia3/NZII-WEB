@@ -1,13 +1,12 @@
 // Everything the site search looks through: pages and their sections, people, news and events, and the open
-// calls. People, calls and news come from their own data files, so the search follows them.
-import { ADMIN, COLLABORATORS, CORE_PARTNERS, OPEN_CALLS, OPEN_CALLS_SITE, PAST, PIS, RESEARCHERS, personId } from './people';
-import { NEWS } from './news';
-import { PUBLICATIONS, PUB_TYPES } from './publications';
+// calls. People, calls, publications and news come from their lists (Sanity's, or the code's), so the search
+// follows them: SiteSearch builds the index with buildIndex() from the same hooks the pages use.
+import { OPEN_CALLS_SITE, personId } from './people';
 
 const WHO = '/v4/who-we-are';
 const person = (p, role, to) => ({ type: 'People', title: p.name, text: role || p.role || '', to });
 
-const PAGES = [
+export const SEARCH_PAGES = [
   { title: 'Home', text: 'What will it take for India to reach net zero? Envisioning development-enhancing net-zero pathways for India. 2070 emissions pathways', to: '/v4' },
   { title: 'Who we are', text: 'The people behind the Net Zero India Initiative. School of Public Policy, IIT Delhi', to: WHO },
   { title: 'About NZII', text: 'Who we are. Principles: rigorous, independent, collaborative, open', to: `${WHO}#about-nzii` },
@@ -27,19 +26,20 @@ const PAGES = [
   { title: 'Open Calls: EOI form', text: 'Expression of interest form, EOI questions, application form, fill in online, submit, express interest', to: `${OPEN_CALLS_SITE}#apply`, ext: true },
   { title: 'Open Calls: FAQs', text: 'Frequently asked questions, eligibility, funding, selection', to: `${OPEN_CALLS_SITE}#faqs`, ext: true },
   { title: 'Open Calls: general guidelines', text: 'NZII Research Frontiers Network, who can apply, what NZII funds, expression of interest, EOI, process and timeline, open topic', to: `${OPEN_CALLS_SITE}#guidelines`, ext: true },
-].map((p) => ({ type: 'Page', ...p }));
+];
 
-export const SEARCH_INDEX = [
-  ...PAGES,
+export const buildIndex = ({ PAGES = SEARCH_PAGES, OPEN_CALLS, PUBLICATIONS, PUB_TYPES, NEWS, PIS, RESEARCHERS, ADMIN, CORE_PARTNERS, COLLABORATORS, PAST }) => [
+  ...PAGES.map((p) => ({ type: 'Page', ...p, ext: p.ext || /^\/open-calls/.test(p.to) })),
   ...OPEN_CALLS.calls.map((c) => ({ type: 'Open call', title: c.title, text: `Call ${c.no} · ${c.theme} · ${OPEN_CALLS.round} · stay ${c.stay}`, to: `${OPEN_CALLS_SITE}#call-${c.id}`, ext: true })),
   ...PUBLICATIONS.map((p) => ({ type: 'Publication', title: p.title, text: `${PUB_TYPES.find((t) => t.key === p.type).one} · ${p.venue}${p.date ? ' · ' + p.date : ''}${p.authors ? ' · ' + p.authors : ''}`, to: p.link || '/v4/publications', ext: !!p.link })),
-  ...NEWS.map((n) => ({ type: 'News & Events', title: n.title, text: `${n.meta}. ${n.text}`, to: `/v4/news-events#${n.id}` })),
+  // a news item: its card's place and line, and its summary
+  ...NEWS.map((n) => ({ type: 'News & Events', title: n.title, text: `${n.meta}. ${n.summary || n.text || ''}`, to: `/v4/news-events#${n.id}` })),
   ...PIS.map((p) => person(p, 'Principal Investigator, IIT Delhi', `${WHO}#${personId(p.name)}`)),
   ...RESEARCHERS.filter((p) => !p.alsoPi).map((p) => person(p, `${p.role}, IIT Delhi`, `${WHO}#${personId(p.name)}`)),
   ...ADMIN.map((p) => person(p, `${p.role}, IIT Delhi`, `${WHO}#${personId(p.name)}`)),
   ...CORE_PARTNERS.flatMap((org) => [
     { type: 'Partner', title: org.name, text: org.desc, to: `${WHO}#partner-teams` },
-    ...org.team.map((p) => person(p, `${p.role ? p.role + ', ' : ''}${org.shortName || org.name}`, `${WHO}#${personId(p.name)}`)),
+    ...(org.team || []).map((p) => person(p, `${p.role ? p.role + ', ' : ''}${org.shortName || org.name}`, `${WHO}#${personId(p.name)}`)),
   ]),
   ...COLLABORATORS.map((p) => person(p, `Collaborator · ${p.role}`, `${WHO}#partners-and-collaborators`)),
   ...PAST.map((p) => person(p, `Past · ${p.role}`, `${WHO}#iitd-team`)),
@@ -48,12 +48,12 @@ export const SEARCH_INDEX = [
 const fold = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '');
 
 /** Every word typed must appear; a match in the title counts for more than one in the text. */
-export const search = (query, limit = 12) => {
+export const search = (index, query, limit = 12) => {
   const words = fold(query).split(/[^a-z0-9]+/).filter(Boolean);
   if (!words.length) return [];
-  return SEARCH_INDEX.map((item, i) => {
+  return index.map((item, i) => {
     const title = fold(item.title);
-    const all = `${title} ${fold(item.text)} ${fold(item.type)}`;
+    const all = `${title} ${fold(item.text || '')} ${fold(item.type)}`;
     if (!words.every((w) => all.includes(w))) return null;
     const score = words.reduce((n, w) => n + (title.startsWith(w) ? 6 : title.includes(w) ? 4 : 1), 0);
     return { item, score, i };

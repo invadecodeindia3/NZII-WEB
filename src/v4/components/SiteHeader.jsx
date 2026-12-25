@@ -6,36 +6,38 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useGame } from '../../context/GameContext';
 import { SiteSearch } from './SiteSearch';
+import { useCms } from '../cms/cms';
 
-const SITE_NAV = [
-  { to: '/v4', label: 'Home' },
+// the menu, with its words from Sanity (Site → Menu)
+const siteNav = (t) => [
+  { to: '/v4', label: t('site.menu.home', 'Home') },
   {
-    to: '/v4/who-we-are', label: 'Who we are', id: 'dd-who',
+    to: '/v4/who-we-are', label: t('site.menu.whoWeAre', 'Who we are'), id: 'dd-who',
     sections: [
-      { to: '/v4/who-we-are#about-nzii', label: 'About NZII' },
-      { to: '/v4/who-we-are#iit-delhi-team', label: 'NZII team' },
-      { to: '/v4/who-we-are#partners-and-collaborators', label: 'Collaborators' },
-      { to: '/v4/who-we-are#funders', label: 'Funders' },
+      { to: '/v4/who-we-are#about-nzii', label: t('site.menu.whoWeAreAbout', 'About NZII') },
+      { to: '/v4/who-we-are#iit-delhi-team', label: t('site.menu.whoWeAreTeam', 'NZII team') },
+      { to: '/v4/who-we-are#partners-and-collaborators', label: t('site.menu.whoWeAreCollaborators', 'Collaborators') },
+      { to: '/v4/who-we-are#funders', label: t('site.menu.whoWeAreFunders', 'Funders') },
     ],
   },
   {
     // clicking "Research" opens its menu rather than the Research page (NZII, 23 Dec 2026)
-    to: '/v4/research', label: 'Research', id: 'dd-research', menuOnClick: true,
+    to: '/v4/research', label: t('site.menu.research', 'Research'), id: 'dd-research', menuOnClick: true,
     sections: [
-      { to: '/v4/research', label: 'Research' },
-      { to: '/v4/publications', label: 'Publications' },
-      { to: '/v4/insights', label: 'Insights' },
+      { to: '/v4/research', label: t('site.menu.researchResearch', 'Research') },
+      { to: '/v4/publications', label: t('site.menu.researchPublications', 'Publications') },
+      { to: '/v4/insights', label: t('site.menu.researchInsights', 'Insights') },
     ],
   },
   {
-    to: '/v4/news-events', label: 'News & Events', id: 'dd-news',
+    to: '/v4/news-events', label: t('site.menu.news', 'News & Events'), id: 'dd-news',
     sections: [
-      { to: '/v4/news-events', label: 'News & Events' },
-      { to: '/v4/gallery', label: 'Gallery' },
+      { to: '/v4/news-events', label: t('site.menu.newsNews', 'News & Events') },
+      { to: '/v4/gallery', label: t('site.menu.newsGallery', 'Gallery') },
     ],
   },
-  { to: '/v4/collaborate', label: 'Collaborate with us' },
-  { to: '/v4/contact', label: 'Contact' },
+  { to: '/v4/collaborate', label: t('site.menu.collaborate', 'Collaborate with us') },
+  { to: '/v4/contact', label: t('site.menu.contact', 'Contact') },
 ];
 
 // Open Calls microsite tabs: each is a view of the same page, chosen by the address (#themes, #apply, …).
@@ -116,6 +118,8 @@ const MODES = [
 
 export const SiteHeader = ({ microsite = false }) => {
   const { displayMode, changeDisplayMode } = useGame();
+  const { t, img } = useCms();
+  const SITE_NAV = siteNav(t);
   const { pathname, hash } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -153,10 +157,12 @@ export const SiteHeader = ({ microsite = false }) => {
   const ocSec = ocView.startsWith('theme-') ? 'themes' : ocView === 'sent' ? 'eoi' : ocView;
   const ocKnown = OC_NAV.some((n) => n.sec === ocSec) ? ocSec : 'home';
 
+  const logoL = img('site.header.logo', '/assets/logos/nzii-logo-colour.svg', 'Net Zero India Initiative');
+  const logoD = img('site.header.logoDark', '/assets/logos/nzii-logo-pale-yellow.svg', 'Net Zero India Initiative');
   const logo = (
     <>
-      <img className="logo-l" alt="Net Zero India Initiative" src="/assets/logos/nzii-logo-colour.svg" width="1497" height="692" />
-      <img className="logo-d" alt="Net Zero India Initiative" src="/assets/logos/nzii-logo-pale-yellow.svg" width="1497" height="692" />
+      <img className="logo-l" alt={logoL.alt} src={logoL.src} width="1497" height="692" />
+      <img className="logo-d" alt={logoD.alt} src={logoD.src} width="1497" height="692" />
     </>
   );
 
@@ -174,7 +180,7 @@ export const SiteHeader = ({ microsite = false }) => {
               {OC_NAV.map((n) => (
                 <a key={n.sec} href={`#${n.sec}`} data-sec={n.sec} className={n.cta ? 'nav-cta' : undefined} aria-current={ocKnown === n.sec ? 'page' : undefined}>{n.label}</a>
               ))}
-              <Link to="/v4">NZII website</Link>
+              <Link to="/v4">{t('site.menu.backToSite', 'NZII website')}</Link>
             </nav>
           ) : (
             <nav className="main-nav" aria-label="Main navigation">
@@ -231,7 +237,7 @@ export const SiteHeader = ({ microsite = false }) => {
             {OC_NAV.map((n) => (
               <a key={n.sec} href={`#${n.sec}`} data-sec={n.sec} aria-current={ocKnown === n.sec ? 'page' : undefined}>{n.label}<Chevron /></a>
             ))}
-            <Link to="/v4">NZII website<Chevron /></Link>
+            <Link to="/v4">{t('site.menu.backToSite', 'NZII website')}<Chevron /></Link>
           </>
         ) : (
           SITE_NAV.map((item) => (

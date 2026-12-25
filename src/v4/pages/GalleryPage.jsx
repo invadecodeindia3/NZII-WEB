@@ -7,8 +7,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { usePageTitle, usePrototypeBehaviours } from '../hooks/usePrototypeBehaviours';
 import { useDraftMotion } from '../hooks/pageMotions';
 import { goToAnchor } from '../utils/dom';
-import { GALLERY } from '../data/gallery';
-import { GALLERY_FOCUS, GALLERY_WHOLE } from '../data/galleryFocus';
+import { useCms } from '../cms/cms';
+import { useGallery } from '../cms/lists';
 import '../styles/draft.css';
 import '../styles/gallery.css';
 
@@ -22,9 +22,11 @@ export const GalleryPage = () => {
   const dlg = useRef(null);
   usePrototypeBehaviours(root);
   useDraftMotion(root);
-  usePageTitle('Gallery | Net Zero India Initiative');
+  const { t } = useCms();
+  const GALLERY = useGallery();
+  usePageTitle(t('gallery.page.browserTitle', 'Gallery | Net Zero India Initiative'));
   const { hash, key } = useLocation();
-  const photos = useMemo(() => GALLERY.flatMap((g) => g.items.filter((it) => !it.video).map((it) => ({ ...it, event: g }))), []);
+  const photos = useMemo(() => GALLERY.flatMap((g) => g.items.filter((it) => !it.video).map((it) => ({ ...it, event: g }))), [GALLERY]);
   const [at, setAt] = useState(-1);
   const [open, setOpen] = useState({});
   const nPhotos = GALLERY.reduce((n, g) => n + g.items.filter((i) => !i.video).length, 0);
@@ -51,10 +53,10 @@ export const GalleryPage = () => {
       <div className="container page">
         <section className="hero" id="overview">
           <div className="hero-text">
-            <h1>Gallery</h1>
+            <h1>{t('gallery.hero.title', 'Gallery')}</h1>
             <hr className="rule" />
-            <p className="lead">Photographs and videos from NZII workshops, conferences and events.</p>
-            <p className="gal-count">{nPhotos} photos · {nVideos} videos · {GALLERY.length} events</p>
+            <p className="lead">{t('gallery.hero.lead', 'Photographs and videos from NZII workshops, conferences and events.')}</p>
+            <p className="gal-count">{nPhotos} {t('gallery.labels.photos', 'photos')} · {nVideos} {t('gallery.labels.videos', 'videos')} · {GALLERY.length} {t('gallery.labels.events', 'events')}</p>
           </div>
         </section>
 
@@ -77,19 +79,19 @@ export const GalleryPage = () => {
                 <p className="gal-meta">{g.meta}</p>
                 <h2 id={`${g.id}-h`}>{g.title}</h2>
               </div>
-              {g.news && <Link className="gal-news" to={`/v4/news-events#${g.news}`}>Read the news <span aria-hidden="true">→</span></Link>}
+              {g.news && <Link className="gal-news" to={`/v4/news-events#${g.news}`}>{t('gallery.labels.readNews', 'Read the news')} <span aria-hidden="true">→</span></Link>}
             </header>
             <ul className={`gal-grid n-${Math.min(shown.length, 4)}${shown.length >= 4 && (shown.length + 3) % 4 === 0 ? ' lead' : ''}`}>
               {shown.map((it) => (
-                <li key={it.src}>
+                <li key={it.src + (it.video || '')}>
                   {it.video ? (
                     <a className="gal-tile is-video" href={it.video} target="_blank" rel="noopener">
-                      <img src={it.sm} width={it.w} height={it.h} alt={it.alt} loading="lazy" style={GALLERY_FOCUS[it.src] ? { objectPosition: GALLERY_FOCUS[it.src] } : undefined} />
+                      <img src={it.sm} width={it.w} height={it.h} alt={it.alt} loading="lazy" style={it.focus ? { objectPosition: it.focus } : undefined} />
                       <span className="gal-play"><span className="gal-play-ic"><Play /></span>{it.label}<span className="sr-only"> (opens YouTube in a new tab)</span></span>
                     </a>
                   ) : (
-                    <button type="button" className="gal-tile" onClick={() => setAt(photos.findIndex((p) => p.src === it.src))} aria-label={`Open photo: ${it.alt}`}>
-                      <img src={it.sm} width={it.w} height={it.h} alt="" loading="lazy" className={GALLERY_WHOLE.has(it.src) ? 'whole' : undefined} style={GALLERY_FOCUS[it.src] ? { objectPosition: GALLERY_FOCUS[it.src] } : undefined} />
+                    <button type="button" className="gal-tile" onClick={() => setAt(photos.findIndex((p) => p.src === it.src))} aria-label={`${t('gallery.labels.openPhoto', 'Open photo:')} ${it.alt}`}>
+                      <img src={it.sm} width={it.w} height={it.h} alt="" loading="lazy" className={it.whole ? 'whole' : undefined} style={it.focus ? { objectPosition: it.focus } : undefined} />
                     </button>
                   )}
                 </li>
@@ -110,14 +112,14 @@ export const GalleryPage = () => {
                   }
                 }}
               >
-                {open[g.id] ? <>Show fewer photos <span aria-hidden="true">↑</span></> : <>Show all {g.items.length} photos <span aria-hidden="true">↓</span></>}
+                {open[g.id] ? <>{t('gallery.labels.showFewer', 'Show fewer photos')} <span aria-hidden="true">↑</span></> : <>{t('gallery.labels.showAll', 'Show all')} {g.items.length} {t('gallery.labels.photos', 'photos')} <span aria-hidden="true">↓</span></>}
               </button>
             )}
           </section>
           );
         })}
 
-        <p className="gal-more">More photographs and videos will be added as NZII shares them.</p>
+        <p className="gal-more">{t('gallery.labels.more', 'More photographs and videos will be added as NZII shares them.')}</p>
       </div>
 
       <dialog ref={dlg} className="gal-lb" aria-label="Photo" onClose={() => setAt(-1)} onClick={(e) => { if (e.target === e.currentTarget) setAt(-1); }}
@@ -130,8 +132,8 @@ export const GalleryPage = () => {
               <span className="gal-lb-n">{at + 1} / {photos.length}</span>
             </figcaption>
             <button type="button" className="gal-lb-x" aria-label="Close" onClick={() => setAt(-1)}>×</button>
-            <button type="button" className="gal-lb-p" aria-label="Previous photo" onClick={() => step(-1)}>‹</button>
-            <button type="button" className="gal-lb-nx" aria-label="Next photo" onClick={() => step(1)}>›</button>
+            <button type="button" className="gal-lb-p" aria-label={t('gallery.labels.previous', 'Previous photo')} onClick={() => step(-1)}>‹</button>
+            <button type="button" className="gal-lb-nx" aria-label={t('gallery.labels.next', 'Next photo')} onClick={() => step(1)}>›</button>
           </figure>
         )}
       </dialog>

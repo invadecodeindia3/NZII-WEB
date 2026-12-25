@@ -6,7 +6,10 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useGame } from '../../context/GameContext';
-import { COLLABORATORS, OPEN_CALLS, OPEN_CALLS_SITE } from '../data/people';
+import { OPEN_CALLS_SITE } from '../data/people';
+import { Pic, useCms } from '../cms/cms';
+import { usePeople } from '../cms/lists';
+import { useOpenCalls } from '../cms/openCalls';
 import { usePageTitle } from '../hooks/usePrototypeBehaviours';
 import { useCollabMotion } from '../hooks/pageMotions';
 import { CollabNetwork } from '../components/CollabNetwork';
@@ -29,13 +32,14 @@ const THEME_LOOK = {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 // Live until a deadline is set; then "Closing soon" in the last 14 days and "Closed" after it.
-const roundStatus = (deadline) => {
-  if (!deadline) return { cls: 's-open', label: 'Live', due: 'To be confirmed', tbc: true };
+const roundStatus = (deadline, t) => {
+  const L = { live: t('collaborate.round.live', 'Live'), tbc: t('collaborate.round.toBeConfirmed', 'To be confirmed'), closed: t('collaborate.round.closed', 'Closed'), soon: t('collaborate.round.closingSoon', 'Closing soon'), left: t('collaborate.round.daysLeft', 'days left') };
+  if (!deadline) return { cls: 's-open', label: L.live, due: L.tbc, tbc: true };
   const [y, m, d] = deadline.slice(0, 10).split('-').map(Number);
   const date = `${d} ${MONTHS[m - 1]} ${y}`;
   const days = Math.ceil((new Date(deadline) - new Date()) / 86400000);
-  if (days < 0) return { cls: 's-closed', label: 'Closed', due: date };
-  return { cls: days <= 14 ? 's-closing' : 's-open', label: days <= 14 ? 'Closing soon' : 'Live', due: `${date} · ${days} days left` };
+  if (days < 0) return { cls: 's-closed', label: L.closed, due: date };
+  return { cls: days <= 14 ? 's-closing' : 's-open', label: days <= 14 ? L.soon : L.live, due: `${date} · ${days} ${L.left}` };
 };
 
 // Small cluster of brand dots in the corner of the photograph, denser towards the corner.
@@ -71,12 +75,15 @@ export const CollaboratePage = () => {
   const cluster = useRef(null);
   const root = useRef(null);
   useCollabMotion(root);
-  usePageTitle('Collaborate with us | Net Zero India Initiative');
+  const { t } = useCms();
+  const { COLLABORATORS } = usePeople();
+  const { OPEN_CALLS } = useOpenCalls();
+  usePageTitle(t('collaborate.page.browserTitle', 'Collaborate with us | Net Zero India Initiative'));
   const { displayMode } = useGame();
   // the round: open while any call is open; its date is the nearest deadline among the open calls
   const openCalls = OPEN_CALLS.calls.filter((c) => c.open);
   const nextDl = openCalls.map((c) => c.deadline).filter(Boolean).sort()[0] || (openCalls.length ? null : OPEN_CALLS.calls.map((c) => c.deadline).filter(Boolean).sort().pop());
-  const status = openCalls.length ? roundStatus(nextDl) : { ...roundStatus(nextDl || '1970-01-01'), cls: 's-closed', label: 'Closed', due: nextDl ? roundStatus(nextDl).due : 'Closed' };
+  const status = openCalls.length ? roundStatus(nextDl, t) : { ...roundStatus(nextDl || '1970-01-01', t), cls: 's-closed', label: t('collaborate.round.closed', 'Closed'), due: nextDl ? roundStatus(nextDl, t).due : t('collaborate.round.closed', 'Closed') };
   const nThemes = OPEN_CALLS.calls.filter((c) => !c.openTopic).length;
   const hasOpen = nThemes < OPEN_CALLS.calls.length;
 
@@ -90,13 +97,13 @@ export const CollaboratePage = () => {
           <Highlights />
           <section className="oc-start" id="open-calls">
             <div className="oc-head">
-              <h1>NZII Research Frontiers&nbsp;Network</h1>
+              <h1>{t('collaborate.intro.title', 'NZII Research Frontiers\u00a0Network')}</h1>
               <hr className="rule" />
-              <p className="lead">The Net Zero India Initiative (NZII) Research Frontiers Network pairs academic collaborators with IIT Delhi faculty to co-develop open data, models and tools for India’s net-zero transition. It is one of the Research Frontier Networks (RFNs) supported by the Schmidt Sciences Climate&nbsp;Center.</p>
-              <p className="lead">Each invited academic collaborator is paired with a named faculty member at IIT Delhi. Together, they define the research scope, methodology and deliverables, and jointly guide a researcher funded by NZII. You can respond to one of the thematic calls or propose your own&nbsp;topic.</p>
+              <p className="lead">{t('collaborate.intro.text1', 'The Net Zero India Initiative (NZII) Research Frontiers Network pairs academic collaborators with IIT Delhi faculty to co-develop open data, models and tools for India’s net-zero transition. It is one of the Research Frontier Networks (RFNs) supported by the Schmidt Sciences Climate\u00a0Center.')}</p>
+              <p className="lead">{t('collaborate.intro.text2', 'Each invited academic collaborator is paired with a named faculty member at IIT Delhi. Together, they define the research scope, methodology and deliverables, and jointly guide a researcher funded by NZII. You can respond to one of the thematic calls or propose your own\u00a0topic.')}</p>
               <div className="oc-by">
-                <span className="ww-chip"><img src="/assets/logos/spp-iit-delhi.png" alt="School of Public Policy, IIT Delhi" width="455" height="120" /></span>
-                <span className="ww-chip"><img src="/assets/logos/schmidt-sciences.svg" alt="Schmidt Sciences" width="160" height="50" /></span>
+                <span className="ww-chip"><Pic k="collaborate.intro.logo1" src="/assets/logos/spp-iit-delhi.png" alt="School of Public Policy, IIT Delhi" width="455" height="120" /></span>
+                <span className="ww-chip"><Pic k="collaborate.intro.logo2" src="/assets/logos/schmidt-sciences.svg" alt="Schmidt Sciences" width="160" height="50" /></span>
               </div>
             </div>
 
@@ -107,19 +114,19 @@ export const CollaboratePage = () => {
                   <b className="round">{OPEN_CALLS.round}</b>
                 </div>
                 <dl className="facts-mini">
-                  <div className="fm-wide"><dt>Open themes</dt><dd>{nThemes} thematic {nThemes === 1 ? 'call' : 'calls'}{hasOpen ? ' and an open topic' : ''}</dd></div>
-                  <div><dt>{openCalls.length && openCalls.length < OPEN_CALLS.calls.length ? 'Next deadline' : 'Last date'}</dt><dd className={status.tbc ? 'tbc' : undefined}>{status.due}</dd></div>
-                  <div className="fm-wide"><dt>Who can apply</dt><dd>Faculty members or research scientists, at least five years after their PhD, individually or as a group.</dd></div>
+                  <div className="fm-wide"><dt>{t('collaborate.round.themesLabel', 'Open themes')}</dt><dd>{nThemes} {nThemes === 1 ? t('collaborate.round.thematicCall', 'thematic call') : t('collaborate.round.thematicCalls', 'thematic calls')}{hasOpen ? ` ${t('collaborate.round.andOpenTopic', 'and an open topic')}` : ''}</dd></div>
+                  <div><dt>{openCalls.length && openCalls.length < OPEN_CALLS.calls.length ? t('collaborate.round.nextDeadline', 'Next deadline') : t('collaborate.round.lastDate', 'Last date')}</dt><dd className={status.tbc ? 'tbc' : undefined}>{status.due}</dd></div>
+                  <div className="fm-wide"><dt>{t('collaborate.round.whoLabel', 'Who can apply')}</dt><dd>{t('collaborate.round.whoText', 'Faculty members or research scientists, at least five years after their PhD, individually or as a group.')}</dd></div>
                 </dl>
                 <a className="btn" href={OPEN_CALLS_SITE} target="_blank" rel="noopener">
-                  Explore the network <span className="ar" aria-hidden="true">↗</span>
+                  {t('collaborate.round.button', 'Explore the network')} <span className="ar" aria-hidden="true">↗</span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 <a className="go" href={`${OPEN_CALLS_SITE}#guidelines`} target="_blank" rel="noopener">
-                  How to apply <span className="ar" aria-hidden="true">→</span><span className="sr-only"> (opens in a new tab)</span>
+                  {t('collaborate.round.howToApply', 'How to apply')} <span className="ar" aria-hidden="true">→</span><span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 <a className="go" href={`${OPEN_CALLS_SITE}#apply`} target="_blank" rel="noopener">
-                  Expression of Interest (EOI) form <span className="ar" aria-hidden="true">→</span><span className="sr-only"> (opens in a new tab)</span>
+                  {t('collaborate.round.eoiForm', 'Expression of Interest (EOI) form')} <span className="ar" aria-hidden="true">→</span><span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
               <CollabNetwork people={COLLABORATORS} />
@@ -131,10 +138,10 @@ export const CollaboratePage = () => {
                   <a href={`${OPEN_CALLS_SITE}#call-${c.id}`} target="_blank" rel="noopener">
                     <span className="tile-top">
                       <span className="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" {...stroke}>{(THEME_LOOK[c.id] || THEME_LOOK.capital).icon}</svg></span>
-                      <span className="call-no">Call {c.no} · {c.theme}{!c.open && <span className="tile-closed"> · Closed</span>}</span>
+                      <span className="call-no">{t('collaborate.calls.callWord', 'Call')} {c.no} · {c.theme}{!c.open && <span className="tile-closed"> · {t('collaborate.round.closed', 'Closed')}</span>}</span>
                     </span>
                     <b>{c.title}</b>
-                    <span className="tile-meta">{c.openTopic ? 'Your own research question, on any subject that aligns with NZII’s objectives' : `NZII Academic Lead: ${c.lead}`}</span>
+                    <span className="tile-meta">{c.openTopic ? t('collaborate.calls.openTopicText', 'Your own research question, on any subject that aligns with NZII’s objectives') : `${t('collaborate.calls.leadLabel', 'NZII Academic Lead:')} ${c.lead}`}</span>
                     <span className="tile-go" aria-hidden="true">↗</span>
                   </a>
                 </li>
@@ -145,9 +152,11 @@ export const CollaboratePage = () => {
           <section className="ww-meet" aria-labelledby="h-meet">
             {/* Placeholder photograph (to be reviewed with the imagery guidelines) */}
             <figure className="ww-photo">
-              <img
+              <Pic
+                k="collaborate.collaborators.photo"
                 src="/assets/photos/who/collab-agri-speaker.jpg"
-                srcSet="/assets/photos/who/collab-agri-speaker-sm.jpg 500w, /assets/photos/who/collab-agri-speaker.jpg 1000w"
+                sm="/assets/photos/who/collab-agri-speaker-sm.jpg"
+                widths={[500, 1000]}
                 sizes="(max-width:900px) 92vw, 45vw"
                 width="1000"
                 height="1000"
@@ -157,26 +166,26 @@ export const CollaboratePage = () => {
               <svg ref={cluster} className="cluster" viewBox="0 0 120 90" aria-hidden="true" />
             </figure>
             <div className="ww-meet-txt">
-              <h2 id="h-meet">Meet the collaborators</h2>
-              <p className="lead ww-meet-p">The Net Zero India Initiative brings together researchers and institutions across energy systems, public policy, land, development, and related fields to build a rigorous, India-specific understanding of the&nbsp;transition.</p>
+              <h2 id="h-meet">{t('collaborate.collaborators.title', 'Meet the collaborators')}</h2>
+              <p className="lead ww-meet-p">{t('collaborate.collaborators.text', 'The Net Zero India Initiative brings together researchers and institutions across energy systems, public policy, land, development, and related fields to build a rigorous, India-specific understanding of the\u00a0transition.')}</p>
               <span className="ww-faces">
                 {COLLABORATORS.map((p) => <img key={p.key} src={p.photo} alt={p.name} loading="lazy" />)}
               </span>
-              <Link className="btn line" to="/v4/who-we-are#partners-and-collaborators">Collaborators <span className="ar" aria-hidden="true">→</span></Link>
+              <Link className="btn line" to="/v4/who-we-are#partners-and-collaborators">{t('collaborate.collaborators.button', 'Collaborators')} <span className="ar" aria-hidden="true">→</span></Link>
             </div>
           </section>
 
           <section className="oc-ask" aria-labelledby="h-ask">
             <div>
-              <h2 id="h-ask">Still have a question?</h2>
-              <p className="lead">Write to Ashwini Mudgal at <a href="mailto:ashwinim.cstaff@iitd.ac.in">ashwinim.cstaff@iitd.ac.in</a>, or read the <a href={`${OPEN_CALLS_SITE}#faqs`} target="_blank" rel="noopener">FAQs<span className="sr-only"> (opens in a new tab)</span></a>.</p>
+              <h2 id="h-ask">{t('collaborate.question.title', 'Still have a question?')}</h2>
+              <p className="lead">{t('collaborate.question.textBefore', 'Write to Ashwini Mudgal at')} <a href={`mailto:${t('collaborate.question.email', 'ashwinim.cstaff@iitd.ac.in')}`}>{t('collaborate.question.email', 'ashwinim.cstaff@iitd.ac.in')}</a>{t('collaborate.question.textMiddle', ', or read the')} <a href={`${OPEN_CALLS_SITE}#faqs`} target="_blank" rel="noopener">{t('collaborate.question.faqsLink', 'FAQs')}<span className="sr-only"> (opens in a new tab)</span></a>.</p>
             </div>
             {OPEN_CALLS.eoi ? (
-              <a className="btn" href={OPEN_CALLS.eoi} target="_blank" rel="noopener">Submit Expression of Interest <span className="ar" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
+              <a className="btn" href={OPEN_CALLS.eoi} target="_blank" rel="noopener">{t('collaborate.question.submitEoi', 'Submit Expression of Interest')} <span className="ar" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
             ) : (
-              <a className="btn" href={`${OPEN_CALLS_SITE}#guidelines`} target="_blank" rel="noopener">How to submit an expression of interest <span className="ar" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
+              <a className="btn" href={`${OPEN_CALLS_SITE}#guidelines`} target="_blank" rel="noopener">{t('collaborate.question.howToSubmit', 'How to submit an expression of interest')} <span className="ar" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
             )}
-            <a className="btn line" href={`${OPEN_CALLS_SITE}#apply`} target="_blank" rel="noopener">Fill in the EOI form <span className="ar" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
+            <a className="btn line" href={`${OPEN_CALLS_SITE}#apply`} target="_blank" rel="noopener">{t('collaborate.question.fillForm', 'Fill in the EOI form')} <span className="ar" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
           </section>
         </div>
     </main>

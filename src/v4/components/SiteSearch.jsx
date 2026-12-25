@@ -1,7 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { search } from '../data/searchIndex';
+import { SEARCH_PAGES, buildIndex, search } from '../data/searchIndex';
+import { PUBLICATIONS, PUB_TYPES } from '../data/publications';
+import { siteLink, useCms } from '../cms/cms';
+import { useNews, usePeople } from '../cms/lists';
+import { useOpenCalls } from '../cms/openCalls';
 import '../styles/search.css';
 
 const Glass = ({ size = 16 }) => (
@@ -22,7 +26,19 @@ export const SiteSearch = () => {
   const btn = useRef(null);
   const navigate = useNavigate();
   const { pathname, hash } = useLocation();
-  const results = useMemo(() => search(q), [q]);
+  const { t, list } = useCms();
+  const people = usePeople();
+  const NEWS = useNews();
+  const { OPEN_CALLS } = useOpenCalls();
+  const pubs = list('publications.items', PUBLICATIONS);
+  const types = list('publications.types', PUB_TYPES);
+  const pages = list('site.search.pages', SEARCH_PAGES);
+  const index = useMemo(
+    () => buildIndex({ ...people, NEWS, OPEN_CALLS, PUBLICATIONS: pubs, PUB_TYPES: types, PAGES: pages.map((p) => ({ ...p, to: /^\/open-calls|^https?:/.test(p.to) ? p.to : siteLink(p.to) })) }),
+    [people, NEWS, OPEN_CALLS, pubs, types, pages],
+  );
+  const suggest = list('site.search.suggestions', SUGGEST);
+  const results = useMemo(() => search(index, q), [index, q]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -75,21 +91,21 @@ export const SiteSearch = () => {
                 type="search"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Search people, news, events, open calls…"
+                placeholder={t('site.search.placeholder', 'Search people, news, events, open calls…')}
                 aria-label="Search by keyword"
                 aria-controls="sx-list"
                 aria-activedescendant={results[at] ? `sx-${at}` : undefined}
                 autoComplete="off"
               />
-              <button type="button" className="sx-x" onClick={close}>Esc</button>
+              <button type="button" className="sx-x" onClick={close}>{t('site.search.close', 'Esc')}</button>
             </div>
             {q.trim() === '' ? (
               <div className="sx-hint">
-                <span>Try</span>
-                {SUGGEST.map((s) => <button key={s} type="button" onClick={() => setQ(s)}>{s}</button>)}
+                <span>{t('site.search.try', 'Try')}</span>
+                {suggest.map((s) => <button key={s} type="button" onClick={() => setQ(s)}>{s}</button>)}
               </div>
             ) : results.length === 0 ? (
-              <p className="sx-none" role="status">Nothing found for “{q.trim()}”. Try a name, a topic or a month.</p>
+              <p className="sx-none" role="status">{t('site.search.nothingFound', 'Nothing found for')} “{q.trim()}”. {t('site.search.nothingFoundTip', 'Try a name, a topic or a month.')}</p>
             ) : (
               <ul className="sx-list" id="sx-list" role="listbox" aria-label="Results">
                 {results.map((r, i) => (
@@ -100,7 +116,7 @@ export const SiteSearch = () => {
                 ))}
               </ul>
             )}
-            <p className="sx-foot" aria-live="polite">{q.trim() && results.length > 0 ? `${results.length} result${results.length === 1 ? '' : 's'} · ` : ''}↑ ↓ to move · Enter to open</p>
+            <p className="sx-foot" aria-live="polite">{q.trim() && results.length > 0 ? `${results.length} ${results.length === 1 ? t('site.search.result', 'result') : t('site.search.results', 'results')} · ` : ''}{t('site.search.keys', '↑ ↓ to move · Enter to open')}</p>
           </div>
         </div>,
         document.body,

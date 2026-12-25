@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { ProfileLinks } from './PeopleBits';
 import { spotlight } from '../utils/dom';
+import { useCms } from '../cms/cms';
 
 /**
  * Collaborator cards. A collaborator with NZII news gets a pop-up listing it:
@@ -19,6 +20,7 @@ export const CollaboratorCards = ({ people, newsTo = '/v4/news-events' }) => {
   const popRef = useRef(null);
   const timers = useRef({ open: 0, close: 0 });
   const person = people.find((p) => p.key === openKey) || null;
+  const { t } = useCms();
 
   const clearTimers = () => {
     clearTimeout(timers.current.open);
@@ -192,7 +194,7 @@ export const CollaboratorCards = ({ people, newsTo = '/v4/news-events' }) => {
                 </div>
               </div>
               <div className="pp-sec">
-                <span className="pp-lbl">News &amp; Events</span>
+                <span className="pp-lbl">{t('who.collaborators.newsLabel', 'News & Events')}</span>
                 <ul className="pp-news">
                   {person.news.map((n) => (
                     <li key={n.id}>

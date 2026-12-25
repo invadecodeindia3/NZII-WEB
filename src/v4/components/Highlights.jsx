@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { OPEN_CALLS, OPEN_CALLS_SITE } from '../data/people';
-import { UPCOMING, upcomingActive } from '../data/upcoming';
+import { OPEN_CALLS_SITE } from '../data/people';
+import { useOpenCalls } from '../cms/openCalls';
+import { useCms } from '../cms/cms';
+import { useUpcoming } from '../cms/lists';
 import '../styles/highlights.css';
 
 const Arrow = () => (
@@ -9,22 +11,27 @@ const Arrow = () => (
 );
 
 /** The upcoming event and the open calls, side by side, on the pages people land on. */
-export const Highlights = () => (
-  <aside className={`hl-band${upcomingActive() ? '' : ' one'}`} aria-label="Upcoming event and open calls">
-    {upcomingActive() && (
-      <Link className="hl-item up" to={UPCOMING.to}>
-        <span className="hl-tag">Upcoming event</span>
-        <b>{UPCOMING.title}</b>
-        <span className="hl-when">{UPCOMING.when} · {UPCOMING.where}</span>
+export const Highlights = () => {
+  const { t } = useCms();
+  const up = useUpcoming();
+  const { OPEN_CALLS } = useOpenCalls();
+  return (
+    <aside className={`hl-band${up.active ? '' : ' one'}`} aria-label="Upcoming event and open calls">
+      {up.active && (
+        <Link className="hl-item up" to={up.to}>
+          <span className="hl-tag">{t('site.highlights.upcomingLabel', 'Upcoming event')}</span>
+          <b>{up.title}</b>
+          <span className="hl-when">{up.when} · {up.where}</span>
+          <Arrow />
+        </Link>
+      )}
+      <a className="hl-item live" href={OPEN_CALLS_SITE} target="_blank" rel="noopener">
+        <span className="hl-tag"><i aria-hidden="true" />{t('site.highlights.openCallsLabel', 'Open calls · Live')}</span>
+        <b>{OPEN_CALLS.round}{t('site.highlights.openCallsTitle', ': calls for research collaboration at IIT\u00a0Delhi')}</b>
+        <span className="hl-when">{t('site.highlights.openCallsText', 'IIT Delhi – Schmidt Sciences Open Calls')}</span>
         <Arrow />
-      </Link>
-    )}
-    <a className="hl-item live" href={OPEN_CALLS_SITE} target="_blank" rel="noopener">
-      <span className="hl-tag"><i aria-hidden="true" />Open calls · Live</span>
-      <b>{OPEN_CALLS.round}: calls for research collaboration at IIT&nbsp;Delhi</b>
-      <span className="hl-when">IIT Delhi – Schmidt Sciences Open Calls</span>
-      <Arrow />
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
-  </aside>
-);
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    </aside>
+  );
+};
