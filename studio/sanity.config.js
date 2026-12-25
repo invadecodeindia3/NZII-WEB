@@ -1,7 +1,6 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { DocumentIcon, EarthGlobeIcon, FolderIcon } from "@sanity/icons";
-import { schemaTypes } from "./schemaTypes";
 import { V4_PAGES, v4SchemaTypes } from "./schemaTypes/v4";
 
 // the website's pages, grouped as in its menu; each opens its one document
@@ -51,23 +50,12 @@ export default defineConfig({
                     .child(S.list().id(`group-${a.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-list`).title(a).items(ids.map((id) => pageItem(S, id))))
                 : pageItem(S, a),
             ),
-            S.divider(),
-            // the earlier website's documents, kept for reference; the current website does not read them
-            S.listItem()
-              .title("Earlier website (not used now)")
-              .id("earlier-website")
-              .child(
-                S.list()
-                  .id("earlier-website-list")
-                  .title("Earlier website (not used now)")
-                  .items(S.documentTypeListItems().filter((i) => !v4Types.has(i.getId()))),
-              ),
           ]),
     }),
   ],
 
   schema: {
-    types: [...v4SchemaTypes, ...schemaTypes],
+    types: v4SchemaTypes,
     // the website's pages are one document each: no new ones from the "Create" menu
     templates: (prev) => prev.filter((t) => !v4Types.has(t.schemaType)),
   },

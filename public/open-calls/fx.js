@@ -122,12 +122,12 @@
     art.insertAdjacentHTML('beforeend', '<svg class="fx-net" viewBox="0 0 560 500" role="group" aria-label="IIT Delhi and Schmidt Sciences, with the open calls of this round where they meet. Each dot opens a call.">' +
       '<defs><linearGradient id="fx-fall" gradientUnits="userSpaceOnUse" x1="66" y1="0" x2="474" y2="0"><stop offset="0" stop-color="#e76f51"/><stop offset=".55" stop-color="#a7c957"/><stop offset="1" stop-color="#2b9d8f"/></linearGradient></defs>' +
       '<g class="pair"><g class="side l"><g class="spin"><circle class="dash" cx="200" cy="205" r="166"/><circle class="rider" cx="200" cy="39" r="7"/></g><circle class="disc" cx="200" cy="205" r="150"/>' +
-      '<text class="nm" x="126" y="200" text-anchor="middle">IIT</text><text class="nm" x="126" y="229" text-anchor="middle">Delhi</text></g>' +
+      '<text class="nm" x="126" y="200" text-anchor="middle">' + esc(W('openCalls.labels.graphicIit', 'IIT')) + '</text><text class="nm" x="126" y="229" text-anchor="middle">' + esc(W('openCalls.labels.graphicDelhi', 'Delhi')) + '</text></g>' +
       '<g class="side r"><g class="spin"><circle class="dash" cx="360" cy="205" r="166"/><circle class="rider" cx="360" cy="371" r="7"/></g><circle class="disc" cx="360" cy="205" r="150"/>' +
-      '<text class="nm" x="436" y="200" text-anchor="middle">Schmidt</text><text class="nm" x="436" y="229" text-anchor="middle">Sciences</text></g>' +
+      '<text class="nm" x="436" y="200" text-anchor="middle">' + esc(W('openCalls.labels.graphicSchmidt', 'Schmidt')) + '</text><text class="nm" x="436" y="229" text-anchor="middle">' + esc(W('openCalls.labels.graphicSciences', 'Sciences')) + '</text></g>' +
       '<g class="meet"><path class="lens" d="M280 78.1 A150 150 0 0 1 280 331.9 A150 150 0 0 1 280 78.1Z"/><text class="oc" x="280" y="146" text-anchor="middle">Open calls</text>' + dots + '</g></g>' +
       '<g class="fall"><path class="way" d="' + fall + '" pathLength="1"/><circle class="from" cx="66" cy="420" r="8"/><text class="yr" x="66" y="398" text-anchor="middle">2026</text>' +
-      '<circle class="thr" cx="474" cy="462" r="13"/><circle class="zero" cx="474" cy="462" r="13"/><text class="yr b" x="498" y="459">2070</text><text class="yr s" x="498" y="475">Net zero</text>' +
+      '<circle class="thr" cx="474" cy="462" r="13"/><circle class="zero" cx="474" cy="462" r="13"/><text class="yr b" x="498" y="459">2070</text><text class="yr s" x="498" y="475">' + esc(W('openCalls.labels.graphicNetZero', 'Net zero')) + '</text>' +
       '<circle class="go" r="6.5" opacity="0"><animateMotion dur="5s" begin="2.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .3 1" path="' + fall + '"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="5s" begin="2.4s" repeatCount="indefinite"/></circle></g></svg>');
     art.classList.add('has-net');
   }
@@ -136,6 +136,8 @@
   var INK = 'var(--ink, #1d3658)', PAPER = 'var(--bg, #fffcf6)', NAVY = '#1d3658';
   var PARTS = ['#e76f51', '#a7c957', '#2b9d8f', '#f28482', INK];
   function inkOn(c) { return c === INK ? PAPER : NAVY; }
+  // the graphics' words: Sanity's (Open Calls site → Labels, set by cms.js) or the default here
+  function W(k, d) { var w = window.NZII_OC_WORDS; return w && typeof w[k] === 'string' && w[k].trim() ? w[k] : d; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function callIds() { return [].map.call(main.querySelectorAll('#theme-list a'), function (a) { return (a.getAttribute('href').split('#call-')[1] || '').trim(); }); }
   function tintOf(id) { var i = callIds().indexOf(id); return TINTS[(i < 0 ? 0 : i) % TINTS.length]; }
@@ -410,10 +412,10 @@
     });
     d.innerHTML = '<div class="fx-stick"><svg class="fx-pair" viewBox="0 0 300 196" role="img" aria-label="An academic collaborator and an IIT Delhi faculty member jointly guide a researcher based at IIT Delhi.">' +
       '<path class="lk" pathLength="1" d="' + top + '"/><path class="lk b" pathLength="1" d="' + bot + '"/>' +
-      '<g class="side l"><circle class="disc" cx="72" cy="94" r="46"/><text x="72" y="91" text-anchor="middle">Academic</text><text x="72" y="105" text-anchor="middle">collaborator</text></g>' +
-      '<g class="side r"><circle class="disc" cx="228" cy="94" r="46"/><text x="228" y="91" text-anchor="middle">IIT Delhi</text><text x="228" y="105" text-anchor="middle">faculty</text></g>' +
+      '<g class="side l"><circle class="disc" cx="72" cy="94" r="46"/><text x="72" y="91" text-anchor="middle">' + esc(W('openCalls.labels.graphicAcademic', 'Academic')) + '</text><text x="72" y="105" text-anchor="middle">' + esc(W('openCalls.labels.graphicCollaborator', 'collaborator')) + '</text></g>' +
+      '<g class="side r"><circle class="disc" cx="228" cy="94" r="46"/><text x="228" y="91" text-anchor="middle">' + esc(W('openCalls.labels.graphicIitDelhi', 'IIT Delhi')) + '</text><text x="228" y="105" text-anchor="middle">' + esc(W('openCalls.labels.graphicFaculty', 'faculty')) + '</text></g>' +
       '<g class="rs"><circle class="thr" r="8"/><circle class="dot" r="8"/><animateMotion dur="9s" begin="1.8s" repeatCount="indefinite" path="' + top + '" keyPoints="1;1;0;0;1" keyTimes="0;.4;.52;.78;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .3 1;0 0 1 1;.4 0 .3 1"/></g>' +
-      '<g class="leg"><circle cx="70" cy="176" r="5"/><text x="82" y="180">Researcher, 3 to 12 months at IIT Delhi</text></g></svg>' +
+      '<g class="leg"><circle cx="70" cy="176" r="5"/><text x="82" y="180">' + esc(W('openCalls.labels.graphicResearcher', 'Researcher, 3 to 12 months at IIT Delhi')) + '</text></g></svg>' +
       '<ol class="fx-gnav" aria-label="Sections of the guidelines">' + nav + '</ol></div>';
     d.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('button[data-s]'), sec = b && secs[+b.getAttribute('data-s')];

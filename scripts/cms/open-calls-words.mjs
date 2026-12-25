@@ -68,7 +68,7 @@ const label = (k, text) => {
   return `${(r && ROLES[r[1]]) || 'Text'}: “${start}”`;
 };
 
-export const readWords = (html) => {
+export const readWords = (html, extraScripts = '') => {
   const out = [];
   const visit = (el) => {
     if (el.tagName) {
@@ -80,6 +80,8 @@ export const readWords = (html) => {
         const text = rich ? value[0].children.map((c) => c.text).join('') : value;
         out.push({ key: k, rich, value, label: label(k, text) });
       }
+      const kl = attr(el, 'data-cms-label');
+      if (kl) out.push({ key: kl, value: attr(el, 'data-label'), label: `Document card: “${attr(el, 'data-label')}”` });
       if (ki) out.push({ key: ki, image: true, value: attr(el, 'src'), alt: attr(el, 'alt') || '', label: `Picture: ${attr(el, 'alt') || attr(el, 'src').split('/').pop()}` });
     }
     kids(el).forEach(visit);
@@ -88,12 +90,12 @@ export const readWords = (html) => {
   visit(parse(html));
 
   // labels the script writes: W('openCalls.labels.x', 'Default')
-  for (const m of html.matchAll(/\bW\('(openCalls\.[\w.]+)',\s*'((?:[^'\\]|\\.)*)'\)/g)) {
+  for (const m of (html + '\n' + extraScripts).matchAll(/\bW\('(openCalls\.[\w.]+)',\s*'((?:[^'\\]|\\.)*)'\)/g)) {
     if (!out.some((w) => w.key === m[1])) out.push({ key: m[1], value: vm.runInNewContext(`'${m[2]}'`) });
   }
 
   // the FAQs: groups of questions; an answer is one or more paragraphs, with the EOI form linked where it is named
-  const faqSrc = /var FAQS = (\[[\s\S]*?\n\]);/.exec(html);
+  const faqSrc = /var FAQS = (?:window\.NZII_OC_FAQS \|\| )?(\[[\s\S]*?\n\]);/.exec(html);
   if (faqSrc) {
     const FAQS = vm.runInNewContext(faqSrc[1], {
       EOIF: (label) => `<a class="link" href="#apply">${label}</a>`,

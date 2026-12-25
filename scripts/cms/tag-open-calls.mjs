@@ -19,8 +19,8 @@ const doc = parse(html, { sourceCodeLocationInfo: true });
 
 const VIEWS = { 'open-calls': 'home', 'all-calls': 'allCalls', guidelines: 'guidelines', faqs: 'faqs', apply: 'eoiForm', submitted: 'afterSending', privacy: 'privacy' };
 // filled in by the page's script: their text comes from the calls and dates, not from here
-const SCRIPT_FILLED = new Set(['crumb', 'g-status', 'g-calls', 'feature', 'theme-list', 'call-list', 'filters', 'round-dates', 'faq-list', 'sub-summary', 'call', 'side-call', 'apply-when', 'nx-close', 'nx-decision']);
-const SKIP_TAGS = new Set(['script', 'style', 'svg', 'select', 'option', 'noscript', 'template', 'form', 'textarea', 'input']);
+const SCRIPT_FILLED = new Set(['crumb', 'g-status', 'g-calls', 'feature', 'theme-list', 'call-list', 'filters', 'round-dates', 'faq-list', 'sub-summary', 'call', 'side-call', 'apply-when']);
+const SKIP_TAGS = new Set(['script', 'style', 'svg', 'noscript', 'template', 'form', 'textarea', 'input']);
 const INLINE = new Set(['a', 'b', 'strong', 'em', 'i', 'span', 'br', 'small', 'time', 'abbr', 'sup', 'sub']);
 
 const attr = (el, n) => (el.attrs || []).find((a) => a.name === n)?.value;
@@ -45,7 +45,7 @@ const role = (el) => {
 
 const inserts = []; // [offset, text]
 const used = new Set();
-for (const m of html.matchAll(/data-cms(?:-img)?="([^"]+)"/g)) used.add(m[1]);
+for (const m of html.matchAll(/data-cms(?:-img|-label)?="([^"]+)"/g)) used.add(m[1]);
 const counters = {};
 const nextKey = (base, r) => {
   for (let n = (counters[base + r] || 0) + 1; ; n++) {
@@ -56,7 +56,7 @@ const nextKey = (base, r) => {
 
 const visit = (el, ctx) => {
   if (!el.tagName) return;
-  if (SKIP_TAGS.has(el.tagName) || attr(el, 'aria-hidden') === 'true' || hasClass(el, 'sr-only') || hasClass(el, 'form-wrap') || hasClass(el, 'modes') || hasClass(el, 'mode-select')) return;
+  if (SKIP_TAGS.has(el.tagName) || attr(el, 'aria-hidden') === 'true' || hasClass(el, 'sr-only') || hasClass(el, 'form-wrap')) return;
   const id = attr(el, 'id');
   if (id && SCRIPT_FILLED.has(id)) return;
   let c = ctx;
@@ -66,7 +66,11 @@ const visit = (el, ctx) => {
   else if (c && id && /^(section|div|aside|article)$/.test(el.tagName)) c = { ...c, section: camel(id) };
   else if (c && el.tagName === 'section' && !id) c = { ...c, section: hasClass(el, 'hero') ? 'top' : `section${(ctx.n = (ctx.n || 0) + 1)}` };
   else if (c && el.tagName === 'nav') c = { ...c, section: camel(attr(el, 'class') || 'nav') };
+  if (!c && el.tagName === 'a' && hasClass(el, 'skip')) c = { view: 'header', section: 'nav' };
   if (!c) { kids(el).forEach((k) => visit(k, ctx)); return; }
+  if (attr(el, 'data-label') !== undefined && !attr(el, 'data-cms-label')) {
+    inserts.push([el.sourceCodeLocation.startTag.endOffset - 1, ` data-cms-label="${nextKey(`openCalls.${c.view}.${c.section}`, 'documentCard')}"`]);
+  }
 
   if (el.tagName === 'img') {
     if (!attr(el, 'data-cms-img')) inserts.push([el.sourceCodeLocation.startTag.endOffset - 1, ` data-cms-img="${nextKey(`openCalls.${c.view}.${c.section}`, 'picture')}"`]);

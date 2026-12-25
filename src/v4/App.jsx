@@ -5,7 +5,7 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { GameProvider } from '../context/GameContext';
-import { CmsProvider, useCmsVersion } from './cms/cms';
+import { CmsProvider, useCms, useCmsVersion } from './cms/cms';
 import { Theme } from './cms/Theme';
 import { VersionToggle } from '../components/VersionToggle';
 import { SiteHeader } from './components/SiteHeader';
@@ -73,12 +73,13 @@ const ScrollToTop = () => {
 
 const AppContent = () => {
   const { pathname } = useLocation();
+  const { t } = useCms();
   const current = PAGES.find((p) => p.path === normalise(pathname)) || PAGES[0];
   // drawn again when the content changes in Sanity while the page is open
   const version = useCmsVersion();
   return (
     <div className={`v4-shell v4-body v4-p-${current.key}`}>
-      <a className="skip" href="#content">Skip to content</a>
+      <a className="skip" href="#content">{t('site.header.skipLink', 'Skip to content')}</a>
       <SiteHeader />
       <Routes key={version}>
         {PAGES.map((p) => (

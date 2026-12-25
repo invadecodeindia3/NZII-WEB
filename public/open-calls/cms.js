@@ -177,6 +177,11 @@
       if (el.hasAttribute('data-cms-rich')) { if (Array.isArray(v) && v.length) setRich(el, v); }
       else if (filled(v) && typeof v === 'string') setPlain(el, v);
     });
+    // the titles of the document cards, which the page's script draws from data-label
+    document.querySelectorAll('[data-cms-label]').forEach(function (el) {
+      var v = words[el.getAttribute('data-cms-label')];
+      if (filled(v) && typeof v === 'string') el.setAttribute('data-label', v);
+    });
     document.querySelectorAll('[data-cms-img]').forEach(function (img) {
       var v = words[img.getAttribute('data-cms-img')], u = imageUrl(v);
       if (u) { img.removeAttribute('srcset'); img.src = u; }

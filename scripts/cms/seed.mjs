@@ -2,6 +2,8 @@
  * npm run cms:seed            puts what the website shows today into Sanity (pages that are not there yet)
  * npm run cms:seed -- --force  replaces the pages in Sanity with the website's own content (edits there are lost)
  * npm run cms:seed -- --only=home,news   only those pages
+ * npm run cms:seed -- --add-missing   adds to the pages in Sanity only the fields they don't have yet (new places
+ *                                     on the site); everything already in Sanity, edited or not, stays as it is
  *
  * Reads scripts/cms/seed-content.json (from `npm run cms:extract`), uploads each picture and PDF it names from
  * public/ (once: Sanity keeps one copy of a file), and writes one document per page: `page-<page>`.
@@ -21,6 +23,7 @@ const API = `https://${PROJECT}.api.sanity.io/v2023-05-03`;
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');
+const addMissing = args.includes('--add-missing');
 const only = (args.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
 
 const token = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.config/sanity/config.json'), 'utf8')).authToken;
@@ -77,7 +80,30 @@ const existing = new Set(
 );
 
 const mutations = [];
-for (const [page, body] of Object.entries(content)) {
+// --add-missing: the fields the site has that the page in Sanity does not, as dotted paths ('globe', 'hero.x')
+const missing = (want, have, prefix, out) => {
+  for (const [k, v] of Object.entries(want)) {
+    const p = prefix ? `${prefix}.${k}` : k;
+    if (!have || have[k] === undefined) out.push([p, v]);
+    else if (v && typeof v === 'object' && !Array.isArray(v) && !v._type && typeof have[k] === 'object') missing(v, have[k], p, out);
+  }
+  return out;
+};
+if (addMissing) {
+  for (const [page, body] of Object.entries(content)) {
+    if (only.length && !only.includes(page)) continue;
+    const _id = `page-${page}`;
+    const have = (await (await fetch(`${API}/data/query/${DATASET}?query=${encodeURIComponent(`*[_id=="${_id}"][0]`)}`, { headers: auth })).json()).result;
+    if (!have) { console.log(`${_id}: not in Sanity, run without --add-missing`); continue; }
+    const add = missing(body, have, '', []);
+    if (!add.length) continue;
+    const set = {};
+    for (const [p, v] of add) set[p] = await resolve(v);
+    console.log(`\n${_id}: adding ${add.map((a) => a[0]).join(', ')}`);
+    mutations.push({ patch: { id: _id, set } });
+  }
+}
+for (const [page, body] of addMissing ? [] : Object.entries(content)) {
   if (only.length && !only.includes(page)) continue;
   const _id = `page-${page}`;
   if (existing.has(_id) && !force) {

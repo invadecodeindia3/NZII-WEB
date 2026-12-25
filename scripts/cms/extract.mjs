@@ -41,6 +41,7 @@ const DOC_KEYS = new Set(DOCS.map((d) => d[0]));
 
 // the code, page by page in the same order (so the Studio's fields follow the pages from top to bottom)
 const FILES = [
+  'src/v4/App.jsx',
   'src/v4/components/SiteHeader.jsx',
   'src/v4/components/SiteFooter.jsx',
   'src/v4/components/Highlights.jsx',
@@ -48,6 +49,7 @@ const FILES = [
   'src/v4/components/OpenCallsPopup.jsx',
   'src/v4/components/SiteSearch.jsx',
   'src/v4/pages/HomePage.jsx',
+  'src/v4/home-fx/HomeFxA.jsx',
   'src/v4/pages/WhoWeArePage.jsx',
   'src/v4/components/CollaboratorCards.jsx',
   'src/v4/pages/DraftPage.jsx',
@@ -201,7 +203,7 @@ entries.push({
 
 // the microsite's own words: data-cms="openCalls.section.field" (plain text) or data-cms-rich (with links)
 const ocHtml = fs.readFileSync(path.join(ROOT, 'public/open-calls/index.html'), 'utf8');
-const ocWords = await import(pathToFileURL(path.join(ROOT, 'scripts/cms/open-calls-words.mjs')).href).then((m) => m.readWords(ocHtml)).catch((e) => {
+const ocWords = await import(pathToFileURL(path.join(ROOT, 'scripts/cms/open-calls-words.mjs')).href).then((m) => m.readWords(ocHtml, fs.readFileSync(path.join(ROOT, 'public/open-calls/fx.js'), 'utf8'))).catch((e) => {
   if (e.code === 'ERR_MODULE_NOT_FOUND') return [];
   throw e;
 });
@@ -295,7 +297,13 @@ const LABELS_AT = {
   'home.hero.line1': 'Title, line 1', 'home.hero.line2': 'Title, line 2', 'home.hero.line3': 'Title, line 3 (teal)',
   'home.collaboration.ledByLink': 'Led by: web address', 'home.collaboration.ledByLogo': 'Led by: logo', 'home.collaboration.ledByName': 'Led by: name',
   'home.collaboration.ledByLabel': 'Led by: label', 'home.work.featured': 'Featured research card', 'home.work.collaborate': 'Collaborate card', 'home.work.publications': 'Publications card',
-  'home.latest.viewAll': 'View all link', 'home.why.closing': 'Closing paragraph', 'home.why.subtitle': 'Subheading',
+  'home.latest.viewAll': 'View all link', 'home.globe': 'Globe (next to the title)', 'home.globe.delhiTag': 'Label on IIT Delhi',
+  'home.globe.peopleLabel': 'Figure 1: label', 'home.globe.billion': 'Figure 1: the word “billion”', 'home.globe.peopleLine': 'Figure 1: line under (after the %)',
+  'home.globe.emissionsLabel': 'Figure 2: label (before the year)', 'home.globe.emissionsLine': 'Figure 2: line under (after the %)',
+  'home.globe.perPersonLabel': 'Figure 3: label', 'home.globe.tonnes': 'Figure 3: the word “tonnes”', 'home.globe.worldAverage': 'Figure 3: line under (before the number)',
+  'home.globe.commitmentLabel': 'Figure 4: label', 'home.globe.netZeroBy': 'Figure 4: before the year', 'home.globe.yearsFromNow': 'Figure 4: line under (after the number)',
+  'home.globe.sourceEmissions': 'Source line: “Emissions”', 'home.globe.sourceEstimate': 'Source line: “estimate”', 'home.globe.sourceFrom': 'Source line: “from”',
+  'home.globe.sourcePopulation': 'Source line: “population from”', 'home.globe.dragHint': 'Source line: last sentence', 'home.why.closing': 'Closing paragraph', 'home.why.subtitle': 'Subheading',
   'news.events.title': 'Events heading (for screen readers)', 'collaborate.round.whoText': 'Who can apply: text', 'collaborate.round.whoLabel': 'Who can apply: label',
   'collaborate.question.textBefore': 'Text before the email', 'collaborate.question.textMiddle': 'Text after the email', 'collaborate.calls.callWord': 'The word “Call”',
   'collaborate.calls.leadLabel': 'Before the lead’s name', 'collaborate.calls.openTopicText': 'Line on the open-topic tile',
@@ -414,7 +422,7 @@ for (const e of [...entries].sort((a, b) => a.order - b.order)) {
 // sections in the order of the page (where the code reads them in another order)
 const SECTION_ORDER = {
   site: ['colours', 'menu', 'header', 'footer', 'highlights', 'upcoming', 'popup', 'search'],
-  home: ['page', 'hero', 'why', 'qualities', 'collaboration', 'work', 'latest', 'closing'],
+  home: ['page', 'hero', 'globe', 'why', 'qualities', 'collaboration', 'work', 'latest', 'closing'],
   news: ['page', 'hero', 'events', 'items', 'labels'],
   gallery: ['page', 'hero', 'events', 'labels'],
   people: ['pis', 'researchers', 'admin', 'past', 'corePartners', 'collaborators'],
@@ -522,6 +530,8 @@ for (const rel of FILES.filter((f) => f.endsWith('.jsx'))) {
     const el = parent && parent.openingElement;
     const cls = el && el.attributes.find((a) => a.name && a.name.name === 'className');
     if (cls && cls.value && cls.value.value === 'sr-only') return;
+    // the header's Open Calls menu (SiteHeader's `microsite` mode) is not shown on the site
+    if (rel.endsWith('SiteHeader.jsx') && s === 'NZII website') return;
     leftovers.push(`${rel}:${n.loc.start.line}  ${s.slice(0, 80)}`);
   });
 }

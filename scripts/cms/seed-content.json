@@ -1,5 +1,24 @@
 {
  "site": {
+  "header": {
+   "skipLink": "Skip to content",
+   "logo": {
+    "_type": "image",
+    "_local": {
+     "src": "/assets/logos/nzii-logo-colour.svg"
+    },
+    "alt": "Net Zero India Initiative"
+   },
+   "logoDark": {
+    "_type": "image",
+    "_local": {
+     "src": "/assets/logos/nzii-logo-pale-yellow.svg"
+    },
+    "alt": "Net Zero India Initiative"
+   },
+   "dark": "Dark",
+   "light": "Light"
+  },
   "menu": {
    "home": "Home",
    "whoWeAre": "Who we are",
@@ -15,24 +34,7 @@
    "newsNews": "News & Events",
    "newsGallery": "Gallery",
    "collaborate": "Collaborate with us",
-   "contact": "Contact",
-   "backToSite": "NZII website"
-  },
-  "header": {
-   "logo": {
-    "_type": "image",
-    "_local": {
-     "src": "/assets/logos/nzii-logo-colour.svg"
-    },
-    "alt": "Net Zero India Initiative"
-   },
-   "logoDark": {
-    "_type": "image",
-    "_local": {
-     "src": "/assets/logos/nzii-logo-pale-yellow.svg"
-    },
-    "alt": "Net Zero India Initiative"
-   }
+   "contact": "Contact"
   },
   "footer": {
    "about": "The Net Zero India Initiative brings together research, modelling and diverse expertise to understand the pathways India could take, and their implications for development, people and the environment.",
@@ -3267,62 +3269,7 @@
    "text1": "India has committed to achieving net-zero emissions by 2070. Getting there will transform how the country produces and uses energy, builds infrastructure, uses land and resources, and creates livelihoods.",
    "text2": "The Net Zero India Initiative brings together research, modelling and diverse expertise to understand the pathways India could take, and their implications for development, people and the environment.",
    "button1": "Explore our research",
-   "button2": "About the Net Zero India Initiative",
-   "collageDescription": "A collage of India’s transition: women at work in the fields, a solar technician on a rooftop, wind turbines, a city with chimneys and a river",
-   "collageFields": {
-    "_type": "image",
-    "_local": {
-     "src": "/assets/hero-collage/fields.webp"
-    }
-   },
-   "collageSolarPanels": {
-    "_type": "image",
-    "_local": {
-     "src": "/assets/hero-collage/solar-panels.webp"
-    }
-   },
-   "collageFarmerWalking": {
-    "_type": "image",
-    "_local": {
-     "src": "/assets/hero-collage/farmer-walking.svg"
-    }
-   },
-   "collageWomanA": {
-    "_type": "image",
-    "_local": {
-     "src": "/assets/hero-collage/woman-a.svg"
-    }
-   },
-   "collageWomanB": {
-    "_type": "image",
-    "_local": {
-     "src": "/assets/hero-collage/woman-b.svg"
-    }
-   },
-   "collageWomenC": {
-    "_type": "image",
-    "_local": {
-     "src": "/assets/hero-collage/women-c.svg"
-    }
-   },
-   "collageSowingA": {
-    "_type": "image",
-    "_local": {
-     "src": "/assets/hero-collage/sowing-a.svg"
-    }
-   },
-   "collageSowingB": {
-    "_type": "image",
-    "_local": {
-     "src": "/assets/hero-collage/sowing-b.svg"
-    }
-   },
-   "collageSolarWorker": {
-    "_type": "image",
-    "_local": {
-     "src": "/assets/hero-collage/solar-worker.svg"
-    }
-   }
+   "button2": "About the Net Zero India Initiative"
   },
   "why": {
    "label": "Why NZII exists",
@@ -3588,6 +3535,25 @@
    "titleTeal": "is still being written.",
    "text": "Explore the research, evidence and ideas helping us understand the choices ahead.",
    "button": "Explore our research"
+  },
+  "globe": {
+   "peopleLabel": "India’s people",
+   "billion": "billion",
+   "peopleLine": "of the world’s population",
+   "emissionsLabel": "India’s emissions",
+   "emissionsLine": "of the world’s greenhouse gases",
+   "perPersonLabel": "Per person",
+   "tonnes": "tonnes",
+   "worldAverage": "World average:",
+   "commitmentLabel": "The commitment",
+   "netZeroBy": "Net zero by",
+   "yearsFromNow": "years from now",
+   "delhiTag": "IIT Delhi · leads NZII",
+   "sourceEmissions": "Emissions",
+   "sourceEstimate": "estimate",
+   "sourceFrom": "from",
+   "sourcePopulation": "population from",
+   "dragHint": "Drag to turn the globe."
   }
  },
  "who": {
@@ -4458,6 +4424,7 @@
   },
   "header": {
    "nav": {
+    "link1": "Skip to content",
     "picture1": {
      "_type": "image",
      "_local": {
@@ -4471,7 +4438,11 @@
       "src": "/assets/logos/nzii-logo-pale-yellow.svg"
      },
      "alt": "Net Zero India Initiative"
-    }
+    },
+    "text1": "Light",
+    "text2": "Dark",
+    "text3": "Light",
+    "text4": "Dark"
    },
    "mainNav": {
     "link1": "Home",
@@ -4625,7 +4596,10 @@
     "text10": "How to apply",
     "text11": "An expression of interest",
     "text12": "A short online form, not a full proposal. Shortlisted applicants are invited for discussions.",
-    "button1": "Read the full guidelines"
+    "button1": "Read the full guidelines",
+    "documentCard1": "General guidelines",
+    "documentCard2": "Round 2 open calls: all calls in one document",
+    "documentCard3": "Expression of Interest (EOI) form"
    },
    "hwTimeline": {
     "heading1": "Important dates",
@@ -4831,6 +4805,8 @@
       ]
      }
     ],
+    "documentCard1": "Download the guidelines",
+    "documentCard2": "Download the call document",
     "button1": "Fill in the EOI form"
    },
    "glAbout": {
@@ -5302,7 +5278,371 @@
       ]
      }
     ]
-   }
+   },
+   "groups": [
+    {
+     "_type": "v4_openCalls_faqs_groups",
+     "_key": "s75",
+     "title": "Eligibility",
+     "questions": [
+      {
+       "_type": "v4_openCalls_faqs_groups_questions",
+       "_key": "s76",
+       "question": "Who can apply?",
+       "answer": [
+        {
+         "_type": "block",
+         "_key": "w2y",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "w2x",
+           "text": "Academic collaborators who are a faculty member (assistant, associate or full professor) or research scientist at a recognised university or research institution, with at least five years of research experience after completing their PhD, and expertise relevant to one of the thematic areas or to a proposed open-topic subject.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "v4_openCalls_faqs_groups_questions",
+       "_key": "s77",
+       "question": "Can we apply as a group?",
+       "answer": [
+        {
+         "_type": "block",
+         "_key": "w30",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "w2z",
+           "text": "Yes. You can apply individually or as a group. A group names one Lead Academic Contact who will serve as the primary point of contact with NZII and coordinate the group’s inputs.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "v4_openCalls_faqs_groups_questions",
+       "_key": "s78",
+       "question": "Can I suggest other researchers?",
+       "answer": [
+        {
+         "_type": "block",
+         "_key": "w32",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "w31",
+           "text": "Yes. You may name researchers at your own or other institutions whose expertise would complement the proposed research. NZII will consider these suggestions when building the wider research team, and those researchers may also submit their own EOIs.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "v4_openCalls_faqs_groups_questions",
+       "_key": "s79",
+       "question": "My interests fall outside the listed themes. Can I apply?",
+       "answer": [
+        {
+         "_type": "block",
+         "_key": "w34",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "w33",
+           "text": "Yes, through the open-topic call. It accepts expressions of interest on any subject that aligns with NZII’s objectives.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_type": "v4_openCalls_faqs_groups",
+     "_key": "s7a",
+     "title": "Your expression of interest",
+     "questions": [
+      {
+       "_type": "v4_openCalls_faqs_groups_questions",
+       "_key": "s7b",
+       "question": "Where can I find the EOI form?",
+       "answer": [
+        {
+         "_type": "block",
+         "_key": "w39",
+         "style": "normal",
+         "markDefs": [
+          {
+           "_key": "w36",
+           "_type": "link",
+           "href": "#apply"
+          }
+         ],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "w35",
+           "text": "Fill in the ",
+           "marks": []
+          },
+          {
+           "_type": "span",
+           "_key": "w37",
+           "text": "online EOI form",
+           "marks": [
+            "w36"
+           ]
+          },
+          {
+           "_type": "span",
+           "_key": "w38",
+           "text": ". You can save a draft in your browser and come back to it.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "v4_openCalls_faqs_groups_questions",
+       "_key": "s7c",
+       "question": "What should my EOI include?",
+       "answer": [
+        {
+         "_type": "block",
+         "_key": "w3b",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "w3a",
+           "text": "Your academic and institutional profile; your relevant research expertise and experience; selected publications and research projects; your interest in the thematic area and which parts of its indicative scope you propose to focus on, or your proposed topic for the open-topic call; a suggested research direction, with potential research questions and approaches; and how the research could contribute to NZII’s objectives.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "v4_openCalls_faqs_groups_questions",
+       "_key": "s7d",
+       "question": "Is the EOI a full research proposal?",
+       "answer": [
+        {
+         "_type": "block",
+         "_key": "w3g",
+         "style": "normal",
+         "markDefs": [
+          {
+           "_key": "w3d",
+           "_type": "link",
+           "href": "#apply"
+          }
+         ],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "w3c",
+           "text": "No. It helps us understand your interests and the potential for collaboration. The questions are in the ",
+           "marks": []
+          },
+          {
+           "_type": "span",
+           "_key": "w3e",
+           "text": "online EOI form",
+           "marks": [
+            "w3d"
+           ]
+          },
+          {
+           "_type": "span",
+           "_key": "w3f",
+           "text": ".",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "v4_openCalls_faqs_groups_questions",
+       "_key": "s7e",
+       "question": "Can I propose changes to a call’s scope?",
+       "answer": [
+        {
+         "_type": "block",
+         "_key": "w3i",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "w3h",
+           "text": "Yes. The thematic calls are starting points for discussion, not fixed specifications. You may focus on a subset of the scope and deliverables, and you are welcome to propose changes to the indicative scope, objectives and deliverables.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_type": "v4_openCalls_faqs_groups",
+     "_key": "s7f",
+     "title": "Funding and the researcher",
+     "questions": [
+      {
+       "_type": "v4_openCalls_faqs_groups_questions",
+       "_key": "s7g",
+       "question": "Is this a research grant?",
+       "answer": [
+        {
+         "_type": "block",
+         "_key": "w3k",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "w3j",
+           "text": "No. Participation in the network is not a research grant to the academic collaborator or their institution. NZII funds the researcher who carries out the collaboration and, where needed, a short visit by the academic collaborator to IIT Delhi. All support is subject to the approved budget and to IIT Delhi rules and procedures.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "v4_openCalls_faqs_groups_questions",
+       "_key": "s7h",
+       "question": "Who carries out the research?",
+       "answer": [
+        {
+         "_type": "block",
+         "_key": "w3m",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "w3l",
+           "text": "A researcher based mainly at IIT Delhi for 3 to 12 months: either a new hire with a master’s degree or PhD, jointly identified by you and your IIT Delhi counterpart and employed by IIT Delhi, or your own PhD student, who spends 3 to 12 months at IIT Delhi working on the project.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "v4_openCalls_faqs_groups_questions",
+       "_key": "s7i",
+       "question": "Can the researcher visit my institution?",
+       "answer": [
+        {
+         "_type": "block",
+         "_key": "w3o",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "w3n",
+           "text": "A new hire may make a short research visit (2 to 6 weeks) to the collaborator’s institution, which NZII funds.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_type": "v4_openCalls_faqs_groups",
+     "_key": "s7j",
+     "title": "Selection and after",
+     "questions": [
+      {
+       "_type": "v4_openCalls_faqs_groups_questions",
+       "_key": "s7k",
+       "question": "What happens after I submit an EOI?",
+       "answer": [
+        {
+         "_type": "block",
+         "_key": "w3q",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "w3p",
+           "text": "The NZII team reviews the EOIs to understand the proposed research interests, relevant expertise and potential alignment with NZII’s research objectives. EOIs with potential for collaboration are taken forward for further discussions with prospective academic collaborators. The academic collaborator and their IIT Delhi counterpart then agree the research questions, scope, methodology, timelines, deliverables and plans for open-source release, and the researcher is identified jointly by them and engaged through IIT Delhi.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "v4_openCalls_faqs_groups_questions",
+       "_key": "s7l",
+       "question": "When will I hear back?",
+       "answer": [
+        {
+         "_type": "block",
+         "_key": "w3s",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "w3r",
+           "text": "EOIs with potential for collaboration will be taken forward for further discussions by {shortlisting date}.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "v4_openCalls_faqs_groups_questions",
+       "_key": "s7m",
+       "question": "Who owns the research outputs?",
+       "answer": [
+        {
+         "_type": "block",
+         "_key": "w3u",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "w3t",
+           "text": "Research outputs, including models, code, data and documentation, will be made openly available in line with Schmidt Sciences’ open-source requirements, subject to legal, ethical and data-sharing constraints. Publications, authorship, intellectual property and dissemination will be agreed before the research begins.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "eoiForm": {
    "top": {
@@ -5388,7 +5728,9 @@
    },
    "section2": {
     "heading1": "What happens next",
+    "text5": "EOI deadline",
     "text1": "EOIs close. NZII reviews every EOI.",
+    "text6": "Shortlisting",
     "text2": "Shortlisted applicants are invited for discussions.",
     "text3": "Collaboration",
     "text4": "The research scope and plan are developed jointly with NZII."
@@ -5568,6 +5910,7 @@
    "applyBy": "apply by",
    "toBeConfirmedLower": "to be confirmed",
    "readGuidelines": "Read the General Guidelines",
+   "documentWord": "document",
    "generalGuidelines": "General guidelines",
    "eoiForm": "EOI form",
    "allCalls": "All calls",
@@ -5583,7 +5926,17 @@
    "crumbAllCalls": "Open calls by round",
    "crumbFaqs": "FAQs",
    "crumbSubmitted": "Preview: not sent",
-   "crumbPrivacy": "Privacy notice"
+   "crumbPrivacy": "Privacy notice",
+   "graphicIit": "IIT",
+   "graphicDelhi": "Delhi",
+   "graphicSchmidt": "Schmidt",
+   "graphicSciences": "Sciences",
+   "graphicNetZero": "Net zero",
+   "graphicAcademic": "Academic",
+   "graphicCollaborator": "collaborator",
+   "graphicIitDelhi": "IIT Delhi",
+   "graphicFaculty": "faculty",
+   "graphicResearcher": "Researcher, 3 to 12 months at IIT Delhi"
   }
  }
 }

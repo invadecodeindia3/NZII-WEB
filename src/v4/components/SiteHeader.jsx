@@ -180,7 +180,7 @@ export const SiteHeader = ({ microsite = false }) => {
               {OC_NAV.map((n) => (
                 <a key={n.sec} href={`#${n.sec}`} data-sec={n.sec} className={n.cta ? 'nav-cta' : undefined} aria-current={ocKnown === n.sec ? 'page' : undefined}>{n.label}</a>
               ))}
-              <Link to="/v4">{t('site.menu.backToSite', 'NZII website')}</Link>
+              <Link to="/v4">NZII website</Link>
             </nav>
           ) : (
             <nav className="main-nav" aria-label="Main navigation">
@@ -199,14 +199,14 @@ export const SiteHeader = ({ microsite = false }) => {
               {MODES.map((m) => (
                 <button key={m.mode} type="button" data-mode={m.mode} aria-pressed={displayMode === m.mode} onClick={() => changeDisplayMode(m.mode)}>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{m.icon}</svg>
-                  <span>{m.label}</span>
+                  <span>{m.mode === 'dark' ? t('site.header.dark', 'Dark') : t('site.header.light', 'Light')}</span>
                 </button>
               ))}
             </div>
             <label className="mode-select">
               <span className="sr-only">Display mode</span>
               <select id="mode-select" value={displayMode} onChange={(e) => changeDisplayMode(e.target.value)}>
-                {MODES.map((m) => <option key={m.mode} value={m.mode}>{m.label}</option>)}
+                {MODES.map((m) => <option key={m.mode} value={m.mode}>{m.mode === 'dark' ? t('site.header.dark', 'Dark') : t('site.header.light', 'Light')}</option>)}
               </select>
             </label>
             <button
@@ -237,7 +237,7 @@ export const SiteHeader = ({ microsite = false }) => {
             {OC_NAV.map((n) => (
               <a key={n.sec} href={`#${n.sec}`} data-sec={n.sec} aria-current={ocKnown === n.sec ? 'page' : undefined}>{n.label}<Chevron /></a>
             ))}
-            <Link to="/v4">{t('site.menu.backToSite', 'NZII website')}<Chevron /></Link>
+            <Link to="/v4">NZII website<Chevron /></Link>
           </>
         ) : (
           SITE_NAV.map((item) => (

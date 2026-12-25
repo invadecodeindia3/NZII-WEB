@@ -220,11 +220,6 @@ export const V4_DOCS = [
       "name": "contact",
       "title": "Contact",
       "type": "string"
-     },
-     {
-      "name": "backToSite",
-      "title": "Link back to the NZII website",
-      "type": "string"
      }
     ]
    },
@@ -234,6 +229,11 @@ export const V4_DOCS = [
     "type": "object",
     "fields": [
      {
+      "name": "skipLink",
+      "title": "Skip link",
+      "type": "string"
+     },
+     {
       "name": "logo",
       "title": "Logo",
       "type": "image"
@@ -242,6 +242,16 @@ export const V4_DOCS = [
       "name": "logoDark",
       "title": "Logo (dark mode)",
       "type": "image"
+     },
+     {
+      "name": "dark",
+      "title": "Dark",
+      "type": "string"
+     },
+     {
+      "name": "light",
+      "title": "Light",
+      "type": "string"
      }
     ]
    },
@@ -678,56 +688,98 @@ export const V4_DOCS = [
       "name": "button2",
       "title": "Second button",
       "type": "string"
+     }
+    ]
+   },
+   {
+    "name": "globe",
+    "title": "Globe (next to the title)",
+    "type": "object",
+    "fields": [
+     {
+      "name": "peopleLabel",
+      "title": "Figure 1: label",
+      "type": "string"
      },
      {
-      "name": "collageDescription",
-      "title": "Description of the collage (for screen readers)",
-      "type": "text"
+      "name": "billion",
+      "title": "Figure 1: the word “billion”",
+      "type": "string"
      },
      {
-      "name": "collageFields",
-      "title": "Collage fields",
-      "type": "image"
+      "name": "peopleLine",
+      "title": "Figure 1: line under (after the %)",
+      "type": "string"
      },
      {
-      "name": "collageSolarPanels",
-      "title": "Collage solar panels",
-      "type": "image"
+      "name": "emissionsLabel",
+      "title": "Figure 2: label (before the year)",
+      "type": "string"
      },
      {
-      "name": "collageFarmerWalking",
-      "title": "Collage farmer walking",
-      "type": "image"
+      "name": "emissionsLine",
+      "title": "Figure 2: line under (after the %)",
+      "type": "string"
      },
      {
-      "name": "collageWomanA",
-      "title": "Collage woman A",
-      "type": "image"
+      "name": "perPersonLabel",
+      "title": "Figure 3: label",
+      "type": "string"
      },
      {
-      "name": "collageWomanB",
-      "title": "Collage woman B",
-      "type": "image"
+      "name": "tonnes",
+      "title": "Figure 3: the word “tonnes”",
+      "type": "string"
      },
      {
-      "name": "collageWomenC",
-      "title": "Collage women C",
-      "type": "image"
+      "name": "worldAverage",
+      "title": "Figure 3: line under (before the number)",
+      "type": "string"
      },
      {
-      "name": "collageSowingA",
-      "title": "Collage sowing A",
-      "type": "image"
+      "name": "commitmentLabel",
+      "title": "Figure 4: label",
+      "type": "string"
      },
      {
-      "name": "collageSowingB",
-      "title": "Collage sowing B",
-      "type": "image"
+      "name": "netZeroBy",
+      "title": "Figure 4: before the year",
+      "type": "string"
      },
      {
-      "name": "collageSolarWorker",
-      "title": "Collage solar worker",
-      "type": "image"
+      "name": "yearsFromNow",
+      "title": "Figure 4: line under (after the number)",
+      "type": "string"
+     },
+     {
+      "name": "delhiTag",
+      "title": "Label on IIT Delhi",
+      "type": "string"
+     },
+     {
+      "name": "sourceEmissions",
+      "title": "Source line: “Emissions”",
+      "type": "string"
+     },
+     {
+      "name": "sourceEstimate",
+      "title": "Source line: “estimate”",
+      "type": "string"
+     },
+     {
+      "name": "sourceFrom",
+      "title": "Source line: “from”",
+      "type": "string"
+     },
+     {
+      "name": "sourcePopulation",
+      "title": "Source line: “population from”",
+      "type": "string"
+     },
+     {
+      "name": "dragHint",
+      "title": "Source line: last sentence",
+      "type": "string"
      }
     ]
    },
@@ -2712,6 +2764,11 @@ export const V4_DOCS = [
       "type": "object",
       "fields": [
        {
+        "name": "link1",
+        "title": "Link: “Skip to content”",
+        "type": "string"
+       },
+       {
         "name": "picture1",
         "title": "Picture: Net Zero India Initiative",
         "type": "image"
@@ -2720,6 +2777,26 @@ export const V4_DOCS = [
         "name": "picture2",
         "title": "Picture: Net Zero India Initiative",
         "type": "image"
+       },
+       {
+        "name": "text1",
+        "title": "Text: “Light”",
+        "type": "string"
+       },
+       {
+        "name": "text2",
+        "title": "Text: “Dark”",
+        "type": "string"
+       },
+       {
+        "name": "text3",
+        "title": "Text: “Light”",
+        "type": "string"
+       },
+       {
+        "name": "text4",
+        "title": "Text: “Dark”",
+        "type": "string"
        }
       ]
      },
@@ -2942,6 +3019,21 @@ export const V4_DOCS = [
         "name": "button1",
         "title": "Button: “Read the full guidelines”",
         "type": "string"
+       },
+       {
+        "name": "documentCard1",
+        "title": "Document card: “General guidelines”",
+        "type": "string"
+       },
+       {
+        "name": "documentCard2",
+        "title": "Document card: “Round 2 open calls: all calls in one document”",
+        "type": "string"
+       },
+       {
+        "name": "documentCard3",
+        "title": "Document card: “Expression of Interest (EOI) form”",
+        "type": "string"
        }
       ]
      },
@@ -3150,6 +3242,16 @@ export const V4_DOCS = [
         "name": "lead1",
         "title": "Introduction: “How the collaboration works, who can apply, and…”",
         "type": "rich"
+       },
+       {
+        "name": "documentCard1",
+        "title": "Document card: “Download the guidelines”",
+        "type": "string"
+       },
+       {
+        "name": "documentCard2",
+        "title": "Document card: “Download the call document”",
+        "type": "string"
        },
        {
         "name": "button1",
@@ -3554,6 +3656,43 @@ export const V4_DOCS = [
         "type": "rich"
        }
       ]
+     },
+     {
+      "name": "groups",
+      "title": "Questions and answers",
+      "type": "array",
+      "of": {
+       "type": "object",
+       "name": "v4_openCalls_faqs_groups",
+       "fields": [
+        {
+         "name": "title",
+         "title": "Title",
+         "type": "string"
+        },
+        {
+         "name": "questions",
+         "title": "Questions",
+         "type": "array",
+         "of": {
+          "type": "object",
+          "name": "v4_openCalls_faqs_groups_questions",
+          "fields": [
+           {
+            "name": "question",
+            "title": "Question",
+            "type": "string"
+           },
+           {
+            "name": "answer",
+            "title": "Answer",
+            "type": "rich"
+           }
+          ]
+         }
+        }
+       ]
+      }
      }
     ]
    },
@@ -3661,8 +3800,18 @@ export const V4_DOCS = [
         "type": "string"
        },
        {
+        "name": "text5",
+        "title": "Text: “EOI deadline”",
+        "type": "string"
+       },
+       {
         "name": "text1",
         "title": "Text: “EOIs close. NZII reviews every EOI.”",
+        "type": "string"
+       },
+       {
+        "name": "text6",
+        "title": "Text: “Shortlisting”",
         "type": "string"
        },
        {
@@ -4172,6 +4321,11 @@ export const V4_DOCS = [
       "type": "string"
      },
      {
+      "name": "documentWord",
+      "title": "Document word",
+      "type": "string"
+     },
+     {
       "name": "generalGuidelines",
       "title": "General guidelines",
       "type": "string"
@@ -4249,6 +4403,56 @@ export const V4_DOCS = [
      {
       "name": "crumbPrivacy",
       "title": "Crumb privacy",
+      "type": "string"
+     },
+     {
+      "name": "graphicIit",
+      "title": "Graphic iit",
+      "type": "string"
+     },
+     {
+      "name": "graphicDelhi",
+      "title": "Graphic delhi",
+      "type": "string"
+     },
+     {
+      "name": "graphicSchmidt",
+      "title": "Graphic schmidt",
+      "type": "string"
+     },
+     {
+      "name": "graphicSciences",
+      "title": "Graphic sciences",
+      "type": "string"
+     },
+     {
+      "name": "graphicNetZero",
+      "title": "Graphic net zero",
+      "type": "string"
+     },
+     {
+      "name": "graphicAcademic",
+      "title": "Graphic academic",
+      "type": "string"
+     },
+     {
+      "name": "graphicCollaborator",
+      "title": "Graphic collaborator",
+      "type": "string"
+     },
+     {
+      "name": "graphicIitDelhi",
+      "title": "Graphic iit delhi",
+      "type": "string"
+     },
+     {
+      "name": "graphicFaculty",
+      "title": "Graphic faculty",
+      "type": "string"
+     },
+     {
+      "name": "graphicResearcher",
+      "title": "Graphic researcher",
       "type": "string"
      }
     ]

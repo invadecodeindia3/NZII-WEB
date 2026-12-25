@@ -793,7 +793,7 @@ html[data-mode="eco"] .call-hero::before{animation:none}
 <link rel="stylesheet" href="/open-calls/fx.css">
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
+<a class="skip" href="#content" data-cms="openCalls.header.nav.link1">Skip to content</a>
 
 <!-- ===== HEADER (Open Calls site, 31 Oct): its own tabs; the NZII site opens from the last tab ===== -->
 <header class="site-header" id="site-header">
@@ -813,11 +813,11 @@ html[data-mode="eco"] .call-hero::before{animation:none}
       </nav>
       <div class="hd-tools">
         <div class="modes" role="group" aria-label="Display mode">
-          <button type="button" data-mode="light" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Light</span></button>
-          <button type="button" data-mode="dark" aria-pressed="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><span>Dark</span></button>
+          <button type="button" data-mode="light" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span data-cms="openCalls.header.nav.text1">Light</span></button>
+          <button type="button" data-mode="dark" aria-pressed="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><span data-cms="openCalls.header.nav.text2">Dark</span></button>
         </div>
         <label class="mode-select"><span class="sr-only">Display mode</span>
-          <select id="mode-select"><option value="light">Light</option><option value="dark">Dark</option></select>
+          <select id="mode-select"><option value="light" data-cms="openCalls.header.nav.text3">Light</option><option value="dark" data-cms="openCalls.header.nav.text4">Dark</option></select>
         </label>
         <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nzii-mobile-navigation" aria-label="Open navigation">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
@@ -885,7 +885,7 @@ html[data-mode="eco"] .call-hero::before{animation:none}
           <li style="--c:var(--pink)"><a href="#apply"><span class="gk" data-cms="openCalls.home.hwGuide.text10">How to apply</span><b data-cms="openCalls.home.hwGuide.text11">An expression of interest</b><span class="gv" data-cms="openCalls.home.hwGuide.text12">A short online form, not a full proposal. Shortlisted applicants are invited for&nbsp;discussions.</span><span class="ar" aria-hidden="true">→</span></a></li>
         </ul>
         <div class="gsum-act"><a class="btn" href="#guidelines" data-cms="openCalls.home.hwGuide.button1">Read the full guidelines <span class="ar" aria-hidden="true">→</span></a></div>
-        <div class="docs-row" aria-label="Documents"><span data-doccard="guidelinesDoc" data-label="General guidelines" data-tone="alt"></span><span data-doccard="commonDoc" data-label="Round 2 open calls: all calls in one document"></span><span data-formcard data-label="Expression of Interest (EOI) form" data-tone="alt"></span></div>
+        <div class="docs-row" aria-label="Documents"><span data-doccard="guidelinesDoc" data-label="General guidelines" data-tone="alt" data-cms-label="openCalls.home.hwGuide.documentCard1"></span><span data-doccard="commonDoc" data-label="Round 2 open calls: all calls in one document" data-cms-label="openCalls.home.hwGuide.documentCard2"></span><span data-formcard data-label="Expression of Interest (EOI) form" data-tone="alt" data-cms-label="openCalls.home.hwGuide.documentCard3"></span></div>
       </section>
 
       <section class="section" id="hw-timeline">
@@ -966,7 +966,7 @@ html[data-mode="eco"] .call-hero::before{animation:none}
       <h1 data-cms="openCalls.guidelines.top.title1" data-cms-rich>Open Call: General Guidelines and Application <span class="teal">Process</span></h1>
       <hr class="rule">
       <p class="lead" data-cms="openCalls.guidelines.top.lead1" data-cms-rich>How the collaboration works, who can apply, and how to submit an <a class="link" data-eoiform href="#apply">expression of interest (EOI)</a>.</p>
-      <div class="hero-act"><span data-doc="guidelinesDoc" data-label="Download the guidelines"></span><span data-doc="commonDoc" data-label="Download the call document"></span><a class="btn" href="#apply" data-cms="openCalls.guidelines.top.button1">Fill in the EOI form</a></div>
+      <div class="hero-act"><span data-doc="guidelinesDoc" data-label="Download the guidelines" data-cms-label="openCalls.guidelines.top.documentCard1"></span><span data-doc="commonDoc" data-label="Download the call document" data-cms-label="openCalls.guidelines.top.documentCard2"></span><a class="btn" href="#apply" data-cms="openCalls.guidelines.top.button1">Fill in the EOI form</a></div>
     </div>
     <div class="detail-main" style="max-width:52rem">
       <section class="section" id="gl-about"><h2 data-cms="openCalls.guidelines.glAbout.heading1">About NZII</h2><p data-cms="openCalls.guidelines.glAbout.text1">The Net Zero India Initiative (NZII) Research Frontiers Network pairs academic collaborators with IIT Delhi faculty to co-develop open data, models and tools for India’s net-zero&nbsp;transition.</p><p data-cms="openCalls.guidelines.glAbout.text2">It is one of the Research Frontier Networks (RFNs) supported by the Schmidt Sciences Climate Center. The RFN initiative builds local research capacity in the Global South. It develops context-specific data, models and tools to advance relevant research areas and inform energy and carbon transition&nbsp;pathways.</p><p data-cms="openCalls.guidelines.glAbout.text3">Through the network, NZII aims to build a lasting network of academic collaborators across disciplines. Together, we want to develop analytical approaches that reflect India’s economic, social, institutional and resource&nbsp;contexts.</p></section>
@@ -1129,8 +1129,8 @@ html[data-mode="eco"] .call-hero::before{animation:none}
       <section class="section"><h2 data-cms="openCalls.afterSending.section1.heading1">What you filled in</h2><dl class="summary" id="sub-summary"></dl></section>
       <section class="section"><h2 data-cms="openCalls.afterSending.section2.heading1">What happens next</h2>
         <ol class="next">
-          <li><span class="when" id="nx-close">EOI deadline</span><span data-cms="openCalls.afterSending.section2.text1">EOIs close. NZII reviews every EOI.</span></li>
-          <li><span class="when" id="nx-decision">Shortlisting</span><span data-cms="openCalls.afterSending.section2.text2">Shortlisted applicants are invited for discussions.</span></li>
+          <li><span class="when" id="nx-close" data-cms="openCalls.afterSending.section2.text5">EOI deadline</span><span data-cms="openCalls.afterSending.section2.text1">EOIs close. NZII reviews every EOI.</span></li>
+          <li><span class="when" id="nx-decision" data-cms="openCalls.afterSending.section2.text6">Shortlisting</span><span data-cms="openCalls.afterSending.section2.text2">Shortlisted applicants are invited for discussions.</span></li>
           <li><span class="when" data-cms="openCalls.afterSending.section2.text3">Collaboration</span><span data-cms="openCalls.afterSending.section2.text4">The research scope and plan are developed jointly with&nbsp;NZII.</span></li>
         </ol>
       </section>
@@ -1496,7 +1496,7 @@ var FAQS = window.NZII_OC_FAQS || [ /* From the General Guidelines (Nov 2026); S
     secs.push(['c-expertise',W('openCalls.labels.expertise','Expertise sought'),paras(c.expertiseIntro)+(c.expertise.length?list(c.expertise):'')+paras(c.expertiseOutro)]);
     secs.push(['c-collab',W('openCalls.labels.collaboration','Collaboration arrangements'),'<p>'+esc(OC.collaboration||'')+'</p>']);
     secs.push(['c-apply',W('openCalls.labels.howToApply','How to apply'),'<p>'+esc(OC.howToApply||'').replace('online application form',EOIF('online application form'))+'</p><p>'+W('openCalls.labels.fillInThe','Fill in the')+' '+EOIF(W('openCalls.labels.onlineEoiForm','online EOI form'))+'.</p><p class="muted">'+W('openCalls.labels.importantDates','Important dates:')+' '+(DEADLINE?W('openCalls.labels.applyBy','apply by')+' '+longDate(DEADLINE):W('openCalls.labels.toBeConfirmedLower','to be confirmed'))+'.</p><div class="hero-act">'+eoiBtn+'<a class="btn line" href="#guidelines">'+W('openCalls.labels.readGuidelines','Read the General Guidelines')+'</a></div>']);
-    var docs=docCard(c.doc,W('openCalls.labels.call','Call')+' '+c.no+' document')+docCard(OC.guidelinesDoc,W('openCalls.labels.generalGuidelines','General guidelines'),'alt')+formCard(W('openCalls.labels.eoiForm','EOI form'),'alt');
+    var docs=docCard(c.doc,W('openCalls.labels.call','Call')+' '+c.no+' '+W('openCalls.labels.documentWord','document'))+docCard(OC.guidelinesDoc,W('openCalls.labels.generalGuidelines','General guidelines'),'alt')+formCard(W('openCalls.labels.eoiForm','EOI form'),'alt');
     var tint=['#e76f51','#a7c957','#2b9d8f','#f28482'][Math.max(0,CALLS.indexOf(c))%4];   /* the call's colour, as on its card */
     byId('call').innerHTML=
       '<div class="detail call-page" style="--tc:'+tint+'">'+

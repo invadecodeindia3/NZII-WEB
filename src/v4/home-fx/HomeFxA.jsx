@@ -9,6 +9,7 @@ import { createPortal } from 'react-dom';
 import { Globe3D } from './Globe3D';
 import { useIndiaEmissions } from '../hooks/useIndiaEmissions';
 import { END_YEAR, START_YEAR, el, onScrollFrame, revealOnce, still, yearAt } from './fx-utils';
+import { useCms } from '../cms/cms';
 import './home-fx-a.css';
 
 const FACT_COLOURS = ['#2b9d8f', '#e76f51', '#a7c957', '#f28482'];
@@ -44,18 +45,20 @@ export const HomeFxA = ({ rootRef }) => {
   const dot = useRef(null);
   const fill = useRef(null);
   const data = useIndiaEmissions();
+  // the words around the figures (Home page → Globe in Sanity); the figures themselves are live data
+  const { t } = useCms();
   const totalGt = data.total / 1e9;
   const share = (data.total / data.worldTotal) * 100;
   const pop = data.population;
   // The story the hero's question rests on, as four facts: many people, a large total, little per person, a date.
   const facts = useMemo(
     () => [
-      { label: 'India’s people', metric: `${(pop.india / 1e9).toFixed(2)} billion`, lines: [`${((pop.india / pop.world) * 100).toFixed(0)}% of the world’s population`] },
-      { label: `India’s emissions · ${data.latestYear}`, metric: `${totalGt.toFixed(2)} Gt CO₂e`, lines: [`${share.toFixed(1)}% of the world’s greenhouse gases`] },
-      { label: 'Per person', metric: `${data.perPerson.india.toFixed(1)} tonnes`, lines: [`World average: ${data.perPerson.world.toFixed(1)} tonnes`] },
-      { label: 'The commitment', metric: `Net zero by ${END_YEAR}`, lines: [`${END_YEAR - new Date().getFullYear()} years from now`] },
+      { label: t('home.globe.peopleLabel', 'India’s people'), metric: `${(pop.india / 1e9).toFixed(2)} ${t('home.globe.billion', 'billion')}`, lines: [`${((pop.india / pop.world) * 100).toFixed(0)}% ${t('home.globe.peopleLine', 'of the world’s population')}`] },
+      { label: `${t('home.globe.emissionsLabel', 'India’s emissions')} · ${data.latestYear}`, metric: `${totalGt.toFixed(2)} Gt CO₂e`, lines: [`${share.toFixed(1)}% ${t('home.globe.emissionsLine', 'of the world’s greenhouse gases')}`] },
+      { label: t('home.globe.perPersonLabel', 'Per person'), metric: `${data.perPerson.india.toFixed(1)} ${t('home.globe.tonnes', 'tonnes')}`, lines: [`${t('home.globe.worldAverage', 'World average:')} ${data.perPerson.world.toFixed(1)} ${t('home.globe.tonnes', 'tonnes')}`] },
+      { label: t('home.globe.commitmentLabel', 'The commitment'), metric: `${t('home.globe.netZeroBy', 'Net zero by')} ${END_YEAR}`, lines: [`${END_YEAR - new Date().getFullYear()} ${t('home.globe.yearsFromNow', 'years from now')}`] },
     ],
-    [pop.india, pop.world, data.latestYear, totalGt, share, data.perPerson.india, data.perPerson.world],
+    [pop.india, pop.world, data.latestYear, totalGt, share, data.perPerson.india, data.perPerson.world, t],
   );
   const [fact, setFact] = useState(0);
   const scrolled = useRef(false);
@@ -73,9 +76,9 @@ export const HomeFxA = ({ rootRef }) => {
     () => [
       // one card over the open ocean south of India, showing one fact at a time
       { id: 'india', lat: 20.5, lon: 79, pulse: true, c: FACT_COLOURS[fact % FACT_COLOURS.length], dx: 30, dy: 168, ...facts[fact], steps: facts.length, step: fact },
-      { id: 'delhi', lat: 28.545, lon: 77.19, c: '#a7c957', dx: -74, dy: -44, tag: true, label: 'IIT Delhi · leads NZII' },
+      { id: 'delhi', lat: 28.545, lon: 77.19, c: '#a7c957', dx: -74, dy: -44, tag: true, label: t('home.globe.delhiTag', 'IIT Delhi · leads NZII') },
     ],
-    [facts, fact],
+    [facts, fact, t],
   );
 
   useEffect(() => {
@@ -236,8 +239,8 @@ export const HomeFxA = ({ rootRef }) => {
           <Orbit />
           <Globe3D cities={markers} ariaLabel={`The Earth, turned to India. ${facts.map((f) => `${f.label}: ${f.metric}, ${f.lines[0]}`).join('. ')}.`} />
           <p className="fxa-globe-src">
-            Emissions ({data.latestYear}, estimate) from <a href={data.sourceUrl} target="_blank" rel="noopener">{data.source}</a>, population from{' '}
-            <a href={data.population.sourceUrl} target="_blank" rel="noopener">{data.population.source}</a> ({data.population.year}). Drag to turn the globe.
+            {t('home.globe.sourceEmissions', 'Emissions')} ({data.latestYear}, {t('home.globe.sourceEstimate', 'estimate')}) {t('home.globe.sourceFrom', 'from')} <a href={data.sourceUrl} target="_blank" rel="noopener">{data.source}</a>, {t('home.globe.sourcePopulation', 'population from')}{' '}
+            <a href={data.population.sourceUrl} target="_blank" rel="noopener">{data.population.source}</a> ({data.population.year}). {t('home.globe.dragHint', 'Drag to turn the globe.')}
           </p>
         </div>,
         orbitHost,
